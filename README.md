@@ -100,7 +100,7 @@ REPO='/absolute/path/to/zmk-keyboard-torabo-tsuki-lp'
 
 ## v1.3のビルド記録・適用手順
 
-2026-09-15、固定依存で左右ともビルド成功。**17:05 JSTに右Centralへ転送済み（cp・sync終了コード0）、USB通常HIDへの復帰を確認。Hyper＋J/Kは本人確認済み。それ以外の打鍵・更新後BLE・Studio読取は未確認**。採用版は`releases/hhkb-mac-v1.3/`に保存。今回のGitHubへのpushは未実施。
+2026-09-15、固定依存で左右ともビルド成功。**17:05 JSTに右Centralへ転送済み（cp・sync終了コード0）、USB通常HIDへの復帰を確認。Hyper＋J/Kは本人確認済み。それ以外の打鍵・更新後BLE・Studio読取は未確認**。採用版は`releases/hhkb-mac-v1.3/`に保存。キーボードrepoの`master`と採用タグ`hhkb-mac-v1.3`を非公開GitHubへ保存済み。
 
 | 対象 | SHA-256 |
 |---|---|
