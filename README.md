@@ -2,6 +2,8 @@
 
 **常用プロファイル：`hhkb-mac` / 採用版：`v1.2`（2026-09-15）**
 
+GitHub：[`yshrkume/zmk-keyboard-torabo-tsuki-lp`](https://github.com/yshrkume/zmk-keyboard-torabo-tsuki-lp)（**非公開・独立repo**）。メーカー由来の履歴・LICENSEは維持する。
+
 右トラックボール・50キー。右が **Central**、左が **Peripheral**。両方にCentralを書かない。
 キー配置はv1.1のまま、Mouseを押した上下スクロールを直前版の80％へ調整。本人が「これくらいでいいよ」と採用した。**採用確認はスクロールの操作感についてで、全キー・全ショートカットの動作保証ではない。**
 
@@ -83,7 +85,7 @@ REPO='/absolute/path/to/zmk-keyboard-torabo-tsuki-lp'
 - 成果物は`artifacts/local-build/`。依存一覧・DTS・Kconfig・SHAも保存する。
 - 正規ソースからの再ビルドで、右UF2は採用版とバイト完全一致を確認済み。
 - 左は初回の旧ソースで動いているため、現在の共通ソースから生成した左UF2は採用版とSHAが異なる。ビルド成功のみで未採用・未転送。復元には必ず`releases/`の既存左UF2を使う。左の元ソースも`left-keymap.keymap`として同梱した。
-- GitHub Actionsの対象もこの左右だけ。ローカルとCIの完全な同一性は未確認。GitHubへのpushやCI実行は今回行っていない。
+- GitHub Actionsの対象もこの左右だけ。**手動実行（workflow_dispatch）のみ**で、pushでは起動しない。CIは未実行で、ホスト側のビルドイメージもローカルの固定digestと同一とは保証しない。復元にはCIの最新成果物ではなく採用版を使う。
 
 ## 復元・書き込み
 
@@ -116,7 +118,22 @@ REPO='/absolute/path/to/zmk-keyboard-torabo-tsuki-lp'
 5. READMEの採用版、配列図、Obsidianの現在地を更新し、Conventional Commitでローカル保存する。
 6. `artifacts/`や`local-backup/`をまとめて公開しない。アプリ設定のエクスポートは非公開で別管理し、共有前に個人情報・資格情報を確認する。
 
-このrepoにはローカルGit履歴を残す。**pushしていないため、ローカルGitだけではMac故障・紛失への備えにならない。** リモート保存を追加する場合は公開範囲と内容を確認してから行う。
+## GitHubへの保存
+
+- `origin`：自分の非公開repo。通常のpush先。
+- `upstream`：メーカーの公開repo。参照・更新比較用であり、push先ではない。
+- 常用ブランチは`master`。採用タグ`hhkb-mac-v1.2`は固定し、移動・上書きしない。
+- 内容の変更は確認してコミット後、対象ブランチだけpushする。新しい採用タグも名前を指定して送る。`--mirror`・`--force`・無差別な`--tags`は使わない。
+
+```sh
+set -eu
+REPO='/absolute/path/to/zmk-keyboard-torabo-tsuki-lp'
+git -C "$REPO" status --short
+git -C "$REPO" push origin master
+# 新しい採用版を作成したときだけ、そのタグを明示してpushする。
+```
+
+共有するファイルは追跡対象に限定。`artifacts/`・`local-backup/`・Mac設定のDB・ペアリング情報・Vault全体を追加しない。非公開でも資格情報を置かない。公開へ切り替える場合は、全履歴・個人設定・作者情報・配布物を再確認し、本人確認後に行う。
 
 ## 採用履歴
 

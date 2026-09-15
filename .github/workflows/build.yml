@@ -1,5 +1,10 @@
 name: Build ZMK firmware
-on: [push, pull_request, workflow_dispatch]
+# Explicit opt-in: pushing a backup must not start a hosted build.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   build:
