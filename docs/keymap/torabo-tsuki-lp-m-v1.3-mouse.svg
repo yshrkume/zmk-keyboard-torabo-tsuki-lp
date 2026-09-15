@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1100" viewBox="0 0 1800 1100">
 <style>text{font-family:"Arial Unicode MS", "Hiragino Sans", sans-serif;}</style>
-<title>MOUSE  クリック・スクロール — torabo-tsuki LP(M) v1.3 試用版</title>
+<title>MOUSE  クリック・スクロール — torabo-tsuki LP(M) v1.3 採用版</title>
 <rect x="0" y="0" width="1800" height="1100" rx="0" fill="#F5F4EF" stroke="none" stroke-width="1"/>
-<text x="65" y="44" font-size="23" fill="#536A7E" font-weight="normal" text-anchor="start">torabo-tsuki LP(M)  /  v1.3 試用版：50キー＋右ボール</text>
+<text x="65" y="44" font-size="23" fill="#536A7E" font-weight="normal" text-anchor="start">torabo-tsuki LP(M)  /  v1.3 採用版：50キー＋右ボール</text>
 <text x="65" y="108" font-size="46" fill="#087F79" font-weight="bold" text-anchor="start">MOUSE  クリック・スクロール</text>
 <rect x="1517" y="62" width="214" height="52" rx="26" fill="#087F79" stroke="none" stroke-width="1"/>
 <text x="1624" y="97" font-size="24" fill="white" font-weight="bold" text-anchor="middle">L1 · M Layout</text>
@@ -251,5 +251,5 @@
 <text x="1214" y="934" font-size="21" fill="#193047" font-weight="normal" text-anchor="start">押したままボールを動かす。</text>
 <text x="1214" y="965" font-size="21" fill="#193047" font-weight="normal" text-anchor="start">Mouse＋Fnは図の動作とは異なる。</text>
 <text x="65" y="1037" font-size="21" fill="#865F20" font-weight="normal" text-anchor="start">専用Hyper＝Ctrl＋Alt＋Cmd（Shiftなし）／左Fnのみ置換。他キー・スクロール設定はv1.2を維持。</text>
-<text x="65" y="1072" font-size="18" fill="#536A7E" font-weight="normal" text-anchor="start">試用版・実機保存配列／打鍵は未確認 / ボールは模式図・右RAltキーなし / Source: 63b0b40b68a0</text>
+<text x="65" y="1072" font-size="18" fill="#536A7E" font-weight="normal" text-anchor="start">Hyper J/K本人確認済・全打鍵／実機保存配列は未確認 / 右RAltキーなし / Source: 63b0b40b68a0</text>
 </svg>

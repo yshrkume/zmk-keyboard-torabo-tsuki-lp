@@ -1,0 +1,99 @@
+{
+  "profile": "hhkb-mac",
+  "version": "1.3",
+  "accepted_on": "2026-09-15",
+  "recorded_at": "2026-09-15T17:10:46+0900",
+  "acceptance_scope": "Approved left Fn to dedicated Hyper change; user confirmed requested Hyper+J/K window actions after transfer. Not a complete keymap, modifier rollover, or cross-transport acceptance.",
+  "user_feedback": "できた",
+  "hardware": "torabo-tsuki LP(M), 50 switches, right trackball",
+  "key_positions_version": "1.3",
+  "change": {
+    "base_m_position": 44,
+    "base_l_position": 58,
+    "before": "&mo 2",
+    "after": "&kp LC(LA(LGUI))",
+    "modifiers": [
+      "Ctrl",
+      "Alt",
+      "GUI"
+    ],
+    "shift": false,
+    "remaining_fn_m_position": 45,
+    "other_bindings_unchanged": true
+  },
+  "firmware": [
+    {
+      "file": "torabo_tsuki_lp_right_central.uf2",
+      "side": "right",
+      "role": "central",
+      "sha256": "6bc2bf1fc5e0f3721519182b9e687dc4a8ef15b0e2b8f66213783d52e64cb59d",
+      "size_bytes": 518656,
+      "provenance": "Exact reviewed build transferred 2026-09-15 17:05 JST; Hyper+J/K user-confirmed afterward"
+    },
+    {
+      "file": "torabo_tsuki_lp_left_peripheral.uf2",
+      "side": "left",
+      "role": "peripheral",
+      "sha256": "2735f7e8a217785f60260d58fc5266daa4b4c12225f8479c0929a136df3afae1",
+      "size_bytes": 361472,
+      "provenance": "Unchanged left image transferred 2026-09-14",
+      "source_snapshot": "left-keymap.keymap",
+      "source_sha256": "5004230b62a6e8f2782c7ba576013fe55c2ce59b55d1061093202e8ee09b0797"
+    }
+  ],
+  "scroll": {
+    "active_layer": 1,
+    "vertical_raw_ratio": "1/20",
+    "horizontal_raw_ratio": "1/2",
+    "unchanged_from": "hhkb-mac-v1.2",
+    "base_cursor_unchanged": true
+  },
+  "source": {
+    "path": "config/keymap.keymap",
+    "sha256": "63b0b40b68a01cbbb67c684ecad3736128b1a26589eaf0a6638ae7f16127988f",
+    "release_snapshot": "keymap.keymap",
+    "scope": "right Central",
+    "matches_transferred_build_source": true,
+    "source_comments": "Verification-pending comments describe build time. Current verification scope is recorded in this release metadata."
+  },
+  "dependencies": {
+    "path": "config/west.yml",
+    "sha256": "23123af6ddbc5748132edd6855684e366f01efd771069c6419f8c19d6ed9945a",
+    "release_snapshot": "dependencies-frozen.yml",
+    "build_image": "zmkfirmware/zmk-build-arm@sha256:edb1c953438c6f720ddb79c3762f3972013b7fbbaf4fff3592fc869983e7afc5",
+    "vendor_commit": "544d3e367b8efcce53a352e0dd314de2100d30b3"
+  },
+  "runtime": {
+    "right_transfer_time": "2026-09-15T17:05:13+0900",
+    "copy_exit_code": 0,
+    "sync_exit_code": 0,
+    "usb_hid_reenumerated": true,
+    "hyper_jk_user_confirmed": true,
+    "hyper_test_transport_explicitly_reported": false,
+    "updated_ble_test": false,
+    "full_firmware_readback": false,
+    "studio_saved_keymap_readback": false,
+    "bluetooth_slot_assignments": "not inspected",
+    "left_reflashed": false,
+    "settings_reset": false,
+    "studio_restore": false,
+    "amical_changed": false
+  },
+  "known_limitations": [
+    "No physical right Alt; Amical Hyper+V change deferred",
+    "Right Fn only; same-hand Fn chords and all shortcuts not comprehensively tested",
+    "USB HID recognition and user Hyper+J/K confirmation are not complete firmware or Studio readback",
+    "UF2 does not back up Studio saved settings or Bluetooth pairing secrets"
+  ],
+  "validation": {
+    "fixed_dependency_build": "right and left builds passed",
+    "source_and_dts_diff": "Only Base L58 binding changed; right Kconfig unchanged from v1.2",
+    "source_commit": "e9ac3af",
+    "uf2_header_block_family_checks": "PASS: 1013 right UF2 blocks; nRF52840; application address range",
+    "left_deployed_snapshot_preserved": true,
+    "left_current_source_build_sha256": "cc5aeebabeff9de3ce4a1ac487ff21e8b4b01e6b45d7054bb9651f91649084dd",
+    "left_current_source_build_adopted": false,
+    "github_actions_run": false,
+    "independent_review": "PASS: firmware/DTS/Kconfig and all 4x50 diagram bindings; visual review and docs scope checked"
+  }
+}

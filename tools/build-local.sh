@@ -54,5 +54,5 @@ cp /repo/config/keymap.keymap "$TMPDIR/keymap.keymap"
 cp "$TMPDIR/"* /artifacts/
 # Portable relative filenames; do not reference ephemeral container paths.
 (cd /artifacts && sha256sum ./*.uf2 keymap.keymap dependencies-frozen.yml > SHA256SUMS)
-printf '%s\n' 'BUILT, NOT FLASHED. Compare with releases/hhkb-mac-v1.2 before adopting.' > /artifacts/build-status.txt
+printf '%s\n' 'BUILT, NOT FLASHED. Compare with releases/hhkb-mac-v1.3 before adopting.' > /artifacts/build-status.txt
 CONTAINER_SCRIPT
