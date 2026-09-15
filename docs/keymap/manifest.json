@@ -1,12 +1,36 @@
 {
-  "keymap_sha256": "32f9b41d82239d383783e0ab6a554cc4bd6566e675887f4ada3ae3d0f20e7899",
+  "profile": "hhkb-mac-v1.3",
+  "status": "transferred-not-key-verified",
+  "keymap_sha256": "63b0b40b68a01cbbb67c684ecad3736128b1a26589eaf0a6638ae7f16127988f",
   "size": [
     1800,
     1100
   ],
-  "diagram_revision": "physical-correction-2026-09-14",
+  "diagram_revision": "dedicated-left-thumb-hyper-2026-09-15",
   "source_position_count": 52,
   "mounted_switch_count": 50,
+  "hyper": {
+    "m": 44,
+    "l": 58,
+    "binding": "&kp LC(LA(LGUI))",
+    "modifiers": [
+      "Ctrl",
+      "Alt",
+      "Cmd"
+    ],
+    "shift": false
+  },
+  "fn_positions": [
+    {
+      "m": 45,
+      "l": 59
+    }
+  ],
+  "mouse_scroll": {
+    "vertical": "1/20",
+    "horizontal": "1/2",
+    "unchanged_from": "hhkb-mac-v1.2"
+  },
   "removed_positions": [
     {
       "m": 47,
@@ -26,7 +50,7 @@
   "layers": [
     {
       "slug": "base",
-      "file": "torabo-tsuki-lp-m-v1.1-base.svg",
+      "file": "torabo-tsuki-lp-m-v1.3-base.svg",
       "stack": [
         0
       ],
@@ -879,10 +903,10 @@
             625,
             470
           ],
-          "binding": "&mo 2",
+          "binding": "&kp LC(LA(LGUI))",
           "effective_layer": 0,
-          "label": "Fn",
-          "base_label": "Fn",
+          "label": "Hyper",
+          "base_label": "Hyper",
           "held": false,
           "changed_in_this_layer": false
         },
@@ -985,7 +1009,7 @@
     },
     {
       "slug": "fn",
-      "file": "torabo-tsuki-lp-m-v1.1-fn.svg",
+      "file": "torabo-tsuki-lp-m-v1.3-fn.svg",
       "stack": [
         2,
         0
@@ -1839,11 +1863,11 @@
             625,
             470
           ],
-          "binding": "&mo 2",
+          "binding": "&kp LC(LA(LGUI))",
           "effective_layer": 0,
-          "label": "Fn",
-          "base_label": "Fn",
-          "held": true,
+          "label": "Hyper",
+          "base_label": "Hyper",
+          "held": false,
           "changed_in_this_layer": false
         },
         {
@@ -1945,7 +1969,7 @@
     },
     {
       "slug": "mouse",
-      "file": "torabo-tsuki-lp-m-v1.1-mouse.svg",
+      "file": "torabo-tsuki-lp-m-v1.3-mouse.svg",
       "stack": [
         1,
         0
@@ -2799,10 +2823,10 @@
             625,
             470
           ],
-          "binding": "&mo 2",
+          "binding": "&kp LC(LA(LGUI))",
           "effective_layer": 0,
-          "label": "Fn",
-          "base_label": "Fn",
+          "label": "Hyper",
+          "base_label": "Hyper",
           "held": false,
           "changed_in_this_layer": false
         },
@@ -2905,7 +2929,7 @@
     },
     {
       "slug": "function",
-      "file": "torabo-tsuki-lp-m-v1.1-function.svg",
+      "file": "torabo-tsuki-lp-m-v1.3-function.svg",
       "stack": [
         3,
         2,
@@ -3760,11 +3784,11 @@
             625,
             470
           ],
-          "binding": "&mo 2",
+          "binding": "&kp LC(LA(LGUI))",
           "effective_layer": 0,
-          "label": "Fn",
-          "base_label": "Fn",
-          "held": true,
+          "label": "Hyper",
+          "base_label": "Hyper",
+          "held": false,
           "changed_in_this_layer": false
         },
         {

@@ -1,11 +1,11 @@
 # torabo-tsuki LP(M) — hhkb-mac
 
-**常用プロファイル：`hhkb-mac` / 採用版：`v1.2`（2026-09-15）**
+**常用プロファイル：`hhkb-mac` / 実機の最終確認版：`v1.2` / 試用中：`v1.3`（右へ転送済み・打鍵確認待ち、2026-09-15）**
 
 GitHub：[`yshrkume/zmk-keyboard-torabo-tsuki-lp`](https://github.com/yshrkume/zmk-keyboard-torabo-tsuki-lp)（**非公開・独立repo**）。メーカー由来の履歴・LICENSEは維持する。
 
 右トラックボール・50キー。右が **Central**、左が **Peripheral**。両方にCentralを書かない。
-キー配置はv1.1のまま、Mouseを押した上下スクロールを直前版の80％へ調整。本人が「これくらいでいいよ」と採用した。**採用確認はスクロールの操作感についてで、全キー・全ショートカットの動作保証ではない。**
+v1.2はMouseを押した上下スクロールを直前版の80％へ調整し、本人が「これくらいでいいよ」と採用した版。**v1.3は左Fnだけを左親指の専用Hyperへ変更する決定済み配列で、右Fn・左右Space・クリック・スクロールを維持する。** 配列図は編集ソースを示すもので、実機から読んだ状態ではない。
 
 ## まず見るもの
 
@@ -15,7 +15,7 @@ GitHub：[`yshrkume/zmk-keyboard-torabo-tsuki-lp`](https://github.com/yshrkume/z
 | ビルド依存 | [`config/west.yml`](config/west.yml)：採用時の全依存コミットを固定 |
 | 対象の左右・ビルド方法 | [`build.yaml`](build.yaml) / [`tools/build-local.sh`](tools/build-local.sh) |
 | **採用済みUF2・ソーススナップショット・SHA・状態** | [`releases/hhkb-mac-v1.2/`](releases/hhkb-mac-v1.2/) / [`release.json`](releases/hhkb-mac-v1.2/release.json) |
-| 4層の配列図 | [Base](docs/keymap/torabo-tsuki-lp-m-v1.1-base.svg) / [Fn](docs/keymap/torabo-tsuki-lp-m-v1.1-fn.svg) / [Mouse](docs/keymap/torabo-tsuki-lp-m-v1.1-mouse.svg) / [Function](docs/keymap/torabo-tsuki-lp-m-v1.1-function.svg) |
+| v1.3の4層の配列図（試用版） | [Base](docs/keymap/torabo-tsuki-lp-m-v1.3-base.svg) / [Fn](docs/keymap/torabo-tsuki-lp-m-v1.3-fn.svg) / [Mouse](docs/keymap/torabo-tsuki-lp-m-v1.3-mouse.svg) / [Function](docs/keymap/torabo-tsuki-lp-m-v1.3-function.svg) |
 | 新しいビルド結果 | `artifacts/local-build/`：未採用。採用版を上書きしない |
 | 過去の試用・ローカル調査記録 | `artifacts/*candidate/` / `local-backup/`：正本ではなくGit対象外 |
 
@@ -30,7 +30,17 @@ GitHub：[`yshrkume/zmk-keyboard-torabo-tsuki-lp`](https://github.com/yshrkume/z
 
 接続先を追加したら「枠番号・機器の呼び名・確認日」だけを私用台帳に記録する。Bluetoothアドレス・ペアリング鍵は共有しない。[ZMK Bluetooth仕様](https://zmk.dev/docs/keymaps/behaviors/bluetooth)
 
-## 現在の設定と操作
+## v1.3の操作（右へ転送済み・打鍵確認待ち）
+
+変更はBaseの **M44 / L58の1キーだけ**：`&mo 2` → `&kp LC(LA(LGUI))`。左Spaceの右隣がHyper、右親指のM45 / L59だけがFnになる。Hyperは押している間 **Ctrl＋Option＋Command、Shiftなし**を送る。[ZMKの複合修飾キー](https://zmk.dev/docs/keymaps/modifiers)
+
+- 左の普段使いSpaceと、Nの左にある右の補助Spaceを両方維持。左Cmd＋右SpaceでRaycast。
+- 左Hyper＋J / K：左右半分、H / L：左右2/3、U / I / O：3分割、右Enter：最大化、Tab：ウィンドウ切替（既存Raycast設定）。
+- 左Hyper＋右Fn＋Q / W / E：Hyper＋1 / 2 / 3。音声デバイス切替は物理3キーになる。
+- 右Fn＋S：`-`（日本語入力中の長音）。右Fn＋Q〜P：数字、右Fn＋H/J/K/L：矢印。
+- Fnを左手だけで使う経路はなくなる。右Fn＋右側の数字・矢印は右親指と右の他指の同時押し。右手でボールを操作しながらのFn保持も制約になるため、実機で確認する。
+- タップ／ホールド兼用・コンボ・ワンショットは追加しない。両Enter・両Shift・Cmd・Ctrl・Alt・Mouse・左Clickは動かさない。
+- toraboはZMKから3修飾を直接送る。MacBookは既存のKarabiner右Command方式を維持し、toraboの`Modify events`をONにしない。ZMKのHyperは通常の修飾なので矢印にも掛かるが、MacBookの旧Karabiner方式は対象キー列挙型であり完全同一ではない。
 
 ```dts
 // Mouse layer 1 only; Base cursor processing is unchanged.
@@ -40,9 +50,9 @@ input-processors = <&zip_y_scaler 1 10 &zip_xy_to_scroll_mapper &zip_scroll_scal
 - Mouse保持：縦1/20、横1/2（センサーの入力値に対する倍率）。通常カーソルは変更しない。
 - BaseのB右隣：左クリック。Fn＋同じキー：右クリック。
 - Mouse＋F / D / S：左 / 右 / 中クリック。
-- Fn：数字・記号・矢印。Fnを先に保持→左下Esc位置も保持：Function。
+- **右Fn**：数字・記号・矢印。右Fnを先に保持→左下Esc位置も保持：Function。左HyperではFunctionへ入れない。
 - Function＋Z / X：USB / Bluetooth出力。Function＋A / S / D：BT 0 / 1 / 2。
-- **Hyper / 右Altは物理キーがないため未割当**。右ボール部分のデータ上のRGUI/RALTを実際に押せるキーと解釈しない。
+- **右Altは物理キーなしのまま**。Amicalの音声入力割当は今回のファーム変更に含めない。右ボール部分のデータ上のRGUI/RALTを実際に押せるキーと解釈しない。ZMKのFnはMacのfn／地球儀とは別物。
 
 Mの配列データは52位置、右ボールでM47・M48の2スイッチがなくなり実装は50キー。ソースはメーカー互換の66 bindingsを保持している。
 
@@ -83,13 +93,33 @@ REPO='/absolute/path/to/zmk-keyboard-torabo-tsuki-lp'
 - Dockerイメージdigestと`config/west.yml`の全依存SHAを固定。`west update`はこの固定値への同期であり、main/v0.3の最新へ進めない。
 - 依存に未コミット変更があれば停止する。初回は依存の取得にネットワーク・容量が必要。
 - 成果物は`artifacts/local-build/`。依存一覧・DTS・Kconfig・SHAも保存する。
-- 正規ソースからの再ビルドで、右UF2は採用版とバイト完全一致を確認済み。
+- **v1.2ソース**からの再ビルドでは、右UF2が採用版とバイト完全一致することを確認済み。今のv1.3ソースの右UF2は別物であり、v1.2との一致を期待しない。
 - 左は初回の旧ソースで動いているため、現在の共通ソースから生成した左UF2は採用版とSHAが異なる。ビルド成功のみで未採用・未転送。復元には必ず`releases/`の既存左UF2を使う。左の元ソースも`left-keymap.keymap`として同梱した。
 - GitHub Actionsの対象もこの左右だけ。**手動実行（workflow_dispatch）のみ**で、pushでは起動しない。CIは未実行で、ホスト側のビルドイメージもローカルの固定digestと同一とは保証しない。復元にはCIの最新成果物ではなく採用版を使う。
 
-## 復元・書き込み
+## v1.3のビルド記録・適用手順
 
-**設定はすでに適用済み。管理整備のための再書き込みは不要。** 復元するときは`releases/hhkb-mac-v1.2/`のUF2を使う。古い`artifacts/`直下の同名ファイルと取り違えない。
+2026-09-15、固定依存で左右ともビルド成功。**17:05 JSTに右Centralへ転送済み（cp・sync終了コード0）、USB通常HIDへの復帰を確認。打鍵・更新後BLE・Studio読取は未確認**。ブランチは`feat/hhkb-mac-v1.3-hyper`、GitHubへのpushと採用タグ作成は未実施。
+
+| 対象 | SHA-256 |
+|---|---|
+| `config/keymap.keymap` | `63b0b40b68a01cbbb67c684ecad3736128b1a26589eaf0a6638ae7f16127988f` |
+| `artifacts/local-build/torabo_tsuki_lp_right_central.uf2` | `6bc2bf1fc5e0f3721519182b9e687dc4a8ef15b0e2b8f66213783d52e64cb59d` |
+
+1. **ボールのある右側だけ**をMacへUSB接続し、USB機器と物理側を確認する。別のUSBシリアル機器をtoraboだと推測しない。
+2. 下の書き込み手順で、**上表のv1.3右UF2**を転送する。左のキー変更でも配列を処理するのは右Central。左Peripheralは現在のままにする。
+3. Hyper保持→J→K→Lを離さず連続操作し、毎回3修飾が続くこと・Hyperを離すと通常入力へ戻ることを確認する。Shiftは含まれない。
+4. 左Space、左Cmd＋右Space、右Fn＋S、右Fn＋右側数字／矢印、Shift＋右Fn＋矢印、Functionの出入り、Hyper＋右Fn＋Q/W/E、クリックとMouse縦横を確認する。
+5. USB/BLE・再起動後も確認する。ソースのHyperが反映されなければStudio保存配列を調べる。**いきなりRestore／settings_resetしない**。
+6. 本人の試用確認後にのみ、v1.3の採用スナップショット・タグを作る。図の「試用版」表記もその時点で更新する。転送記録は確認前でも残す。
+
+転送記録：`local-backup/right-hyper-v1.3-flash-record-2026-09-15T17-05-13+0900.json`（Git対象外）。これはファイル転送とUSB再認識の記録であり、フラッシュ全領域の読戻しやキー動作の確認ではない。左への転送、ペアリング消去、Studio Restoreは行っていない。
+
+`artifacts/`はGit対象外。再生成できるソースと固定依存を保存し、候補UF2を採用済みフォルダへ混ぜない。
+
+## v1.2への復元・共通の書き込み操作
+
+**v1.3の右UF2は転送済み、Hyper打鍵は確認待ち。v1.2は最終採用確認版。** 最終確認版へ戻すときは`releases/hhkb-mac-v1.2/`のUF2を使う。v1.3を試す場合は上のビルド記録のファイルを使い、同名UF2を取り違えない。
 
 | 物理側 | 採用版ディレクトリ内のファイル | SHA-256 |
 |---|---|---|

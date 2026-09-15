@@ -1,5 +1,7 @@
-// torabo-tsuki LP(M), HHKB-Mac v1.2, accepted 2026-09-15.
-// Key positions remain v1.1; Mouse vertical scroll is 1/20, horizontal 1/2.
+// torabo-tsuki LP(M), HHKB-Mac v1.3, selected 2026-09-15; runtime verification pending.
+// Only Base L58/M44 changes: left thumb Fn -> dedicated Ctrl+Alt+GUI (no Shift).
+// Right thumb L59/M45 remains the sole Fn. All other bindings stay at v1.2.
+// Mouse vertical scroll remains 1/20, horizontal 1/2; Base cursor unchanged.
 // 66 bindings retained for the upstream L-layout storage and Keymap Editor.
 // Studio saved keymaps are separate runtime state: inspect before any Restore.
 // M Layout is a display choice, not a reason to reset stored settings.
@@ -30,7 +32,7 @@
                 &kp TAB  &kp Q  &kp W  &kp E  &kp R  &kp T  &kp Y  &kp U  &kp I  &kp O  &kp P  &kp BSPC
                 &kp LCTRL  &kp A  &kp S  &kp D  &kp F  &kp G  &none  &none  &kp H  &kp J  &kp K  &kp L  &kp SEMI  &kp SQT
                 &kp LSHFT  &kp Z  &kp X  &kp C  &kp V  &kp B  &mkp LCLK  &kp SPACE  &kp N  &kp M  &kp COMMA  &kp DOT  &kp FSLH  &kp RSHFT
-                &kp ESC  &kp RET  &mo 1  &kp LALT  &kp LGUI  &kp SPACE  &mo 2  &mo 2  &kp RET  &kp RGUI  &kp RALT  &kp LBKT  &kp RBKT  &kp BSLH
+                &kp ESC  &kp RET  &mo 1  &kp LALT  &kp LGUI  &kp SPACE  &kp LC(LA(LGUI))  &mo 2  &kp RET  &kp RGUI  &kp RALT  &kp LBKT  &kp RBKT  &kp BSLH
             >;
         };
         layer_1 {
