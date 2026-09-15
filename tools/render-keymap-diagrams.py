@@ -1,0 +1,198 @@
+#!/usr/bin/env python3
+"""Generate exact SVG keymap reference sheets; never access a device.
+
+SVG sources and a machine-readable manifest are written beneath --output-dir.
+Rasterize the SVGs with a local SVG renderer for Obsidian PNG attachments.
+"""
+import argparse
+import hashlib
+import html
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+KEYMAP = ROOT / 'config/keymap.keymap'
+SHIELD = ROOT / 'boards/shields/torabo_tsuki_lp'
+# Official M PCB: right-trackball cutout removes SW68/SW67 (M47/M48, L61/L62).
+# Layout data still has 52 entries; this physical reference has 50 switches.
+BALL_POSITIONS = {47, 48}
+W, H = 1800, 1100
+FONT = '"Arial Unicode MS", "Hiragino Sans", sans-serif'
+INK, MUTED = '#193047', '#536A7E'
+COLORS = {'base': '#245A88', 'fn': '#B26B07', 'mouse': '#087F79', 'function': '#7040A0'}
+
+
+def parse_sources():
+    source = KEYMAP.read_text()
+    layers = []
+    for n in range(4):
+        block = re.search(r'layer_' + str(n) + r'\s*\{(.*?)\n\s*\};', source, re.S).group(1)
+        raw = re.search(r'bindings\s*=\s*<(.*?)>;', block, re.S).group(1)
+        bindings = [tuple(x.split()) for x in re.findall(r'&[^&]+', raw)]
+        assert len(bindings) == 66, (n, len(bindings))
+        layers.append(bindings)
+    transforms = (SHIELD / 'torabo_tsuki_lp.dtsi').read_text()
+    def rc(size):
+        part = re.search(r'size_' + size + r'_transform:.*?map\s*=\s*<(.*?)>;', transforms, re.S).group(1)
+        return re.findall(r'RC\((\d+),(\d+)\)', part)
+    lmap, mmap = rc('l'), rc('m')
+    positions = [lmap.index(p) for p in mmap]
+    assert positions == list(range(12, 30)) + list(range(32, 66))
+    physical = (SHIELD / 'torabo_tsuki_lp_layouts.dtsi').read_text().split('physical_layout_m:')[1].split('physical_layout_l:')[0]
+    geometry = [list(map(int, re.findall(r'-?\d+', line))) for line in re.findall(r'<&key_physical_attrs\s+([^>]+)>', physical)]
+    assert len(geometry) == len(positions) == 52
+    assert all(len(g) == 7 for g in geometry)
+    return source, layers, positions, geometry
+
+
+NAMES = {'TAB': 'Tab', 'BSPC': 'Bksp', 'LCTRL': 'Ctrl', 'LSHFT': 'Shift', 'RSHFT': 'Shift',
+         'LALT': 'Alt', 'RALT': 'RAlt', 'LGUI': 'Cmd', 'RGUI': 'Hyper', 'SPACE': 'Space',
+         'RET': 'Enter', 'ESC': 'Esc', 'SEMI': ';', 'SQT': "'", 'COMMA': ',', 'DOT': '.',
+         'FSLH': '/', 'BSLH': '\\', 'LBKT': '[', 'RBKT': ']', 'GRAVE': '`', 'MINUS': '-',
+         'EQUAL': '=', 'LEFT': '←', 'DOWN': '↓', 'UP': '↑', 'RIGHT': '→',
+         'HOME': 'Home', 'END': 'End', 'PG_UP': 'PgUp', 'PG_DN': 'PgDn', 'DEL': 'Del'}
+SHIFT = {'N1': '!', 'N2': '@', 'N3': '#', 'N4': '$', 'N5': '%', 'N6': '^', 'N7': '&',
+         'N8': '*', 'N9': '(', 'N0': ')', 'GRAVE': '~', 'MINUS': '_', 'EQUAL': '+',
+         'SEMI': ':', 'SQT': '"', 'COMMA': '<', 'DOT': '>', 'FSLH': '?', 'LBKT': '{', 'RBKT': '}', 'BSLH': '|'}
+
+
+def label(b):
+    if b[0] == '&kp':
+        k = b[1]
+        return k[1:] if re.fullmatch('N[0-9]', k) else NAMES.get(k, k)
+    if b[0] == '&mo': return {'1': 'Mouse', '2': 'Fn', '3': 'F層'}[b[1]]
+    if b[0] == '&mkp': return {'LCLK': '左Click', 'RCLK': '右Click', 'MCLK': '中Click'}[b[1]]
+    if b[0] == '&bt': return 'BT ' + b[2]
+    if b[0] == '&out': return {'OUT_USB': 'USB', 'OUT_BLE': 'BLE'}[b[1]]
+    if b[0] == '&none': return '—'
+    raise ValueError(b)
+
+
+SHEETS = [
+    dict(slug='base', layer=0, stack=[0], title='BASE  基本配列', sub='通常の文字入力。右手でボールを動かし、左手でクリック。', held=[],
+         legend='青＝修飾キー   黄＝Fn   緑＝Mouse   ピンク＝クリック   丸＝トラックボール',
+         cards=[('クリックとドラッグ', ['Bの右隣の「左Click」を押す。', 'ドラッグ：左Clickを押したまま', 'ボールを動かす。']),
+                ('右クリックへの近道', ['左右どちらかのFnを押したまま', '左Clickを押す → 右クリック。', '通常層に専用の右Clickはない。']),
+                ('Macのショートカット', ['左Cmd＋右の追加Space → Raycast', 'Hyper・RAltの物理キーはない。', '移動案はノートに別記／まだ未適用。'])]),
+    dict(slug='fn', layer=2, stack=[2, 0], title='FN  数字・記号・移動', sub='左右どちらかのFnを押している間だけ有効。離すとBaseへ戻る。', held=[44, 45],
+         legend='色付き＝この層で変更   薄いキー＝Baseを継承   キー下部＝元の位置   右上＝Shift併用',
+         cards=[('数字とUS記号', ['Q〜Pの位置で 1〜0 を入力。', 'Shiftを足すと右上の記号になる。', 'Bksp位置のDelは前方削除。']),
+                ('矢印と右クリック', ['H J K L → ← ↓ ↑ →', '左Click位置 → 右クリック。', 'Shift＋Fn＋矢印で範囲を選択。']),
+                ('Function層を開く', ['① Fnを先に押し、そのまま保持。', '② 左下Esc位置の「F層」も保持。', 'このFnはMacのfn／地球儀とは別。'])]),
+    dict(slug='mouse', layer=1, stack=[1, 0], title='MOUSE  クリック・スクロール', sub='左最下段のMouseを押している間だけ有効。Fnは同時に押さない。', held=[40],
+         legend='緑＝この層のクリック   濃い緑＝押し続けるMouse   薄いキー＝Baseを継承',
+         cards=[('3種類のクリック', ['Mouse＋F → 左クリック', 'Mouse＋D → 右クリック', 'Mouse＋S → 中央クリック']),
+                ('ボールがスクロールになる', ['Mouseを保持してボールを動かす。', '離すと通常のカーソル移動へ戻る。', '方向・感度は実機で要確認。']),
+                ('ドラッグはBaseで', ['Mouseを離してから、左Clickを', '押したままボールを動かす。', 'Mouse＋Fnは図の動作とは異なる。'])]),
+    dict(slug='function', layer=3, stack=[3, 2, 0], title='FUNCTION  Fキー・接続切替', sub='① 左右どちらかのFnを押し続ける → ② 左下Esc位置も押し続ける。逆順では開かない。', held=[38, 44, 45],
+         legend='紫＝Functionで変更   淡い黄＝Fnから継承   薄いキー＝Baseから継承',
+         cards=[('F1〜F12', ['Q〜P → F1〜F10', '[ と ] の位置 → F11 と F12', '両方のFnではなく、Fnは片方でよい。']),
+                ('出力・接続先の切替', ['Z位置：USB ／ X位置：Bluetooth', 'A・S・D位置：BTプロファイル0・1・2', 'ペアリング消去ではない。入力先が変わる。']),
+                ('終わるとき', ['操作キー → Esc位置 → Fnの順に離す。', '矢印などは押し続けているFnから継承。', 'この層を閉じてから通常入力へ戻る。'])]),
+]
+
+
+def text(x, y, s, size=22, color=INK, weight='normal', anchor='start'):
+    return f'<text x="{x}" y="{y}" font-size="{size}" fill="{color}" font-weight="{weight}" text-anchor="{anchor}">{html.escape(s)}</text>'
+
+
+def rect(x, y, w, h, fill, stroke='none', radius=15, width=1):
+    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{radius}" fill="{fill}" stroke="{stroke}" stroke-width="{width}"/>'
+
+
+def sheet_svg(spec, layers, positions, geometry, keymap_sha):
+    accent = COLORS[spec['slug']]
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">',
+           f'<style>text{{font-family:{html.escape(FONT, quote=False)};}}</style>',
+           '<title>' + html.escape(spec['title'] + ' — torabo-tsuki LP(M) v1.1 物理訂正版') + '</title>',
+           rect(0, 0, W, H, '#F5F4EF', radius=0),
+           text(65, 44, 'torabo-tsuki LP(M)  /  v1.1 物理訂正版：50キー＋右ボール', 23, MUTED),
+           text(65, 108, spec['title'], 46, accent, 'bold'),
+           rect(1517, 62, 214, 52, accent, radius=26), text(1624, 97, f'L{spec["layer"]} · M Layout', 24, 'white', 'bold', 'middle'),
+           text(65, 154, spec['sub'], 25, INK),
+           text(65, 200, spec['legend'], 21, MUTED),
+           rect(45, 225, 1710, 568, 'white', '#DEE3E7', radius=24),
+           text(80, 262, 'LEFT / 左手', 19, MUTED, 'bold'), text(1538, 262, 'RIGHT / 右手', 19, MUTED, 'bold'),
+           '<g transform="translate(73,282)">']
+    data = []
+    for m, (li, g) in enumerate(zip(positions, geometry)):
+        if m in BALL_POSITIONS:
+            continue
+        for effective_layer in spec['stack']:
+            binding = layers[effective_layer][li]
+            if binding[0] != '&trans': break
+        main = label(binding)
+        base = label(layers[0][li])
+        changed = effective_layer == spec['layer'] and spec['layer'] != 0
+        held = m in spec['held']
+        fill, stroke, color = '#F1F4F7', '#CDD6DD', INK
+        if spec['layer'] == 0:
+            fill = '#FAFBFC'
+            if binding[0] == '&mo': fill, stroke = ('#DCF1ED', '#79BEB1') if binding[1] == '1' else ('#FFF0D0', '#D9B36F')
+            if binding[0] == '&mkp': fill, stroke = '#FFE3DE', '#DDA59B'
+            if binding[0] == '&kp' and binding[1] in ('LCTRL','LSHFT','RSHFT','LALT','RALT','LGUI'): fill, stroke = '#E2EDFA', '#A3BFDC'
+            if binding == ('&kp', 'RGUI'): fill, stroke = '#EFE3FB', '#B6A0CF'
+        elif changed:
+            fill, stroke = {'fn': ('#FFF0D0', '#D9B36F'), 'mouse': ('#DCF1ED', '#79BEB1'), 'function': ('#EFE3FB', '#B6A0CF')}[spec['slug']]
+        elif effective_layer == 2:
+            fill, stroke = '#FFF7E8', '#DED1BB'
+        if held: fill, stroke, color = accent, accent, 'white'
+        w, h, x, y, rotation, rx, ry = g
+        out.append(f'<g data-m-index="{m}" data-l-index="{li}" data-effective-layer="{effective_layer}" data-binding="{html.escape(" ".join(binding))}" transform="rotate({rotation / 100} {rx} {ry})">')
+        out.append(rect(x+4, y+5, w-8, h-10, fill, stroke, 12, 1.5))
+        font = 31 if len(main) <= 2 else 25 if len(main) <= 4 else 22
+        if main in ('←','↓','↑','→'): font = 38
+        out.append(text(x+w/2, y+53, main, font, color, 'bold', 'middle'))
+        sub = '保持' if held else ('元: '+base if main != base else '')
+        if sub: out.append(text(x+w/2, y+78, sub, 15, color if held else MUTED, anchor='middle'))
+        if binding[0] == '&kp' and binding[1] in SHIFT and not held:
+            out.append(text(x+w-13, y+26, SHIFT[binding[1]], 17, MUTED, anchor='end'))
+        out.append('</g>')
+        data.append(dict(m=m, l=li, physical=g, binding=' '.join(binding), effective_layer=effective_layer,
+                         label=main, base_label=base, held=held, changed_in_this_layer=changed))
+    # Ball is not a key. The two source entries remain stored, but are not pressable.
+    out.append('<g data-component="trackball" data-removed-m-indices="47 48">')
+    out.append('<circle cx="1230" cy="395" r="79" fill="#E5EBEF" stroke="#8295A6" stroke-width="2"/>')
+    out.append('<circle cx="1230" cy="395" r="62" fill="#BACAD5" stroke="#6B879A" stroke-width="2"/>')
+    out.append('<ellipse cx="1210" cy="374" rx="20" ry="12" fill="#DEE8EE"/>')
+    out.extend([text(1230, 407, 'BALL', 25, INK, 'bold', 'middle'), text(1230, 491, 'キーではありません', 17, MUTED, anchor='middle')])
+    out.append('</g>')
+    out.append('</g>')
+    for i, (title, lines) in enumerate(spec['cards']):
+        x, y = 65+i*563, 818
+        out.append(rect(x, y, 545, 180, 'white', '#DEE3E7', radius=18))
+        out.append(rect(x+20, y+23, 5, 26, accent, radius=2))
+        out.append(text(x+38, y+47, title, 27, accent, 'bold'))
+        for j, line in enumerate(lines): out.append(text(x+23, y+85+j*31, line, 21))
+    out.extend([text(65, 1037, '右ボール部分のHyper／RAlt表記を訂正。残る50キーはv1.1ソースの割当／実機保存配列は未読取。', 21, '#865F20'),
+                text(65, 1072, '52データ位置 − ボールの2位置 ＝ 50キー / ボールの径・位置は模式図 / Source: '+keymap_sha[:12], 18, MUTED), '</svg>'])
+    return '\n'.join(out), data
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--output-dir', type=Path, default=ROOT/'artifacts/diagrams')
+    p.add_argument('--dry-run', action='store_true')
+    args = p.parse_args()
+    assert args.output_dir.is_absolute(), '--output-dir must be absolute'
+    source, layers, positions, geometry = parse_sources()
+    sha = hashlib.sha256(source.encode()).hexdigest()
+    assert sha == '32f9b41d82239d383783e0ab6a554cc4bd6566e675887f4ada3ae3d0f20e7899', 'Firmware source changed: review diagram notes before regenerating'
+    manifest = dict(keymap_sha256=sha, size=[W, H], diagram_revision='physical-correction-2026-09-14', source_position_count=52, mounted_switch_count=50, removed_positions=[dict(m=m, l=positions[m], stored_base_binding=' '.join(layers[0][positions[m]])) for m in sorted(BALL_POSITIONS)], hardware_evidence=['https://github.com/sekigon-gonnoc/torabo-tsuki-lp/blob/master/build-guide.md', 'https://github.com/sekigon-gonnoc/torabo-tsuki-lp/blob/master/pcb/M-size/torabo-tsuki-lp-M.kicad_pcb'], layers=[])
+    for spec in SHEETS:
+        svg, data = sheet_svg(spec, layers, positions, geometry, sha)
+        name = 'torabo-tsuki-lp-m-v1.1-'+spec['slug']+'.svg'
+        assert len(data) == 50
+        assert not ({k["m"] for k in data} & BALL_POSITIONS)
+        manifest['layers'].append(dict(slug=spec['slug'], file=name, stack=spec['stack'], keys=data))
+        if not args.dry_run:
+            args.output_dir.mkdir(parents=True, exist_ok=True)
+            (args.output_dir/name).write_text(svg)
+        print(('DRY RUN: ' if args.dry_run else 'Generated: ')+str(args.output_dir/name))
+    if not args.dry_run:
+        (args.output_dir/'manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2)+'\n')
+
+
+if __name__ == '__main__':
+    main()

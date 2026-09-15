@@ -1,0 +1,3868 @@
+{
+  "keymap_sha256": "32f9b41d82239d383783e0ab6a554cc4bd6566e675887f4ada3ae3d0f20e7899",
+  "size": [
+    1800,
+    1100
+  ],
+  "diagram_revision": "physical-correction-2026-09-14",
+  "source_position_count": 52,
+  "mounted_switch_count": 50,
+  "removed_positions": [
+    {
+      "m": 47,
+      "l": 61,
+      "stored_base_binding": "&kp RGUI"
+    },
+    {
+      "m": 48,
+      "l": 62,
+      "stored_base_binding": "&kp RALT"
+    }
+  ],
+  "hardware_evidence": [
+    "https://github.com/sekigon-gonnoc/torabo-tsuki-lp/blob/master/build-guide.md",
+    "https://github.com/sekigon-gonnoc/torabo-tsuki-lp/blob/master/pcb/M-size/torabo-tsuki-lp-M.kicad_pcb"
+  ],
+  "layers": [
+    {
+      "slug": "base",
+      "file": "torabo-tsuki-lp-m-v1.1-base.svg",
+      "stack": [
+        0
+      ],
+      "keys": [
+        {
+          "m": 0,
+          "l": 12,
+          "physical": [
+            100,
+            100,
+            0,
+            60,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp TAB",
+          "effective_layer": 0,
+          "label": "Tab",
+          "base_label": "Tab",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 1,
+          "l": 13,
+          "physical": [
+            100,
+            100,
+            100,
+            60,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp Q",
+          "effective_layer": 0,
+          "label": "Q",
+          "base_label": "Q",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 2,
+          "l": 14,
+          "physical": [
+            100,
+            100,
+            200,
+            25,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp W",
+          "effective_layer": 0,
+          "label": "W",
+          "base_label": "W",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 3,
+          "l": 15,
+          "physical": [
+            100,
+            100,
+            300,
+            0,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp E",
+          "effective_layer": 0,
+          "label": "E",
+          "base_label": "E",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 4,
+          "l": 16,
+          "physical": [
+            100,
+            100,
+            400,
+            13,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp R",
+          "effective_layer": 0,
+          "label": "R",
+          "base_label": "R",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 5,
+          "l": 17,
+          "physical": [
+            100,
+            100,
+            500,
+            25,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp T",
+          "effective_layer": 0,
+          "label": "T",
+          "base_label": "T",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 6,
+          "l": 18,
+          "physical": [
+            100,
+            100,
+            1050,
+            25,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp Y",
+          "effective_layer": 0,
+          "label": "Y",
+          "base_label": "Y",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 7,
+          "l": 19,
+          "physical": [
+            100,
+            100,
+            1150,
+            13,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp U",
+          "effective_layer": 0,
+          "label": "U",
+          "base_label": "U",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 8,
+          "l": 20,
+          "physical": [
+            100,
+            100,
+            1250,
+            0,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp I",
+          "effective_layer": 0,
+          "label": "I",
+          "base_label": "I",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 9,
+          "l": 21,
+          "physical": [
+            100,
+            100,
+            1350,
+            25,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp O",
+          "effective_layer": 0,
+          "label": "O",
+          "base_label": "O",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 10,
+          "l": 22,
+          "physical": [
+            100,
+            100,
+            1450,
+            60,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp P",
+          "effective_layer": 0,
+          "label": "P",
+          "base_label": "P",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 11,
+          "l": 23,
+          "physical": [
+            100,
+            100,
+            1550,
+            60,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp BSPC",
+          "effective_layer": 0,
+          "label": "Bksp",
+          "base_label": "Bksp",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 12,
+          "l": 24,
+          "physical": [
+            100,
+            100,
+            0,
+            160,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp LCTRL",
+          "effective_layer": 0,
+          "label": "Ctrl",
+          "base_label": "Ctrl",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 13,
+          "l": 25,
+          "physical": [
+            100,
+            100,
+            100,
+            160,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp A",
+          "effective_layer": 0,
+          "label": "A",
+          "base_label": "A",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 14,
+          "l": 26,
+          "physical": [
+            100,
+            100,
+            200,
+            125,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp S",
+          "effective_layer": 0,
+          "label": "S",
+          "base_label": "S",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 15,
+          "l": 27,
+          "physical": [
+            100,
+            100,
+            300,
+            100,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp D",
+          "effective_layer": 0,
+          "label": "D",
+          "base_label": "D",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 16,
+          "l": 28,
+          "physical": [
+            100,
+            100,
+            400,
+            113,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp F",
+          "effective_layer": 0,
+          "label": "F",
+          "base_label": "F",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 17,
+          "l": 29,
+          "physical": [
+            100,
+            100,
+            500,
+            125,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp G",
+          "effective_layer": 0,
+          "label": "G",
+          "base_label": "G",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 18,
+          "l": 32,
+          "physical": [
+            100,
+            100,
+            1050,
+            125,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp H",
+          "effective_layer": 0,
+          "label": "H",
+          "base_label": "H",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 19,
+          "l": 33,
+          "physical": [
+            100,
+            100,
+            1150,
+            113,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp J",
+          "effective_layer": 0,
+          "label": "J",
+          "base_label": "J",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 20,
+          "l": 34,
+          "physical": [
+            100,
+            100,
+            1250,
+            100,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp K",
+          "effective_layer": 0,
+          "label": "K",
+          "base_label": "K",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 21,
+          "l": 35,
+          "physical": [
+            100,
+            100,
+            1350,
+            125,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp L",
+          "effective_layer": 0,
+          "label": "L",
+          "base_label": "L",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 22,
+          "l": 36,
+          "physical": [
+            100,
+            100,
+            1450,
+            160,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp SEMI",
+          "effective_layer": 0,
+          "label": ";",
+          "base_label": ";",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 23,
+          "l": 37,
+          "physical": [
+            100,
+            100,
+            1550,
+            160,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp SQT",
+          "effective_layer": 0,
+          "label": "'",
+          "base_label": "'",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 24,
+          "l": 38,
+          "physical": [
+            100,
+            100,
+            0,
+            260,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp LSHFT",
+          "effective_layer": 0,
+          "label": "Shift",
+          "base_label": "Shift",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 25,
+          "l": 39,
+          "physical": [
+            100,
+            100,
+            100,
+            260,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp Z",
+          "effective_layer": 0,
+          "label": "Z",
+          "base_label": "Z",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 26,
+          "l": 40,
+          "physical": [
+            100,
+            100,
+            200,
+            225,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp X",
+          "effective_layer": 0,
+          "label": "X",
+          "base_label": "X",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 27,
+          "l": 41,
+          "physical": [
+            100,
+            100,
+            300,
+            200,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp C",
+          "effective_layer": 0,
+          "label": "C",
+          "base_label": "C",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 28,
+          "l": 42,
+          "physical": [
+            100,
+            100,
+            400,
+            213,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp V",
+          "effective_layer": 0,
+          "label": "V",
+          "base_label": "V",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 29,
+          "l": 43,
+          "physical": [
+            100,
+            100,
+            500,
+            225,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp B",
+          "effective_layer": 0,
+          "label": "B",
+          "base_label": "B",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 30,
+          "l": 44,
+          "physical": [
+            100,
+            100,
+            600,
+            240,
+            0,
+            0,
+            0
+          ],
+          "binding": "&mkp LCLK",
+          "effective_layer": 0,
+          "label": "左Click",
+          "base_label": "左Click",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 31,
+          "l": 45,
+          "physical": [
+            100,
+            100,
+            950,
+            240,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp SPACE",
+          "effective_layer": 0,
+          "label": "Space",
+          "base_label": "Space",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 32,
+          "l": 46,
+          "physical": [
+            100,
+            100,
+            1050,
+            225,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp N",
+          "effective_layer": 0,
+          "label": "N",
+          "base_label": "N",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 33,
+          "l": 47,
+          "physical": [
+            100,
+            100,
+            1150,
+            213,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp M",
+          "effective_layer": 0,
+          "label": "M",
+          "base_label": "M",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 34,
+          "l": 48,
+          "physical": [
+            100,
+            100,
+            1250,
+            200,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp COMMA",
+          "effective_layer": 0,
+          "label": ",",
+          "base_label": ",",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 35,
+          "l": 49,
+          "physical": [
+            100,
+            100,
+            1350,
+            225,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp DOT",
+          "effective_layer": 0,
+          "label": ".",
+          "base_label": ".",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 36,
+          "l": 50,
+          "physical": [
+            100,
+            100,
+            1450,
+            260,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp FSLH",
+          "effective_layer": 0,
+          "label": "/",
+          "base_label": "/",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 37,
+          "l": 51,
+          "physical": [
+            100,
+            100,
+            1550,
+            260,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp RSHFT",
+          "effective_layer": 0,
+          "label": "Shift",
+          "base_label": "Shift",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 38,
+          "l": 52,
+          "physical": [
+            100,
+            100,
+            0,
+            360,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp ESC",
+          "effective_layer": 0,
+          "label": "Esc",
+          "base_label": "Esc",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 39,
+          "l": 53,
+          "physical": [
+            100,
+            100,
+            100,
+            360,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp RET",
+          "effective_layer": 0,
+          "label": "Enter",
+          "base_label": "Enter",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 40,
+          "l": 54,
+          "physical": [
+            100,
+            100,
+            200,
+            325,
+            0,
+            0,
+            0
+          ],
+          "binding": "&mo 1",
+          "effective_layer": 0,
+          "label": "Mouse",
+          "base_label": "Mouse",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 41,
+          "l": 55,
+          "physical": [
+            100,
+            100,
+            300,
+            300,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp LALT",
+          "effective_layer": 0,
+          "label": "Alt",
+          "base_label": "Alt",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 42,
+          "l": 56,
+          "physical": [
+            100,
+            100,
+            415,
+            350,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp LGUI",
+          "effective_layer": 0,
+          "label": "Cmd",
+          "base_label": "Cmd",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 43,
+          "l": 57,
+          "physical": [
+            100,
+            100,
+            520,
+            350,
+            1000,
+            520,
+            450
+          ],
+          "binding": "&kp SPACE",
+          "effective_layer": 0,
+          "label": "Space",
+          "base_label": "Space",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 44,
+          "l": 58,
+          "physical": [
+            100,
+            100,
+            622,
+            371,
+            2000,
+            625,
+            470
+          ],
+          "binding": "&mo 2",
+          "effective_layer": 0,
+          "label": "Fn",
+          "base_label": "Fn",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 45,
+          "l": 59,
+          "physical": [
+            100,
+            100,
+            928,
+            371,
+            -2000,
+            1025,
+            470
+          ],
+          "binding": "&mo 2",
+          "effective_layer": 0,
+          "label": "Fn",
+          "base_label": "Fn",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 46,
+          "l": 60,
+          "physical": [
+            100,
+            100,
+            1030,
+            350,
+            -1000,
+            1130,
+            450
+          ],
+          "binding": "&kp RET",
+          "effective_layer": 0,
+          "label": "Enter",
+          "base_label": "Enter",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 49,
+          "l": 63,
+          "physical": [
+            100,
+            100,
+            1350,
+            325,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp LBKT",
+          "effective_layer": 0,
+          "label": "[",
+          "base_label": "[",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 50,
+          "l": 64,
+          "physical": [
+            100,
+            100,
+            1450,
+            360,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp RBKT",
+          "effective_layer": 0,
+          "label": "]",
+          "base_label": "]",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 51,
+          "l": 65,
+          "physical": [
+            100,
+            100,
+            1550,
+            360,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp BSLH",
+          "effective_layer": 0,
+          "label": "\\",
+          "base_label": "\\",
+          "held": false,
+          "changed_in_this_layer": false
+        }
+      ]
+    },
+    {
+      "slug": "fn",
+      "file": "torabo-tsuki-lp-m-v1.1-fn.svg",
+      "stack": [
+        2,
+        0
+      ],
+      "keys": [
+        {
+          "m": 0,
+          "l": 12,
+          "physical": [
+            100,
+            100,
+            0,
+            60,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp ESC",
+          "effective_layer": 2,
+          "label": "Esc",
+          "base_label": "Tab",
+          "held": false,
+          "changed_in_this_layer": true
+        },
+        {
+          "m": 1,
+          "l": 13,
+          "physical": [
+            100,
+            100,
+            100,
+            60,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp N1",
+          "effective_layer": 2,
+          "label": "1",
+          "base_label": "Q",
+          "held": false,
+          "changed_in_this_layer": true
+        },
+        {
+          "m": 2,
+          "l": 14,
+          "physical": [
+            100,
+            100,
+            200,
+            25,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp N2",
+          "effective_layer": 2,
+          "label": "2",
+          "base_label": "W",
+          "held": false,
+          "changed_in_this_layer": true
+        },
+        {
+          "m": 3,
+          "l": 15,
+          "physical": [
+            100,
+            100,
+            300,
+            0,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp N3",
+          "effective_layer": 2,
+          "label": "3",
+          "base_label": "E",
+          "held": false,
+          "changed_in_this_layer": true
+        },
+        {
+          "m": 4,
+          "l": 16,
+          "physical": [
+            100,
+            100,
+            400,
+            13,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp N4",
+          "effective_layer": 2,
+          "label": "4",
+          "base_label": "R",
+          "held": false,
+          "changed_in_this_layer": true
+        },
+        {
+          "m": 5,
+          "l": 17,
+          "physical": [
+            100,
+            100,
+            500,
+            25,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp N5",
+          "effective_layer": 2,
+          "label": "5",
+          "base_label": "T",
+          "held": false,
+          "changed_in_this_layer": true
+        },
+        {
+          "m": 6,
+          "l": 18,
+          "physical": [
+            100,
+            100,
+            1050,
+            25,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp N6",
+          "effective_layer": 2,
+          "label": "6",
+          "base_label": "Y",
+          "held": false,
+          "changed_in_this_layer": true
+        },
+        {
+          "m": 7,
+          "l": 19,
+          "physical": [
+            100,
+            100,
+            1150,
+            13,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp N7",
+          "effective_layer": 2,
+          "label": "7",
+          "base_label": "U",
+          "held": false,
+          "changed_in_this_layer": true
+        },
+        {
+          "m": 8,
+          "l": 20,
+          "physical": [
+            100,
+            100,
+            1250,
+            0,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp N8",
+          "effective_layer": 2,
+          "label": "8",
+          "base_label": "I",
+          "held": false,
+          "changed_in_this_layer": true
+        },
+        {
+          "m": 9,
+          "l": 21,
+          "physical": [
+            100,
+            100,
+            1350,
+            25,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp N9",
+          "effective_layer": 2,
+          "label": "9",
+          "base_label": "O",
+          "held": false,
+          "changed_in_this_layer": true
+        },
+        {
+          "m": 10,
+          "l": 22,
+          "physical": [
+            100,
+            100,
+            1450,
+            60,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp N0",
+          "effective_layer": 2,
+          "label": "0",
+          "base_label": "P",
+          "held": false,
+          "changed_in_this_layer": true
+        },
+        {
+          "m": 11,
+          "l": 23,
+          "physical": [
+            100,
+            100,
+            1550,
+            60,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp DEL",
+          "effective_layer": 2,
+          "label": "Del",
+          "base_label": "Bksp",
+          "held": false,
+          "changed_in_this_layer": true
+        },
+        {
+          "m": 12,
+          "l": 24,
+          "physical": [
+            100,
+            100,
+            0,
+            160,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp LCTRL",
+          "effective_layer": 0,
+          "label": "Ctrl",
+          "base_label": "Ctrl",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 13,
+          "l": 25,
+          "physical": [
+            100,
+            100,
+            100,
+            160,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp GRAVE",
+          "effective_layer": 2,
+          "label": "`",
+          "base_label": "A",
+          "held": false,
+          "changed_in_this_layer": true
+        },
+        {
+          "m": 14,
+          "l": 26,
+          "physical": [
+            100,
+            100,
+            200,
+            125,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp MINUS",
+          "effective_layer": 2,
+          "label": "-",
+          "base_label": "S",
+          "held": false,
+          "changed_in_this_layer": true
+        },
+        {
+          "m": 15,
+          "l": 27,
+          "physical": [
+            100,
+            100,
+            300,
+            100,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp EQUAL",
+          "effective_layer": 2,
+          "label": "=",
+          "base_label": "D",
+          "held": false,
+          "changed_in_this_layer": true
+        },
+        {
+          "m": 16,
+          "l": 28,
+          "physical": [
+            100,
+            100,
+            400,
+            113,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp F",
+          "effective_layer": 0,
+          "label": "F",
+          "base_label": "F",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 17,
+          "l": 29,
+          "physical": [
+            100,
+            100,
+            500,
+            125,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp G",
+          "effective_layer": 0,
+          "label": "G",
+          "base_label": "G",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 18,
+          "l": 32,
+          "physical": [
+            100,
+            100,
+            1050,
+            125,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp LEFT",
+          "effective_layer": 2,
+          "label": "←",
+          "base_label": "H",
+          "held": false,
+          "changed_in_this_layer": true
+        },
+        {
+          "m": 19,
+          "l": 33,
+          "physical": [
+            100,
+            100,
+            1150,
+            113,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp DOWN",
+          "effective_layer": 2,
+          "label": "↓",
+          "base_label": "J",
+          "held": false,
+          "changed_in_this_layer": true
+        },
+        {
+          "m": 20,
+          "l": 34,
+          "physical": [
+            100,
+            100,
+            1250,
+            100,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp UP",
+          "effective_layer": 2,
+          "label": "↑",
+          "base_label": "K",
+          "held": false,
+          "changed_in_this_layer": true
+        },
+        {
+          "m": 21,
+          "l": 35,
+          "physical": [
+            100,
+            100,
+            1350,
+            125,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp RIGHT",
+          "effective_layer": 2,
+          "label": "→",
+          "base_label": "L",
+          "held": false,
+          "changed_in_this_layer": true
+        },
+        {
+          "m": 22,
+          "l": 36,
+          "physical": [
+            100,
+            100,
+            1450,
+            160,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp SEMI",
+          "effective_layer": 0,
+          "label": ";",
+          "base_label": ";",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 23,
+          "l": 37,
+          "physical": [
+            100,
+            100,
+            1550,
+            160,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp SQT",
+          "effective_layer": 0,
+          "label": "'",
+          "base_label": "'",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 24,
+          "l": 38,
+          "physical": [
+            100,
+            100,
+            0,
+            260,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp LSHFT",
+          "effective_layer": 0,
+          "label": "Shift",
+          "base_label": "Shift",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 25,
+          "l": 39,
+          "physical": [
+            100,
+            100,
+            100,
+            260,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp Z",
+          "effective_layer": 0,
+          "label": "Z",
+          "base_label": "Z",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 26,
+          "l": 40,
+          "physical": [
+            100,
+            100,
+            200,
+            225,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp X",
+          "effective_layer": 0,
+          "label": "X",
+          "base_label": "X",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 27,
+          "l": 41,
+          "physical": [
+            100,
+            100,
+            300,
+            200,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp C",
+          "effective_layer": 0,
+          "label": "C",
+          "base_label": "C",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 28,
+          "l": 42,
+          "physical": [
+            100,
+            100,
+            400,
+            213,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp V",
+          "effective_layer": 0,
+          "label": "V",
+          "base_label": "V",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 29,
+          "l": 43,
+          "physical": [
+            100,
+            100,
+            500,
+            225,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp B",
+          "effective_layer": 0,
+          "label": "B",
+          "base_label": "B",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 30,
+          "l": 44,
+          "physical": [
+            100,
+            100,
+            600,
+            240,
+            0,
+            0,
+            0
+          ],
+          "binding": "&mkp RCLK",
+          "effective_layer": 2,
+          "label": "右Click",
+          "base_label": "左Click",
+          "held": false,
+          "changed_in_this_layer": true
+        },
+        {
+          "m": 31,
+          "l": 45,
+          "physical": [
+            100,
+            100,
+            950,
+            240,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp SPACE",
+          "effective_layer": 0,
+          "label": "Space",
+          "base_label": "Space",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 32,
+          "l": 46,
+          "physical": [
+            100,
+            100,
+            1050,
+            225,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp HOME",
+          "effective_layer": 2,
+          "label": "Home",
+          "base_label": "N",
+          "held": false,
+          "changed_in_this_layer": true
+        },
+        {
+          "m": 33,
+          "l": 47,
+          "physical": [
+            100,
+            100,
+            1150,
+            213,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp END",
+          "effective_layer": 2,
+          "label": "End",
+          "base_label": "M",
+          "held": false,
+          "changed_in_this_layer": true
+        },
+        {
+          "m": 34,
+          "l": 48,
+          "physical": [
+            100,
+            100,
+            1250,
+            200,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp PG_UP",
+          "effective_layer": 2,
+          "label": "PgUp",
+          "base_label": ",",
+          "held": false,
+          "changed_in_this_layer": true
+        },
+        {
+          "m": 35,
+          "l": 49,
+          "physical": [
+            100,
+            100,
+            1350,
+            225,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp PG_DN",
+          "effective_layer": 2,
+          "label": "PgDn",
+          "base_label": ".",
+          "held": false,
+          "changed_in_this_layer": true
+        },
+        {
+          "m": 36,
+          "l": 50,
+          "physical": [
+            100,
+            100,
+            1450,
+            260,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp FSLH",
+          "effective_layer": 0,
+          "label": "/",
+          "base_label": "/",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 37,
+          "l": 51,
+          "physical": [
+            100,
+            100,
+            1550,
+            260,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp RSHFT",
+          "effective_layer": 0,
+          "label": "Shift",
+          "base_label": "Shift",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 38,
+          "l": 52,
+          "physical": [
+            100,
+            100,
+            0,
+            360,
+            0,
+            0,
+            0
+          ],
+          "binding": "&mo 3",
+          "effective_layer": 2,
+          "label": "F層",
+          "base_label": "Esc",
+          "held": false,
+          "changed_in_this_layer": true
+        },
+        {
+          "m": 39,
+          "l": 53,
+          "physical": [
+            100,
+            100,
+            100,
+            360,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp RET",
+          "effective_layer": 0,
+          "label": "Enter",
+          "base_label": "Enter",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 40,
+          "l": 54,
+          "physical": [
+            100,
+            100,
+            200,
+            325,
+            0,
+            0,
+            0
+          ],
+          "binding": "&mo 1",
+          "effective_layer": 0,
+          "label": "Mouse",
+          "base_label": "Mouse",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 41,
+          "l": 55,
+          "physical": [
+            100,
+            100,
+            300,
+            300,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp LALT",
+          "effective_layer": 0,
+          "label": "Alt",
+          "base_label": "Alt",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 42,
+          "l": 56,
+          "physical": [
+            100,
+            100,
+            415,
+            350,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp LGUI",
+          "effective_layer": 0,
+          "label": "Cmd",
+          "base_label": "Cmd",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 43,
+          "l": 57,
+          "physical": [
+            100,
+            100,
+            520,
+            350,
+            1000,
+            520,
+            450
+          ],
+          "binding": "&kp SPACE",
+          "effective_layer": 0,
+          "label": "Space",
+          "base_label": "Space",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 44,
+          "l": 58,
+          "physical": [
+            100,
+            100,
+            622,
+            371,
+            2000,
+            625,
+            470
+          ],
+          "binding": "&mo 2",
+          "effective_layer": 0,
+          "label": "Fn",
+          "base_label": "Fn",
+          "held": true,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 45,
+          "l": 59,
+          "physical": [
+            100,
+            100,
+            928,
+            371,
+            -2000,
+            1025,
+            470
+          ],
+          "binding": "&mo 2",
+          "effective_layer": 0,
+          "label": "Fn",
+          "base_label": "Fn",
+          "held": true,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 46,
+          "l": 60,
+          "physical": [
+            100,
+            100,
+            1030,
+            350,
+            -1000,
+            1130,
+            450
+          ],
+          "binding": "&kp RET",
+          "effective_layer": 0,
+          "label": "Enter",
+          "base_label": "Enter",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 49,
+          "l": 63,
+          "physical": [
+            100,
+            100,
+            1350,
+            325,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp LBKT",
+          "effective_layer": 0,
+          "label": "[",
+          "base_label": "[",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 50,
+          "l": 64,
+          "physical": [
+            100,
+            100,
+            1450,
+            360,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp RBKT",
+          "effective_layer": 0,
+          "label": "]",
+          "base_label": "]",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 51,
+          "l": 65,
+          "physical": [
+            100,
+            100,
+            1550,
+            360,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp BSLH",
+          "effective_layer": 0,
+          "label": "\\",
+          "base_label": "\\",
+          "held": false,
+          "changed_in_this_layer": false
+        }
+      ]
+    },
+    {
+      "slug": "mouse",
+      "file": "torabo-tsuki-lp-m-v1.1-mouse.svg",
+      "stack": [
+        1,
+        0
+      ],
+      "keys": [
+        {
+          "m": 0,
+          "l": 12,
+          "physical": [
+            100,
+            100,
+            0,
+            60,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp TAB",
+          "effective_layer": 0,
+          "label": "Tab",
+          "base_label": "Tab",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 1,
+          "l": 13,
+          "physical": [
+            100,
+            100,
+            100,
+            60,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp Q",
+          "effective_layer": 0,
+          "label": "Q",
+          "base_label": "Q",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 2,
+          "l": 14,
+          "physical": [
+            100,
+            100,
+            200,
+            25,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp W",
+          "effective_layer": 0,
+          "label": "W",
+          "base_label": "W",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 3,
+          "l": 15,
+          "physical": [
+            100,
+            100,
+            300,
+            0,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp E",
+          "effective_layer": 0,
+          "label": "E",
+          "base_label": "E",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 4,
+          "l": 16,
+          "physical": [
+            100,
+            100,
+            400,
+            13,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp R",
+          "effective_layer": 0,
+          "label": "R",
+          "base_label": "R",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 5,
+          "l": 17,
+          "physical": [
+            100,
+            100,
+            500,
+            25,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp T",
+          "effective_layer": 0,
+          "label": "T",
+          "base_label": "T",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 6,
+          "l": 18,
+          "physical": [
+            100,
+            100,
+            1050,
+            25,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp Y",
+          "effective_layer": 0,
+          "label": "Y",
+          "base_label": "Y",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 7,
+          "l": 19,
+          "physical": [
+            100,
+            100,
+            1150,
+            13,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp U",
+          "effective_layer": 0,
+          "label": "U",
+          "base_label": "U",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 8,
+          "l": 20,
+          "physical": [
+            100,
+            100,
+            1250,
+            0,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp I",
+          "effective_layer": 0,
+          "label": "I",
+          "base_label": "I",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 9,
+          "l": 21,
+          "physical": [
+            100,
+            100,
+            1350,
+            25,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp O",
+          "effective_layer": 0,
+          "label": "O",
+          "base_label": "O",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 10,
+          "l": 22,
+          "physical": [
+            100,
+            100,
+            1450,
+            60,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp P",
+          "effective_layer": 0,
+          "label": "P",
+          "base_label": "P",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 11,
+          "l": 23,
+          "physical": [
+            100,
+            100,
+            1550,
+            60,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp BSPC",
+          "effective_layer": 0,
+          "label": "Bksp",
+          "base_label": "Bksp",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 12,
+          "l": 24,
+          "physical": [
+            100,
+            100,
+            0,
+            160,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp LCTRL",
+          "effective_layer": 0,
+          "label": "Ctrl",
+          "base_label": "Ctrl",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 13,
+          "l": 25,
+          "physical": [
+            100,
+            100,
+            100,
+            160,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp A",
+          "effective_layer": 0,
+          "label": "A",
+          "base_label": "A",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 14,
+          "l": 26,
+          "physical": [
+            100,
+            100,
+            200,
+            125,
+            0,
+            0,
+            0
+          ],
+          "binding": "&mkp MCLK",
+          "effective_layer": 1,
+          "label": "中Click",
+          "base_label": "S",
+          "held": false,
+          "changed_in_this_layer": true
+        },
+        {
+          "m": 15,
+          "l": 27,
+          "physical": [
+            100,
+            100,
+            300,
+            100,
+            0,
+            0,
+            0
+          ],
+          "binding": "&mkp RCLK",
+          "effective_layer": 1,
+          "label": "右Click",
+          "base_label": "D",
+          "held": false,
+          "changed_in_this_layer": true
+        },
+        {
+          "m": 16,
+          "l": 28,
+          "physical": [
+            100,
+            100,
+            400,
+            113,
+            0,
+            0,
+            0
+          ],
+          "binding": "&mkp LCLK",
+          "effective_layer": 1,
+          "label": "左Click",
+          "base_label": "F",
+          "held": false,
+          "changed_in_this_layer": true
+        },
+        {
+          "m": 17,
+          "l": 29,
+          "physical": [
+            100,
+            100,
+            500,
+            125,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp G",
+          "effective_layer": 0,
+          "label": "G",
+          "base_label": "G",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 18,
+          "l": 32,
+          "physical": [
+            100,
+            100,
+            1050,
+            125,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp H",
+          "effective_layer": 0,
+          "label": "H",
+          "base_label": "H",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 19,
+          "l": 33,
+          "physical": [
+            100,
+            100,
+            1150,
+            113,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp J",
+          "effective_layer": 0,
+          "label": "J",
+          "base_label": "J",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 20,
+          "l": 34,
+          "physical": [
+            100,
+            100,
+            1250,
+            100,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp K",
+          "effective_layer": 0,
+          "label": "K",
+          "base_label": "K",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 21,
+          "l": 35,
+          "physical": [
+            100,
+            100,
+            1350,
+            125,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp L",
+          "effective_layer": 0,
+          "label": "L",
+          "base_label": "L",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 22,
+          "l": 36,
+          "physical": [
+            100,
+            100,
+            1450,
+            160,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp SEMI",
+          "effective_layer": 0,
+          "label": ";",
+          "base_label": ";",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 23,
+          "l": 37,
+          "physical": [
+            100,
+            100,
+            1550,
+            160,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp SQT",
+          "effective_layer": 0,
+          "label": "'",
+          "base_label": "'",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 24,
+          "l": 38,
+          "physical": [
+            100,
+            100,
+            0,
+            260,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp LSHFT",
+          "effective_layer": 0,
+          "label": "Shift",
+          "base_label": "Shift",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 25,
+          "l": 39,
+          "physical": [
+            100,
+            100,
+            100,
+            260,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp Z",
+          "effective_layer": 0,
+          "label": "Z",
+          "base_label": "Z",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 26,
+          "l": 40,
+          "physical": [
+            100,
+            100,
+            200,
+            225,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp X",
+          "effective_layer": 0,
+          "label": "X",
+          "base_label": "X",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 27,
+          "l": 41,
+          "physical": [
+            100,
+            100,
+            300,
+            200,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp C",
+          "effective_layer": 0,
+          "label": "C",
+          "base_label": "C",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 28,
+          "l": 42,
+          "physical": [
+            100,
+            100,
+            400,
+            213,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp V",
+          "effective_layer": 0,
+          "label": "V",
+          "base_label": "V",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 29,
+          "l": 43,
+          "physical": [
+            100,
+            100,
+            500,
+            225,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp B",
+          "effective_layer": 0,
+          "label": "B",
+          "base_label": "B",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 30,
+          "l": 44,
+          "physical": [
+            100,
+            100,
+            600,
+            240,
+            0,
+            0,
+            0
+          ],
+          "binding": "&mkp LCLK",
+          "effective_layer": 0,
+          "label": "左Click",
+          "base_label": "左Click",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 31,
+          "l": 45,
+          "physical": [
+            100,
+            100,
+            950,
+            240,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp SPACE",
+          "effective_layer": 0,
+          "label": "Space",
+          "base_label": "Space",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 32,
+          "l": 46,
+          "physical": [
+            100,
+            100,
+            1050,
+            225,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp N",
+          "effective_layer": 0,
+          "label": "N",
+          "base_label": "N",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 33,
+          "l": 47,
+          "physical": [
+            100,
+            100,
+            1150,
+            213,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp M",
+          "effective_layer": 0,
+          "label": "M",
+          "base_label": "M",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 34,
+          "l": 48,
+          "physical": [
+            100,
+            100,
+            1250,
+            200,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp COMMA",
+          "effective_layer": 0,
+          "label": ",",
+          "base_label": ",",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 35,
+          "l": 49,
+          "physical": [
+            100,
+            100,
+            1350,
+            225,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp DOT",
+          "effective_layer": 0,
+          "label": ".",
+          "base_label": ".",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 36,
+          "l": 50,
+          "physical": [
+            100,
+            100,
+            1450,
+            260,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp FSLH",
+          "effective_layer": 0,
+          "label": "/",
+          "base_label": "/",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 37,
+          "l": 51,
+          "physical": [
+            100,
+            100,
+            1550,
+            260,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp RSHFT",
+          "effective_layer": 0,
+          "label": "Shift",
+          "base_label": "Shift",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 38,
+          "l": 52,
+          "physical": [
+            100,
+            100,
+            0,
+            360,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp ESC",
+          "effective_layer": 0,
+          "label": "Esc",
+          "base_label": "Esc",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 39,
+          "l": 53,
+          "physical": [
+            100,
+            100,
+            100,
+            360,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp RET",
+          "effective_layer": 0,
+          "label": "Enter",
+          "base_label": "Enter",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 40,
+          "l": 54,
+          "physical": [
+            100,
+            100,
+            200,
+            325,
+            0,
+            0,
+            0
+          ],
+          "binding": "&mo 1",
+          "effective_layer": 0,
+          "label": "Mouse",
+          "base_label": "Mouse",
+          "held": true,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 41,
+          "l": 55,
+          "physical": [
+            100,
+            100,
+            300,
+            300,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp LALT",
+          "effective_layer": 0,
+          "label": "Alt",
+          "base_label": "Alt",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 42,
+          "l": 56,
+          "physical": [
+            100,
+            100,
+            415,
+            350,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp LGUI",
+          "effective_layer": 0,
+          "label": "Cmd",
+          "base_label": "Cmd",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 43,
+          "l": 57,
+          "physical": [
+            100,
+            100,
+            520,
+            350,
+            1000,
+            520,
+            450
+          ],
+          "binding": "&kp SPACE",
+          "effective_layer": 0,
+          "label": "Space",
+          "base_label": "Space",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 44,
+          "l": 58,
+          "physical": [
+            100,
+            100,
+            622,
+            371,
+            2000,
+            625,
+            470
+          ],
+          "binding": "&mo 2",
+          "effective_layer": 0,
+          "label": "Fn",
+          "base_label": "Fn",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 45,
+          "l": 59,
+          "physical": [
+            100,
+            100,
+            928,
+            371,
+            -2000,
+            1025,
+            470
+          ],
+          "binding": "&mo 2",
+          "effective_layer": 0,
+          "label": "Fn",
+          "base_label": "Fn",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 46,
+          "l": 60,
+          "physical": [
+            100,
+            100,
+            1030,
+            350,
+            -1000,
+            1130,
+            450
+          ],
+          "binding": "&kp RET",
+          "effective_layer": 0,
+          "label": "Enter",
+          "base_label": "Enter",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 49,
+          "l": 63,
+          "physical": [
+            100,
+            100,
+            1350,
+            325,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp LBKT",
+          "effective_layer": 0,
+          "label": "[",
+          "base_label": "[",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 50,
+          "l": 64,
+          "physical": [
+            100,
+            100,
+            1450,
+            360,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp RBKT",
+          "effective_layer": 0,
+          "label": "]",
+          "base_label": "]",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 51,
+          "l": 65,
+          "physical": [
+            100,
+            100,
+            1550,
+            360,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp BSLH",
+          "effective_layer": 0,
+          "label": "\\",
+          "base_label": "\\",
+          "held": false,
+          "changed_in_this_layer": false
+        }
+      ]
+    },
+    {
+      "slug": "function",
+      "file": "torabo-tsuki-lp-m-v1.1-function.svg",
+      "stack": [
+        3,
+        2,
+        0
+      ],
+      "keys": [
+        {
+          "m": 0,
+          "l": 12,
+          "physical": [
+            100,
+            100,
+            0,
+            60,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp ESC",
+          "effective_layer": 2,
+          "label": "Esc",
+          "base_label": "Tab",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 1,
+          "l": 13,
+          "physical": [
+            100,
+            100,
+            100,
+            60,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp F1",
+          "effective_layer": 3,
+          "label": "F1",
+          "base_label": "Q",
+          "held": false,
+          "changed_in_this_layer": true
+        },
+        {
+          "m": 2,
+          "l": 14,
+          "physical": [
+            100,
+            100,
+            200,
+            25,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp F2",
+          "effective_layer": 3,
+          "label": "F2",
+          "base_label": "W",
+          "held": false,
+          "changed_in_this_layer": true
+        },
+        {
+          "m": 3,
+          "l": 15,
+          "physical": [
+            100,
+            100,
+            300,
+            0,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp F3",
+          "effective_layer": 3,
+          "label": "F3",
+          "base_label": "E",
+          "held": false,
+          "changed_in_this_layer": true
+        },
+        {
+          "m": 4,
+          "l": 16,
+          "physical": [
+            100,
+            100,
+            400,
+            13,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp F4",
+          "effective_layer": 3,
+          "label": "F4",
+          "base_label": "R",
+          "held": false,
+          "changed_in_this_layer": true
+        },
+        {
+          "m": 5,
+          "l": 17,
+          "physical": [
+            100,
+            100,
+            500,
+            25,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp F5",
+          "effective_layer": 3,
+          "label": "F5",
+          "base_label": "T",
+          "held": false,
+          "changed_in_this_layer": true
+        },
+        {
+          "m": 6,
+          "l": 18,
+          "physical": [
+            100,
+            100,
+            1050,
+            25,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp F6",
+          "effective_layer": 3,
+          "label": "F6",
+          "base_label": "Y",
+          "held": false,
+          "changed_in_this_layer": true
+        },
+        {
+          "m": 7,
+          "l": 19,
+          "physical": [
+            100,
+            100,
+            1150,
+            13,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp F7",
+          "effective_layer": 3,
+          "label": "F7",
+          "base_label": "U",
+          "held": false,
+          "changed_in_this_layer": true
+        },
+        {
+          "m": 8,
+          "l": 20,
+          "physical": [
+            100,
+            100,
+            1250,
+            0,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp F8",
+          "effective_layer": 3,
+          "label": "F8",
+          "base_label": "I",
+          "held": false,
+          "changed_in_this_layer": true
+        },
+        {
+          "m": 9,
+          "l": 21,
+          "physical": [
+            100,
+            100,
+            1350,
+            25,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp F9",
+          "effective_layer": 3,
+          "label": "F9",
+          "base_label": "O",
+          "held": false,
+          "changed_in_this_layer": true
+        },
+        {
+          "m": 10,
+          "l": 22,
+          "physical": [
+            100,
+            100,
+            1450,
+            60,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp F10",
+          "effective_layer": 3,
+          "label": "F10",
+          "base_label": "P",
+          "held": false,
+          "changed_in_this_layer": true
+        },
+        {
+          "m": 11,
+          "l": 23,
+          "physical": [
+            100,
+            100,
+            1550,
+            60,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp DEL",
+          "effective_layer": 2,
+          "label": "Del",
+          "base_label": "Bksp",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 12,
+          "l": 24,
+          "physical": [
+            100,
+            100,
+            0,
+            160,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp LCTRL",
+          "effective_layer": 0,
+          "label": "Ctrl",
+          "base_label": "Ctrl",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 13,
+          "l": 25,
+          "physical": [
+            100,
+            100,
+            100,
+            160,
+            0,
+            0,
+            0
+          ],
+          "binding": "&bt BT_SEL 0",
+          "effective_layer": 3,
+          "label": "BT 0",
+          "base_label": "A",
+          "held": false,
+          "changed_in_this_layer": true
+        },
+        {
+          "m": 14,
+          "l": 26,
+          "physical": [
+            100,
+            100,
+            200,
+            125,
+            0,
+            0,
+            0
+          ],
+          "binding": "&bt BT_SEL 1",
+          "effective_layer": 3,
+          "label": "BT 1",
+          "base_label": "S",
+          "held": false,
+          "changed_in_this_layer": true
+        },
+        {
+          "m": 15,
+          "l": 27,
+          "physical": [
+            100,
+            100,
+            300,
+            100,
+            0,
+            0,
+            0
+          ],
+          "binding": "&bt BT_SEL 2",
+          "effective_layer": 3,
+          "label": "BT 2",
+          "base_label": "D",
+          "held": false,
+          "changed_in_this_layer": true
+        },
+        {
+          "m": 16,
+          "l": 28,
+          "physical": [
+            100,
+            100,
+            400,
+            113,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp F",
+          "effective_layer": 0,
+          "label": "F",
+          "base_label": "F",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 17,
+          "l": 29,
+          "physical": [
+            100,
+            100,
+            500,
+            125,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp G",
+          "effective_layer": 0,
+          "label": "G",
+          "base_label": "G",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 18,
+          "l": 32,
+          "physical": [
+            100,
+            100,
+            1050,
+            125,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp LEFT",
+          "effective_layer": 2,
+          "label": "←",
+          "base_label": "H",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 19,
+          "l": 33,
+          "physical": [
+            100,
+            100,
+            1150,
+            113,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp DOWN",
+          "effective_layer": 2,
+          "label": "↓",
+          "base_label": "J",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 20,
+          "l": 34,
+          "physical": [
+            100,
+            100,
+            1250,
+            100,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp UP",
+          "effective_layer": 2,
+          "label": "↑",
+          "base_label": "K",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 21,
+          "l": 35,
+          "physical": [
+            100,
+            100,
+            1350,
+            125,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp RIGHT",
+          "effective_layer": 2,
+          "label": "→",
+          "base_label": "L",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 22,
+          "l": 36,
+          "physical": [
+            100,
+            100,
+            1450,
+            160,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp SEMI",
+          "effective_layer": 0,
+          "label": ";",
+          "base_label": ";",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 23,
+          "l": 37,
+          "physical": [
+            100,
+            100,
+            1550,
+            160,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp SQT",
+          "effective_layer": 0,
+          "label": "'",
+          "base_label": "'",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 24,
+          "l": 38,
+          "physical": [
+            100,
+            100,
+            0,
+            260,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp LSHFT",
+          "effective_layer": 0,
+          "label": "Shift",
+          "base_label": "Shift",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 25,
+          "l": 39,
+          "physical": [
+            100,
+            100,
+            100,
+            260,
+            0,
+            0,
+            0
+          ],
+          "binding": "&out OUT_USB",
+          "effective_layer": 3,
+          "label": "USB",
+          "base_label": "Z",
+          "held": false,
+          "changed_in_this_layer": true
+        },
+        {
+          "m": 26,
+          "l": 40,
+          "physical": [
+            100,
+            100,
+            200,
+            225,
+            0,
+            0,
+            0
+          ],
+          "binding": "&out OUT_BLE",
+          "effective_layer": 3,
+          "label": "BLE",
+          "base_label": "X",
+          "held": false,
+          "changed_in_this_layer": true
+        },
+        {
+          "m": 27,
+          "l": 41,
+          "physical": [
+            100,
+            100,
+            300,
+            200,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp C",
+          "effective_layer": 0,
+          "label": "C",
+          "base_label": "C",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 28,
+          "l": 42,
+          "physical": [
+            100,
+            100,
+            400,
+            213,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp V",
+          "effective_layer": 0,
+          "label": "V",
+          "base_label": "V",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 29,
+          "l": 43,
+          "physical": [
+            100,
+            100,
+            500,
+            225,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp B",
+          "effective_layer": 0,
+          "label": "B",
+          "base_label": "B",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 30,
+          "l": 44,
+          "physical": [
+            100,
+            100,
+            600,
+            240,
+            0,
+            0,
+            0
+          ],
+          "binding": "&mkp RCLK",
+          "effective_layer": 2,
+          "label": "右Click",
+          "base_label": "左Click",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 31,
+          "l": 45,
+          "physical": [
+            100,
+            100,
+            950,
+            240,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp SPACE",
+          "effective_layer": 0,
+          "label": "Space",
+          "base_label": "Space",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 32,
+          "l": 46,
+          "physical": [
+            100,
+            100,
+            1050,
+            225,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp HOME",
+          "effective_layer": 2,
+          "label": "Home",
+          "base_label": "N",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 33,
+          "l": 47,
+          "physical": [
+            100,
+            100,
+            1150,
+            213,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp END",
+          "effective_layer": 2,
+          "label": "End",
+          "base_label": "M",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 34,
+          "l": 48,
+          "physical": [
+            100,
+            100,
+            1250,
+            200,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp PG_UP",
+          "effective_layer": 2,
+          "label": "PgUp",
+          "base_label": ",",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 35,
+          "l": 49,
+          "physical": [
+            100,
+            100,
+            1350,
+            225,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp PG_DN",
+          "effective_layer": 2,
+          "label": "PgDn",
+          "base_label": ".",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 36,
+          "l": 50,
+          "physical": [
+            100,
+            100,
+            1450,
+            260,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp FSLH",
+          "effective_layer": 0,
+          "label": "/",
+          "base_label": "/",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 37,
+          "l": 51,
+          "physical": [
+            100,
+            100,
+            1550,
+            260,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp RSHFT",
+          "effective_layer": 0,
+          "label": "Shift",
+          "base_label": "Shift",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 38,
+          "l": 52,
+          "physical": [
+            100,
+            100,
+            0,
+            360,
+            0,
+            0,
+            0
+          ],
+          "binding": "&mo 3",
+          "effective_layer": 2,
+          "label": "F層",
+          "base_label": "Esc",
+          "held": true,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 39,
+          "l": 53,
+          "physical": [
+            100,
+            100,
+            100,
+            360,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp RET",
+          "effective_layer": 0,
+          "label": "Enter",
+          "base_label": "Enter",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 40,
+          "l": 54,
+          "physical": [
+            100,
+            100,
+            200,
+            325,
+            0,
+            0,
+            0
+          ],
+          "binding": "&mo 1",
+          "effective_layer": 0,
+          "label": "Mouse",
+          "base_label": "Mouse",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 41,
+          "l": 55,
+          "physical": [
+            100,
+            100,
+            300,
+            300,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp LALT",
+          "effective_layer": 0,
+          "label": "Alt",
+          "base_label": "Alt",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 42,
+          "l": 56,
+          "physical": [
+            100,
+            100,
+            415,
+            350,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp LGUI",
+          "effective_layer": 0,
+          "label": "Cmd",
+          "base_label": "Cmd",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 43,
+          "l": 57,
+          "physical": [
+            100,
+            100,
+            520,
+            350,
+            1000,
+            520,
+            450
+          ],
+          "binding": "&kp SPACE",
+          "effective_layer": 0,
+          "label": "Space",
+          "base_label": "Space",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 44,
+          "l": 58,
+          "physical": [
+            100,
+            100,
+            622,
+            371,
+            2000,
+            625,
+            470
+          ],
+          "binding": "&mo 2",
+          "effective_layer": 0,
+          "label": "Fn",
+          "base_label": "Fn",
+          "held": true,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 45,
+          "l": 59,
+          "physical": [
+            100,
+            100,
+            928,
+            371,
+            -2000,
+            1025,
+            470
+          ],
+          "binding": "&mo 2",
+          "effective_layer": 0,
+          "label": "Fn",
+          "base_label": "Fn",
+          "held": true,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 46,
+          "l": 60,
+          "physical": [
+            100,
+            100,
+            1030,
+            350,
+            -1000,
+            1130,
+            450
+          ],
+          "binding": "&kp RET",
+          "effective_layer": 0,
+          "label": "Enter",
+          "base_label": "Enter",
+          "held": false,
+          "changed_in_this_layer": false
+        },
+        {
+          "m": 49,
+          "l": 63,
+          "physical": [
+            100,
+            100,
+            1350,
+            325,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp F11",
+          "effective_layer": 3,
+          "label": "F11",
+          "base_label": "[",
+          "held": false,
+          "changed_in_this_layer": true
+        },
+        {
+          "m": 50,
+          "l": 64,
+          "physical": [
+            100,
+            100,
+            1450,
+            360,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp F12",
+          "effective_layer": 3,
+          "label": "F12",
+          "base_label": "]",
+          "held": false,
+          "changed_in_this_layer": true
+        },
+        {
+          "m": 51,
+          "l": 65,
+          "physical": [
+            100,
+            100,
+            1550,
+            360,
+            0,
+            0,
+            0
+          ],
+          "binding": "&kp BSLH",
+          "effective_layer": 0,
+          "label": "\\",
+          "base_label": "\\",
+          "held": false,
+          "changed_in_this_layer": false
+        }
+      ]
+    }
+  ]
+}

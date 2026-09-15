@@ -1,0 +1,73 @@
+{
+  "profile": "hhkb-mac",
+  "version": "1.2",
+  "accepted_on": "2026-09-15",
+  "recorded_at": "2026-09-15T09:58:41+0900",
+  "acceptance_scope": "Mouse-held vertical scrolling subjective acceptance only; not a complete keymap acceptance",
+  "user_feedback": "これくらいでいいよ",
+  "hardware": "torabo-tsuki LP(M), 50 switches, right trackball",
+  "key_positions_version": "1.1",
+  "firmware": [
+    {
+      "file": "torabo_tsuki_lp_right_central.uf2",
+      "side": "right",
+      "role": "central",
+      "sha256": "6caf931cd09a8a9541440189af2484adc6b7c1d730b3a0b0b19874be2d45dd6d",
+      "size_bytes": 518656,
+      "provenance": "Accepted 2026-09-15 right image"
+    },
+    {
+      "file": "torabo_tsuki_lp_left_peripheral.uf2",
+      "side": "left",
+      "role": "peripheral",
+      "sha256": "2735f7e8a217785f60260d58fc5266daa4b4c12225f8479c0929a136df3afae1",
+      "size_bytes": 361472,
+      "provenance": "Unchanged left image transferred 2026-09-14",
+      "source_snapshot": "left-keymap.keymap",
+      "source_sha256": "5004230b62a6e8f2782c7ba576013fe55c2ce59b55d1061093202e8ee09b0797"
+    }
+  ],
+  "scroll": {
+    "active_layer": 1,
+    "vertical_raw_ratio": "1/20",
+    "horizontal_raw_ratio": "1/2",
+    "relative_to_previous_vertical": "4/5",
+    "base_cursor_unchanged": true
+  },
+  "source": {
+    "path": "config/keymap.keymap",
+    "sha256": "32f9b41d82239d383783e0ab6a554cc4bd6566e675887f4ada3ae3d0f20e7899",
+    "release_snapshot": "keymap.keymap",
+    "original_right_build_source_sha256": "9eea45739d7aaabdad058d28106ede593fbac861d396b26026e826332d2c52c3",
+    "difference_from_original_right_build": "Comments only; compiled input processors and bindings unchanged",
+    "scope": "right Central"
+  },
+  "dependencies": {
+    "path": "config/west.yml",
+    "sha256": "23123af6ddbc5748132edd6855684e366f01efd771069c6419f8c19d6ed9945a",
+    "release_snapshot": "dependencies-frozen.yml",
+    "build_image": "zmkfirmware/zmk-build-arm@sha256:edb1c953438c6f720ddb79c3762f3972013b7fbbaf4fff3592fc869983e7afc5",
+    "vendor_commit": "544d3e367b8efcce53a352e0dd314de2100d30b3"
+  },
+  "runtime": {
+    "normal_usb_ble_hid_verified": true,
+    "scroll_resolution": 9,
+    "pointer_resolution": 400,
+    "full_firmware_readback": false,
+    "studio_saved_keymap_readback": false,
+    "bluetooth_slot_assignments": "not inspected"
+  },
+  "known_limitations": [
+    "Physical Hyper/RAlt keys absent; relocation not applied",
+    "Host shortcut compatibility and all physical keys not comprehensively tested",
+    "UF2 files do not back up Studio saved settings or Bluetooth pairing secrets"
+  ],
+  "validation": {
+    "right_rebuilt_from_canonical_source_byte_identical": true,
+    "left_rebuilt_from_current_shared_source": "build passes but adds unused scaler configuration; SHA differs from unchanged deployed left; NOT adopted or flashed",
+    "left_current_source_build_sha256": "cc5aeebabeff9de3ce4a1ac487ff21e8b4b01e6b45d7054bb9651f91649084dd",
+    "left_deployed_snapshot_preserved": true,
+    "github_actions_run": false,
+    "independent_configuration_management_review": "PASS; source ownership, release checksums, right/left distinction and docs checked; stale historical labels corrected"
+  }
+}

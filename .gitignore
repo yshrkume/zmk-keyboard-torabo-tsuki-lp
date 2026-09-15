@@ -1,0 +1,4 @@
+.build-workspace/
+artifacts/
+local-backup/
+.build-*.log
