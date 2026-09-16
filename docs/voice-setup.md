@@ -1,6 +1,6 @@
-# v1.4 Voice — 承認済み、ビルド済み・未転送
+# v1.4 Voice — 右転送済み、Amical設定・音声動作は未確認
 
-2026-09-16に本人が採用を承認。**実機への書き込み、Karabiner・Amicalの変更、録音試験は未実施。** 最後に実機確認した版はv1.3。`releases/hhkb-mac-v1.3/`と既存タグは変更しない。
+2026-09-16に本人が採用を承認。**09-16 22:36に右だけ転送済み。cp・sync成功、USB通常HID再認識を確認。PTTのF13表示は本人確認済み、内蔵右Option→F13を追加済み。Hands-freeと録音試験は未確認。** UI操作ツールの接続エラーによりPTT登録は本人が実施。v1.4のF13出力は本人確認済み、音声動作は未確認で、最後に打鍵確認した版はv1.3。`releases/hhkb-mac-v1.3/`と既存タグは変更しない。
 
 ## 採用する構成
 
@@ -33,14 +33,14 @@ Cmd／Shift／Ctrl／Hyper＋Enterは左の修飾キー＋右Enterで維持す�
 
 ## ビルド済み候補
 
-- 保存先：`artifacts/voice-v1.4-candidate/`（Git対象外、`candidate.json`に未転送状態を記録）
+- 保存先：`artifacts/voice-v1.4-candidate/`（Git対象外、`candidate.json`に転送済み・音声確認待ちを記録）
 - ソースSHA-256：`ab2eae4d6a25fd6e37146a42865a74686508f1e228954449d537668dae67ceae`
 - 右UF2 SHA-256：`bc8ce3d1d77290b48bae4981f32f6795fe329bb578fade26c47bf14b9954c981`
 - v1.3からのbinding差分は264個中1個だけ：Base L53 `&kp RET`→`&kp F13`。
 - 固定依存で左右ビルド成功。**転送対象は右Centralのみ**。新しくビルドした左UF2は未採用・転送しない。
 - 継続使用する左UF2：v1.3リリースに保存した`2735f7e8a217785f60260d58fc5266daa4b4c12225f8479c0929a136df3afae1`。
 
-## 適用手順（未実施）
+## 適用手順（右転送・PTT登録・Karabiner追加済み、Hands-freeと動作試験待ち）
 
 1. ボールのある右側をMacへUSB直結し、物理側とUSB機器を照合する。別デバイスのシリアルポートを推測で使用しない。
 2. READMEの手順で上記SHAの右UF2だけを転送し、再起動・通常HID復帰を確認。左転送・ペアリング消去・Studio Restoreは行わない。
@@ -49,7 +49,7 @@ Cmd／Shift／Ctrl／Hyper＋Enterは左の修飾キー＋右Enterで維持す�
 5. AmicalのShortcutsでPTTへF13、Hands-freeへF13＋Spaceを登録し、表示を確認する。自動入力が捕捉されなければ本人が実キーを押す。登録待受けを放置しない。
 6. 本人が両キーボードで開始・保持・解放・Hands-free開始／停止・貼付けを確認する。録音はエージェントが勝手に開始しない。F13の他アプリとの競合も実機確認する。
 7. 右Enterと修飾Enter、右Fnの数字とEnter、Hyper＋J/K、Cmd＋右Space、クリック、スクロールを確認する。
-8. 実施範囲を記録してから新リリースを作成し、図と運用ガイドの「未転送」を更新する。GitHub pushは対象を示して本人の了承後に行う。
+8. 実施範囲を記録してから新リリースを作成し、図と運用ガイドの確認範囲を更新する。GitHub pushは対象を示して本人の了承後に行う。
 
 ```json
 {
@@ -77,3 +77,7 @@ Cmd／Shift／Ctrl／Hyper＋Enterは左の修飾キー＋右Enterで維持す�
 - [Karabinerの内蔵キーボード条件](https://karabiner-elements.pqrs.org/docs/json/complex-modifications-manipulator-definition/conditions/device/)
 
 v1.11.3はUIでショートカットを空にする前提を置かない。Hands-freeは解除ではなくF13＋Spaceへ置換する。仕様確認と実機動作確認を区別する。
+
+### 09-16 22:36の転送記録
+
+`local-backup/right-voice-v1.4-flash-record-2026-09-16T22-36-26+0900.json`（Git対象外）。右のみ、旧左維持。UF2ハッシュは上記候補と一致。追記：F13表示は本人確認済み。BLE・音声・Studio・フラッシュ全領域読戻しは未確認。ソース先頭のNOT FLASHEDはビルド時点の注記であり、ビルドとの照合のため変更していない。現在地は本記録を参照する。

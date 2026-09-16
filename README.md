@@ -2,7 +2,7 @@
 
 **常用プロファイル：`hhkb-mac` / 採用版：`v1.3`（2026-09-15、Hyper＋J/Kを本人確認）**
 
-**次版v1.4：専用Voiceを2026-09-16に承認、ビルド済み・未転送。** 編集ソースと新しい図はv1.4準備版。実機は最後に確認したv1.3と区別する。MacBookのKarabinerとAmicalはまだ切り替えていない。[採用した音声設計・設定順序](docs/voice-setup.md)
+**次版v1.4：専用Voiceを2026-09-16に承認、右へ転送済み・音声未確認。** 編集ソースと新しい図はv1.4準備版。09-16 22:36に右だけ転送、cp・sync成功とUSB通常再認識を確認。v1.3の打鍵確認とv1.4の転送確認を区別する。本人がPTTのF13表示を確認し、MacBook内蔵右Option→F13を追加済み。Hands-free登録と録音試験は未確認。[採用した音声設計・設定順序](docs/voice-setup.md)
 
 GitHub：[`yshrkume/zmk-keyboard-torabo-tsuki-lp`](https://github.com/yshrkume/zmk-keyboard-torabo-tsuki-lp)（**非公開・独立repo**）。メーカー由来の履歴・LICENSEは維持する。
 
@@ -13,14 +13,14 @@ v1.2はMouseを押した上下スクロールを直前版の80％へ調整し、
 
 | 対象 | 正本 / 保存先 |
 |---|---|
-| 編集する配列・スクロール処理 | [`config/keymap.keymap`](config/keymap.keymap)：v1.4準備版・未転送 |
+| 編集する配列・スクロール処理 | [`config/keymap.keymap`](config/keymap.keymap)：v1.4転送版・音声未確認 |
 | ビルド依存 | [`config/west.yml`](config/west.yml)：採用時の全依存コミットを固定 |
 | 対象の左右・ビルド方法 | [`build.yaml`](build.yaml) / [`tools/build-local.sh`](tools/build-local.sh) |
 | **採用済みUF2・ソーススナップショット・SHA・状態** | [`releases/hhkb-mac-v1.3/`](releases/hhkb-mac-v1.3/) / [`release.json`](releases/hhkb-mac-v1.3/release.json) |
 | Hyper導入前への復帰用 | [`releases/hhkb-mac-v1.2/`](releases/hhkb-mac-v1.2/)：変更しない |
 | v1.3の4層の配列図（Hyper基本動作確認済み） | [Base](docs/keymap/torabo-tsuki-lp-m-v1.3-base.svg) / [Fn](docs/keymap/torabo-tsuki-lp-m-v1.3-fn.svg) / [Mouse](docs/keymap/torabo-tsuki-lp-m-v1.3-mouse.svg) / [Function](docs/keymap/torabo-tsuki-lp-m-v1.3-function.svg) |
-| v1.4準備版の4層の配列図（未転送・音声設定前） | [Base](docs/keymap/torabo-tsuki-lp-m-v1.4-base.svg) / [Fn](docs/keymap/torabo-tsuki-lp-m-v1.4-fn.svg) / [Mouse](docs/keymap/torabo-tsuki-lp-m-v1.4-mouse.svg) / [Function](docs/keymap/torabo-tsuki-lp-m-v1.4-function.svg) |
-| v1.4ビルド済み候補 | `artifacts/voice-v1.4-candidate/`：未転送。旧左UF2を置き換えない |
+| v1.4の4層の配列図（右へ転送済・音声設定前） | [Base](docs/keymap/torabo-tsuki-lp-m-v1.4-base.svg) / [Fn](docs/keymap/torabo-tsuki-lp-m-v1.4-fn.svg) / [Mouse](docs/keymap/torabo-tsuki-lp-m-v1.4-mouse.svg) / [Function](docs/keymap/torabo-tsuki-lp-m-v1.4-function.svg) |
+| v1.4ビルド済み候補 | `artifacts/voice-v1.4-candidate/`：22:36に右を転送。音声動作未確認。旧左UF2を置き換えない |
 | 新しいビルド結果 | `artifacts/local-build/`：未採用。採用版を上書きしない |
 | 過去の試用・ローカル調査記録 | `artifacts/*candidate/` / `local-backup/`：正本ではなくGit対象外 |
 

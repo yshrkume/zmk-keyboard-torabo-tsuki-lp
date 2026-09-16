@@ -110,9 +110,9 @@ def sheet_svg(spec, layers, positions, geometry, keymap_sha):
     accent = COLORS[spec['slug']]
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">',
            f'<style>text{{font-family:{html.escape(FONT, quote=False)};}}</style>',
-           '<title>' + html.escape(spec['title'] + ' — torabo-tsuki LP(M) v1.4 準備版・未転送') + '</title>',
+           '<title>' + html.escape(spec['title'] + ' — torabo-tsuki LP(M) v1.4 転送済・音声未確認') + '</title>',
            rect(0, 0, W, H, '#F5F4EF', radius=0),
-           text(65, 44, 'torabo-tsuki LP(M)  /  v1.4 準備版・未転送：50キー＋右ボール', 23, MUTED),
+           text(65, 44, 'torabo-tsuki LP(M)  /  v1.4 転送済・音声未確認：50キー＋右ボール', 23, MUTED),
            text(65, 108, spec['title'], 46, accent, 'bold'),
            rect(1517, 62, 214, 52, accent, radius=26), text(1624, 97, f'L{spec["layer"]} · M Layout', 24, 'white', 'bold', 'middle'),
            text(65, 154, spec['sub'], 25, INK),
@@ -172,7 +172,7 @@ def sheet_svg(spec, layers, positions, geometry, keymap_sha):
         out.append(text(x+38, y+47, title, 27, accent, 'bold'))
         for j, line in enumerate(lines): out.append(text(x+23, y+85+j*31, line, 21))
     out.extend([text(65, 1037, 'v1.4：左補助Enter → Voice（F13）。右Enter・両Space・Hyper・Fn・スクロールはv1.3のまま。', 21, '#865F20'),
-                text(65, 1072, '承認済み・未転送／Amical未設定・実機未確認 / ボール部分はキーなし / Source: '+keymap_sha[:12], 18, MUTED), '</svg>'])
+                text(65, 1072, 'F13登録確認済／Hands-free・音声動作は未確認 / ボール部分はキーなし / Source: '+keymap_sha[:12], 18, MUTED), '</svg>'])
     return '\n'.join(out), data
 
 
@@ -191,7 +191,7 @@ def main():
     assert layers[0][positions[44]] == HYPER_BINDING
     assert layers[0][positions[45]] == ('&mo', '2')
     assert all(layers[n][positions[44]] == ('&trans',) for n in (1, 2, 3))
-    manifest = dict(profile=PROFILE, status='approved-not-flashed-app-settings-pending', keymap_sha256=sha, size=[W, H], diagram_revision='dedicated-voice-f13-2026-09-16', voice=dict(m=39, l=positions[39], binding='&kp F13', replaces='auxiliary left Enter', app_settings_applied=False), source_position_count=52, mounted_switch_count=50, hyper=dict(m=44, l=positions[44], binding=' '.join(HYPER_BINDING), modifiers=['Ctrl', 'Alt', 'Cmd'], shift=False), fn_positions=[dict(m=45, l=positions[45])], mouse_scroll=dict(vertical='1/20', horizontal='1/2', unchanged_from='hhkb-mac-v1.2'), removed_positions=[dict(m=m, l=positions[m], stored_base_binding=' '.join(layers[0][positions[m]])) for m in sorted(BALL_POSITIONS)], hardware_evidence=['https://github.com/sekigon-gonnoc/torabo-tsuki-lp/blob/master/build-guide.md', 'https://github.com/sekigon-gonnoc/torabo-tsuki-lp/blob/master/pcb/M-size/torabo-tsuki-lp-M.kicad_pcb'], layers=[])
+    manifest = dict(profile=PROFILE, status='right-flashed-usb-confirmed-app-settings-pending', keymap_sha256=sha, size=[W, H], diagram_revision='dedicated-voice-f13-2026-09-16', voice=dict(m=39, l=positions[39], binding='&kp F13', replaces='auxiliary left Enter', app_settings_applied=False), source_position_count=52, mounted_switch_count=50, hyper=dict(m=44, l=positions[44], binding=' '.join(HYPER_BINDING), modifiers=['Ctrl', 'Alt', 'Cmd'], shift=False), fn_positions=[dict(m=45, l=positions[45])], mouse_scroll=dict(vertical='1/20', horizontal='1/2', unchanged_from='hhkb-mac-v1.2'), removed_positions=[dict(m=m, l=positions[m], stored_base_binding=' '.join(layers[0][positions[m]])) for m in sorted(BALL_POSITIONS)], hardware_evidence=['https://github.com/sekigon-gonnoc/torabo-tsuki-lp/blob/master/build-guide.md', 'https://github.com/sekigon-gonnoc/torabo-tsuki-lp/blob/master/pcb/M-size/torabo-tsuki-lp-M.kicad_pcb'], layers=[])
     for spec in SHEETS:
         svg, data = sheet_svg(spec, layers, positions, geometry, sha)
         name = 'torabo-tsuki-lp-m-v1.4-'+spec['slug']+'.svg'
