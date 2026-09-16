@@ -1,0 +1,252 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1100" viewBox="0 0 1800 1100">
+<style>text{font-family:"Arial Unicode MS", "Hiragino Sans", sans-serif;}</style>
+<title>BASE  基本配列 — torabo-tsuki LP(M) v1.4 準備版・未転送</title>
+<rect x="0" y="0" width="1800" height="1100" rx="0" fill="#F5F4EF" stroke="none" stroke-width="1"/>
+<text x="65" y="44" font-size="23" fill="#536A7E" font-weight="normal" text-anchor="start">torabo-tsuki LP(M)  /  v1.4 準備版・未転送：50キー＋右ボール</text>
+<text x="65" y="108" font-size="46" fill="#245A88" font-weight="bold" text-anchor="start">BASE  基本配列</text>
+<rect x="1517" y="62" width="214" height="52" rx="26" fill="#245A88" stroke="none" stroke-width="1"/>
+<text x="1624" y="97" font-size="24" fill="white" font-weight="bold" text-anchor="middle">L0 · M Layout</text>
+<text x="65" y="154" font-size="25" fill="#193047" font-weight="normal" text-anchor="start">通常の文字入力。右手でボールを動かし、左手でクリック。</text>
+<text x="65" y="200" font-size="21" fill="#536A7E" font-weight="normal" text-anchor="start">青＝修飾   紫＝Hyper   水色＝Voice   黄＝右Fn   緑＝Mouse   桃＝クリック   丸＝ボール</text>
+<rect x="45" y="225" width="1710" height="568" rx="24" fill="white" stroke="#DEE3E7" stroke-width="1"/>
+<text x="80" y="262" font-size="19" fill="#536A7E" font-weight="bold" text-anchor="start">LEFT / 左手</text>
+<text x="1538" y="262" font-size="19" fill="#536A7E" font-weight="bold" text-anchor="start">RIGHT / 右手</text>
+<g transform="translate(73,282)">
+<g data-m-index="0" data-l-index="12" data-effective-layer="0" data-binding="&amp;kp TAB" transform="rotate(0.0 0 0)">
+<rect x="4" y="65" width="92" height="90" rx="12" fill="#FAFBFC" stroke="#CDD6DD" stroke-width="1.5"/>
+<text x="50.0" y="113" font-size="25" fill="#193047" font-weight="bold" text-anchor="middle">Tab</text>
+</g>
+<g data-m-index="1" data-l-index="13" data-effective-layer="0" data-binding="&amp;kp Q" transform="rotate(0.0 0 0)">
+<rect x="104" y="65" width="92" height="90" rx="12" fill="#FAFBFC" stroke="#CDD6DD" stroke-width="1.5"/>
+<text x="150.0" y="113" font-size="31" fill="#193047" font-weight="bold" text-anchor="middle">Q</text>
+</g>
+<g data-m-index="2" data-l-index="14" data-effective-layer="0" data-binding="&amp;kp W" transform="rotate(0.0 0 0)">
+<rect x="204" y="30" width="92" height="90" rx="12" fill="#FAFBFC" stroke="#CDD6DD" stroke-width="1.5"/>
+<text x="250.0" y="78" font-size="31" fill="#193047" font-weight="bold" text-anchor="middle">W</text>
+</g>
+<g data-m-index="3" data-l-index="15" data-effective-layer="0" data-binding="&amp;kp E" transform="rotate(0.0 0 0)">
+<rect x="304" y="5" width="92" height="90" rx="12" fill="#FAFBFC" stroke="#CDD6DD" stroke-width="1.5"/>
+<text x="350.0" y="53" font-size="31" fill="#193047" font-weight="bold" text-anchor="middle">E</text>
+</g>
+<g data-m-index="4" data-l-index="16" data-effective-layer="0" data-binding="&amp;kp R" transform="rotate(0.0 0 0)">
+<rect x="404" y="18" width="92" height="90" rx="12" fill="#FAFBFC" stroke="#CDD6DD" stroke-width="1.5"/>
+<text x="450.0" y="66" font-size="31" fill="#193047" font-weight="bold" text-anchor="middle">R</text>
+</g>
+<g data-m-index="5" data-l-index="17" data-effective-layer="0" data-binding="&amp;kp T" transform="rotate(0.0 0 0)">
+<rect x="504" y="30" width="92" height="90" rx="12" fill="#FAFBFC" stroke="#CDD6DD" stroke-width="1.5"/>
+<text x="550.0" y="78" font-size="31" fill="#193047" font-weight="bold" text-anchor="middle">T</text>
+</g>
+<g data-m-index="6" data-l-index="18" data-effective-layer="0" data-binding="&amp;kp Y" transform="rotate(0.0 0 0)">
+<rect x="1054" y="30" width="92" height="90" rx="12" fill="#FAFBFC" stroke="#CDD6DD" stroke-width="1.5"/>
+<text x="1100.0" y="78" font-size="31" fill="#193047" font-weight="bold" text-anchor="middle">Y</text>
+</g>
+<g data-m-index="7" data-l-index="19" data-effective-layer="0" data-binding="&amp;kp U" transform="rotate(0.0 0 0)">
+<rect x="1154" y="18" width="92" height="90" rx="12" fill="#FAFBFC" stroke="#CDD6DD" stroke-width="1.5"/>
+<text x="1200.0" y="66" font-size="31" fill="#193047" font-weight="bold" text-anchor="middle">U</text>
+</g>
+<g data-m-index="8" data-l-index="20" data-effective-layer="0" data-binding="&amp;kp I" transform="rotate(0.0 0 0)">
+<rect x="1254" y="5" width="92" height="90" rx="12" fill="#FAFBFC" stroke="#CDD6DD" stroke-width="1.5"/>
+<text x="1300.0" y="53" font-size="31" fill="#193047" font-weight="bold" text-anchor="middle">I</text>
+</g>
+<g data-m-index="9" data-l-index="21" data-effective-layer="0" data-binding="&amp;kp O" transform="rotate(0.0 0 0)">
+<rect x="1354" y="30" width="92" height="90" rx="12" fill="#FAFBFC" stroke="#CDD6DD" stroke-width="1.5"/>
+<text x="1400.0" y="78" font-size="31" fill="#193047" font-weight="bold" text-anchor="middle">O</text>
+</g>
+<g data-m-index="10" data-l-index="22" data-effective-layer="0" data-binding="&amp;kp P" transform="rotate(0.0 0 0)">
+<rect x="1454" y="65" width="92" height="90" rx="12" fill="#FAFBFC" stroke="#CDD6DD" stroke-width="1.5"/>
+<text x="1500.0" y="113" font-size="31" fill="#193047" font-weight="bold" text-anchor="middle">P</text>
+</g>
+<g data-m-index="11" data-l-index="23" data-effective-layer="0" data-binding="&amp;kp BSPC" transform="rotate(0.0 0 0)">
+<rect x="1554" y="65" width="92" height="90" rx="12" fill="#FAFBFC" stroke="#CDD6DD" stroke-width="1.5"/>
+<text x="1600.0" y="113" font-size="25" fill="#193047" font-weight="bold" text-anchor="middle">Bksp</text>
+</g>
+<g data-m-index="12" data-l-index="24" data-effective-layer="0" data-binding="&amp;kp LCTRL" transform="rotate(0.0 0 0)">
+<rect x="4" y="165" width="92" height="90" rx="12" fill="#E2EDFA" stroke="#A3BFDC" stroke-width="1.5"/>
+<text x="50.0" y="213" font-size="25" fill="#193047" font-weight="bold" text-anchor="middle">Ctrl</text>
+</g>
+<g data-m-index="13" data-l-index="25" data-effective-layer="0" data-binding="&amp;kp A" transform="rotate(0.0 0 0)">
+<rect x="104" y="165" width="92" height="90" rx="12" fill="#FAFBFC" stroke="#CDD6DD" stroke-width="1.5"/>
+<text x="150.0" y="213" font-size="31" fill="#193047" font-weight="bold" text-anchor="middle">A</text>
+</g>
+<g data-m-index="14" data-l-index="26" data-effective-layer="0" data-binding="&amp;kp S" transform="rotate(0.0 0 0)">
+<rect x="204" y="130" width="92" height="90" rx="12" fill="#FAFBFC" stroke="#CDD6DD" stroke-width="1.5"/>
+<text x="250.0" y="178" font-size="31" fill="#193047" font-weight="bold" text-anchor="middle">S</text>
+</g>
+<g data-m-index="15" data-l-index="27" data-effective-layer="0" data-binding="&amp;kp D" transform="rotate(0.0 0 0)">
+<rect x="304" y="105" width="92" height="90" rx="12" fill="#FAFBFC" stroke="#CDD6DD" stroke-width="1.5"/>
+<text x="350.0" y="153" font-size="31" fill="#193047" font-weight="bold" text-anchor="middle">D</text>
+</g>
+<g data-m-index="16" data-l-index="28" data-effective-layer="0" data-binding="&amp;kp F" transform="rotate(0.0 0 0)">
+<rect x="404" y="118" width="92" height="90" rx="12" fill="#FAFBFC" stroke="#CDD6DD" stroke-width="1.5"/>
+<text x="450.0" y="166" font-size="31" fill="#193047" font-weight="bold" text-anchor="middle">F</text>
+</g>
+<g data-m-index="17" data-l-index="29" data-effective-layer="0" data-binding="&amp;kp G" transform="rotate(0.0 0 0)">
+<rect x="504" y="130" width="92" height="90" rx="12" fill="#FAFBFC" stroke="#CDD6DD" stroke-width="1.5"/>
+<text x="550.0" y="178" font-size="31" fill="#193047" font-weight="bold" text-anchor="middle">G</text>
+</g>
+<g data-m-index="18" data-l-index="32" data-effective-layer="0" data-binding="&amp;kp H" transform="rotate(0.0 0 0)">
+<rect x="1054" y="130" width="92" height="90" rx="12" fill="#FAFBFC" stroke="#CDD6DD" stroke-width="1.5"/>
+<text x="1100.0" y="178" font-size="31" fill="#193047" font-weight="bold" text-anchor="middle">H</text>
+</g>
+<g data-m-index="19" data-l-index="33" data-effective-layer="0" data-binding="&amp;kp J" transform="rotate(0.0 0 0)">
+<rect x="1154" y="118" width="92" height="90" rx="12" fill="#FAFBFC" stroke="#CDD6DD" stroke-width="1.5"/>
+<text x="1200.0" y="166" font-size="31" fill="#193047" font-weight="bold" text-anchor="middle">J</text>
+</g>
+<g data-m-index="20" data-l-index="34" data-effective-layer="0" data-binding="&amp;kp K" transform="rotate(0.0 0 0)">
+<rect x="1254" y="105" width="92" height="90" rx="12" fill="#FAFBFC" stroke="#CDD6DD" stroke-width="1.5"/>
+<text x="1300.0" y="153" font-size="31" fill="#193047" font-weight="bold" text-anchor="middle">K</text>
+</g>
+<g data-m-index="21" data-l-index="35" data-effective-layer="0" data-binding="&amp;kp L" transform="rotate(0.0 0 0)">
+<rect x="1354" y="130" width="92" height="90" rx="12" fill="#FAFBFC" stroke="#CDD6DD" stroke-width="1.5"/>
+<text x="1400.0" y="178" font-size="31" fill="#193047" font-weight="bold" text-anchor="middle">L</text>
+</g>
+<g data-m-index="22" data-l-index="36" data-effective-layer="0" data-binding="&amp;kp SEMI" transform="rotate(0.0 0 0)">
+<rect x="1454" y="165" width="92" height="90" rx="12" fill="#FAFBFC" stroke="#CDD6DD" stroke-width="1.5"/>
+<text x="1500.0" y="213" font-size="31" fill="#193047" font-weight="bold" text-anchor="middle">;</text>
+<text x="1537" y="186" font-size="17" fill="#536A7E" font-weight="normal" text-anchor="end">:</text>
+</g>
+<g data-m-index="23" data-l-index="37" data-effective-layer="0" data-binding="&amp;kp SQT" transform="rotate(0.0 0 0)">
+<rect x="1554" y="165" width="92" height="90" rx="12" fill="#FAFBFC" stroke="#CDD6DD" stroke-width="1.5"/>
+<text x="1600.0" y="213" font-size="31" fill="#193047" font-weight="bold" text-anchor="middle">&#x27;</text>
+<text x="1637" y="186" font-size="17" fill="#536A7E" font-weight="normal" text-anchor="end">&quot;</text>
+</g>
+<g data-m-index="24" data-l-index="38" data-effective-layer="0" data-binding="&amp;kp LSHFT" transform="rotate(0.0 0 0)">
+<rect x="4" y="265" width="92" height="90" rx="12" fill="#E2EDFA" stroke="#A3BFDC" stroke-width="1.5"/>
+<text x="50.0" y="313" font-size="22" fill="#193047" font-weight="bold" text-anchor="middle">Shift</text>
+</g>
+<g data-m-index="25" data-l-index="39" data-effective-layer="0" data-binding="&amp;kp Z" transform="rotate(0.0 0 0)">
+<rect x="104" y="265" width="92" height="90" rx="12" fill="#FAFBFC" stroke="#CDD6DD" stroke-width="1.5"/>
+<text x="150.0" y="313" font-size="31" fill="#193047" font-weight="bold" text-anchor="middle">Z</text>
+</g>
+<g data-m-index="26" data-l-index="40" data-effective-layer="0" data-binding="&amp;kp X" transform="rotate(0.0 0 0)">
+<rect x="204" y="230" width="92" height="90" rx="12" fill="#FAFBFC" stroke="#CDD6DD" stroke-width="1.5"/>
+<text x="250.0" y="278" font-size="31" fill="#193047" font-weight="bold" text-anchor="middle">X</text>
+</g>
+<g data-m-index="27" data-l-index="41" data-effective-layer="0" data-binding="&amp;kp C" transform="rotate(0.0 0 0)">
+<rect x="304" y="205" width="92" height="90" rx="12" fill="#FAFBFC" stroke="#CDD6DD" stroke-width="1.5"/>
+<text x="350.0" y="253" font-size="31" fill="#193047" font-weight="bold" text-anchor="middle">C</text>
+</g>
+<g data-m-index="28" data-l-index="42" data-effective-layer="0" data-binding="&amp;kp V" transform="rotate(0.0 0 0)">
+<rect x="404" y="218" width="92" height="90" rx="12" fill="#FAFBFC" stroke="#CDD6DD" stroke-width="1.5"/>
+<text x="450.0" y="266" font-size="31" fill="#193047" font-weight="bold" text-anchor="middle">V</text>
+</g>
+<g data-m-index="29" data-l-index="43" data-effective-layer="0" data-binding="&amp;kp B" transform="rotate(0.0 0 0)">
+<rect x="504" y="230" width="92" height="90" rx="12" fill="#FAFBFC" stroke="#CDD6DD" stroke-width="1.5"/>
+<text x="550.0" y="278" font-size="31" fill="#193047" font-weight="bold" text-anchor="middle">B</text>
+</g>
+<g data-m-index="30" data-l-index="44" data-effective-layer="0" data-binding="&amp;mkp LCLK" transform="rotate(0.0 0 0)">
+<rect x="604" y="245" width="92" height="90" rx="12" fill="#FFE3DE" stroke="#DDA59B" stroke-width="1.5"/>
+<text x="650.0" y="293" font-size="22" fill="#193047" font-weight="bold" text-anchor="middle">左Click</text>
+</g>
+<g data-m-index="31" data-l-index="45" data-effective-layer="0" data-binding="&amp;kp SPACE" transform="rotate(0.0 0 0)">
+<rect x="954" y="245" width="92" height="90" rx="12" fill="#FAFBFC" stroke="#CDD6DD" stroke-width="1.5"/>
+<text x="1000.0" y="293" font-size="22" fill="#193047" font-weight="bold" text-anchor="middle">Space</text>
+</g>
+<g data-m-index="32" data-l-index="46" data-effective-layer="0" data-binding="&amp;kp N" transform="rotate(0.0 0 0)">
+<rect x="1054" y="230" width="92" height="90" rx="12" fill="#FAFBFC" stroke="#CDD6DD" stroke-width="1.5"/>
+<text x="1100.0" y="278" font-size="31" fill="#193047" font-weight="bold" text-anchor="middle">N</text>
+</g>
+<g data-m-index="33" data-l-index="47" data-effective-layer="0" data-binding="&amp;kp M" transform="rotate(0.0 0 0)">
+<rect x="1154" y="218" width="92" height="90" rx="12" fill="#FAFBFC" stroke="#CDD6DD" stroke-width="1.5"/>
+<text x="1200.0" y="266" font-size="31" fill="#193047" font-weight="bold" text-anchor="middle">M</text>
+</g>
+<g data-m-index="34" data-l-index="48" data-effective-layer="0" data-binding="&amp;kp COMMA" transform="rotate(0.0 0 0)">
+<rect x="1254" y="205" width="92" height="90" rx="12" fill="#FAFBFC" stroke="#CDD6DD" stroke-width="1.5"/>
+<text x="1300.0" y="253" font-size="31" fill="#193047" font-weight="bold" text-anchor="middle">,</text>
+<text x="1337" y="226" font-size="17" fill="#536A7E" font-weight="normal" text-anchor="end">&lt;</text>
+</g>
+<g data-m-index="35" data-l-index="49" data-effective-layer="0" data-binding="&amp;kp DOT" transform="rotate(0.0 0 0)">
+<rect x="1354" y="230" width="92" height="90" rx="12" fill="#FAFBFC" stroke="#CDD6DD" stroke-width="1.5"/>
+<text x="1400.0" y="278" font-size="31" fill="#193047" font-weight="bold" text-anchor="middle">.</text>
+<text x="1437" y="251" font-size="17" fill="#536A7E" font-weight="normal" text-anchor="end">&gt;</text>
+</g>
+<g data-m-index="36" data-l-index="50" data-effective-layer="0" data-binding="&amp;kp FSLH" transform="rotate(0.0 0 0)">
+<rect x="1454" y="265" width="92" height="90" rx="12" fill="#FAFBFC" stroke="#CDD6DD" stroke-width="1.5"/>
+<text x="1500.0" y="313" font-size="31" fill="#193047" font-weight="bold" text-anchor="middle">/</text>
+<text x="1537" y="286" font-size="17" fill="#536A7E" font-weight="normal" text-anchor="end">?</text>
+</g>
+<g data-m-index="37" data-l-index="51" data-effective-layer="0" data-binding="&amp;kp RSHFT" transform="rotate(0.0 0 0)">
+<rect x="1554" y="265" width="92" height="90" rx="12" fill="#E2EDFA" stroke="#A3BFDC" stroke-width="1.5"/>
+<text x="1600.0" y="313" font-size="22" fill="#193047" font-weight="bold" text-anchor="middle">Shift</text>
+</g>
+<g data-m-index="38" data-l-index="52" data-effective-layer="0" data-binding="&amp;kp ESC" transform="rotate(0.0 0 0)">
+<rect x="4" y="365" width="92" height="90" rx="12" fill="#FAFBFC" stroke="#CDD6DD" stroke-width="1.5"/>
+<text x="50.0" y="413" font-size="25" fill="#193047" font-weight="bold" text-anchor="middle">Esc</text>
+</g>
+<g data-m-index="39" data-l-index="53" data-effective-layer="0" data-binding="&amp;kp F13" transform="rotate(0.0 0 0)">
+<rect x="104" y="365" width="92" height="90" rx="12" fill="#DDF4F8" stroke="#78BCC9" stroke-width="1.5"/>
+<text x="150.0" y="413" font-size="22" fill="#193047" font-weight="bold" text-anchor="middle">Voice</text>
+<text x="150.0" y="438" font-size="15" fill="#536A7E" font-weight="normal" text-anchor="middle">F13</text>
+</g>
+<g data-m-index="40" data-l-index="54" data-effective-layer="0" data-binding="&amp;mo 1" transform="rotate(0.0 0 0)">
+<rect x="204" y="330" width="92" height="90" rx="12" fill="#DCF1ED" stroke="#79BEB1" stroke-width="1.5"/>
+<text x="250.0" y="378" font-size="22" fill="#193047" font-weight="bold" text-anchor="middle">Mouse</text>
+</g>
+<g data-m-index="41" data-l-index="55" data-effective-layer="0" data-binding="&amp;kp LALT" transform="rotate(0.0 0 0)">
+<rect x="304" y="305" width="92" height="90" rx="12" fill="#E2EDFA" stroke="#A3BFDC" stroke-width="1.5"/>
+<text x="350.0" y="353" font-size="25" fill="#193047" font-weight="bold" text-anchor="middle">Alt</text>
+</g>
+<g data-m-index="42" data-l-index="56" data-effective-layer="0" data-binding="&amp;kp LGUI" transform="rotate(0.0 0 0)">
+<rect x="419" y="355" width="92" height="90" rx="12" fill="#E2EDFA" stroke="#A3BFDC" stroke-width="1.5"/>
+<text x="465.0" y="403" font-size="25" fill="#193047" font-weight="bold" text-anchor="middle">Cmd</text>
+</g>
+<g data-m-index="43" data-l-index="57" data-effective-layer="0" data-binding="&amp;kp SPACE" transform="rotate(10.0 520 450)">
+<rect x="524" y="355" width="92" height="90" rx="12" fill="#FAFBFC" stroke="#CDD6DD" stroke-width="1.5"/>
+<text x="570.0" y="403" font-size="22" fill="#193047" font-weight="bold" text-anchor="middle">Space</text>
+</g>
+<g data-m-index="44" data-l-index="58" data-effective-layer="0" data-binding="&amp;kp LC(LA(LGUI))" transform="rotate(20.0 625 470)">
+<rect x="626" y="376" width="92" height="90" rx="12" fill="#EFE3FB" stroke="#B6A0CF" stroke-width="1.5"/>
+<text x="672.0" y="424" font-size="22" fill="#193047" font-weight="bold" text-anchor="middle">Hyper</text>
+</g>
+<g data-m-index="45" data-l-index="59" data-effective-layer="0" data-binding="&amp;mo 2" transform="rotate(-20.0 1025 470)">
+<rect x="932" y="376" width="92" height="90" rx="12" fill="#FFF0D0" stroke="#D9B36F" stroke-width="1.5"/>
+<text x="978.0" y="424" font-size="31" fill="#193047" font-weight="bold" text-anchor="middle">Fn</text>
+</g>
+<g data-m-index="46" data-l-index="60" data-effective-layer="0" data-binding="&amp;kp RET" transform="rotate(-10.0 1130 450)">
+<rect x="1034" y="355" width="92" height="90" rx="12" fill="#FAFBFC" stroke="#CDD6DD" stroke-width="1.5"/>
+<text x="1080.0" y="403" font-size="22" fill="#193047" font-weight="bold" text-anchor="middle">Enter</text>
+</g>
+<g data-m-index="49" data-l-index="63" data-effective-layer="0" data-binding="&amp;kp LBKT" transform="rotate(0.0 0 0)">
+<rect x="1354" y="330" width="92" height="90" rx="12" fill="#FAFBFC" stroke="#CDD6DD" stroke-width="1.5"/>
+<text x="1400.0" y="378" font-size="31" fill="#193047" font-weight="bold" text-anchor="middle">[</text>
+<text x="1437" y="351" font-size="17" fill="#536A7E" font-weight="normal" text-anchor="end">{</text>
+</g>
+<g data-m-index="50" data-l-index="64" data-effective-layer="0" data-binding="&amp;kp RBKT" transform="rotate(0.0 0 0)">
+<rect x="1454" y="365" width="92" height="90" rx="12" fill="#FAFBFC" stroke="#CDD6DD" stroke-width="1.5"/>
+<text x="1500.0" y="413" font-size="31" fill="#193047" font-weight="bold" text-anchor="middle">]</text>
+<text x="1537" y="386" font-size="17" fill="#536A7E" font-weight="normal" text-anchor="end">}</text>
+</g>
+<g data-m-index="51" data-l-index="65" data-effective-layer="0" data-binding="&amp;kp BSLH" transform="rotate(0.0 0 0)">
+<rect x="1554" y="365" width="92" height="90" rx="12" fill="#FAFBFC" stroke="#CDD6DD" stroke-width="1.5"/>
+<text x="1600.0" y="413" font-size="31" fill="#193047" font-weight="bold" text-anchor="middle">\</text>
+<text x="1637" y="386" font-size="17" fill="#536A7E" font-weight="normal" text-anchor="end">|</text>
+</g>
+<g data-component="trackball" data-removed-m-indices="47 48">
+<circle cx="1230" cy="395" r="79" fill="#E5EBEF" stroke="#8295A6" stroke-width="2"/>
+<circle cx="1230" cy="395" r="62" fill="#BACAD5" stroke="#6B879A" stroke-width="2"/>
+<ellipse cx="1210" cy="374" rx="20" ry="12" fill="#DEE8EE"/>
+<text x="1230" y="407" font-size="25" fill="#193047" font-weight="bold" text-anchor="middle">BALL</text>
+<text x="1230" y="491" font-size="17" fill="#536A7E" font-weight="normal" text-anchor="middle">キーではありません</text>
+</g>
+</g>
+<rect x="65" y="818" width="545" height="180" rx="18" fill="white" stroke="#DEE3E7" stroke-width="1"/>
+<rect x="85" y="841" width="5" height="26" rx="2" fill="#245A88" stroke="none" stroke-width="1"/>
+<text x="103" y="865" font-size="27" fill="#245A88" font-weight="bold" text-anchor="start">クリックとドラッグ</text>
+<text x="88" y="903" font-size="21" fill="#193047" font-weight="normal" text-anchor="start">Bの右隣の「左Click」を押す。</text>
+<text x="88" y="934" font-size="21" fill="#193047" font-weight="normal" text-anchor="start">ドラッグ：左Clickを押したまま</text>
+<text x="88" y="965" font-size="21" fill="#193047" font-weight="normal" text-anchor="start">ボールを動かす。</text>
+<rect x="628" y="818" width="545" height="180" rx="18" fill="white" stroke="#DEE3E7" stroke-width="1"/>
+<rect x="648" y="841" width="5" height="26" rx="2" fill="#245A88" stroke="none" stroke-width="1"/>
+<text x="666" y="865" font-size="27" fill="#245A88" font-weight="bold" text-anchor="start">右クリックへの近道</text>
+<text x="651" y="903" font-size="21" fill="#193047" font-weight="normal" text-anchor="start">右Fnを押したまま</text>
+<text x="651" y="934" font-size="21" fill="#193047" font-weight="normal" text-anchor="start">左Clickを押す → 右クリック。</text>
+<text x="651" y="965" font-size="21" fill="#193047" font-weight="normal" text-anchor="start">通常層に専用の右Clickはない。</text>
+<rect x="1191" y="818" width="545" height="180" rx="18" fill="white" stroke="#DEE3E7" stroke-width="1"/>
+<rect x="1211" y="841" width="5" height="26" rx="2" fill="#245A88" stroke="none" stroke-width="1"/>
+<text x="1229" y="865" font-size="27" fill="#245A88" font-weight="bold" text-anchor="start">Voice／Amical設定後</text>
+<text x="1214" y="903" font-size="21" fill="#193047" font-weight="normal" text-anchor="start">Voiceを保持して話す → 離して終了</text>
+<text x="1214" y="934" font-size="21" fill="#193047" font-weight="normal" text-anchor="start">長文：Voice保持 → Spaceを追加</text>
+<text x="1214" y="965" font-size="21" fill="#193047" font-weight="normal" text-anchor="start">両方離す／終了はVoiceを1回</text>
+<text x="65" y="1037" font-size="21" fill="#865F20" font-weight="normal" text-anchor="start">v1.4：左補助Enter → Voice（F13）。右Enter・両Space・Hyper・Fn・スクロールはv1.3のまま。</text>
+<text x="65" y="1072" font-size="18" fill="#536A7E" font-weight="normal" text-anchor="start">承認済み・未転送／Amical未設定・実機未確認 / ボール部分はキーなし / Source: ab2eae4d6a25</text>
+</svg>

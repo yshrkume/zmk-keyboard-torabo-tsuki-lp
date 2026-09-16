@@ -1,12 +1,19 @@
 {
-  "profile": "hhkb-mac-v1.3",
-  "status": "hyper-jk-user-confirmed-other-runtime-checks-pending",
-  "keymap_sha256": "63b0b40b68a01cbbb67c684ecad3736128b1a26589eaf0a6638ae7f16127988f",
+  "profile": "hhkb-mac-v1.4",
+  "status": "approved-not-flashed-app-settings-pending",
+  "keymap_sha256": "ab2eae4d6a25fd6e37146a42865a74686508f1e228954449d537668dae67ceae",
   "size": [
     1800,
     1100
   ],
-  "diagram_revision": "dedicated-left-thumb-hyper-2026-09-15",
+  "diagram_revision": "dedicated-voice-f13-2026-09-16",
+  "voice": {
+    "m": 39,
+    "l": 53,
+    "binding": "&kp F13",
+    "replaces": "auxiliary left Enter",
+    "app_settings_applied": false
+  },
   "source_position_count": 52,
   "mounted_switch_count": 50,
   "hyper": {
@@ -50,7 +57,7 @@
   "layers": [
     {
       "slug": "base",
-      "file": "torabo-tsuki-lp-m-v1.3-base.svg",
+      "file": "torabo-tsuki-lp-m-v1.4-base.svg",
       "stack": [
         0
       ],
@@ -808,10 +815,10 @@
             0,
             0
           ],
-          "binding": "&kp RET",
+          "binding": "&kp F13",
           "effective_layer": 0,
-          "label": "Enter",
-          "base_label": "Enter",
+          "label": "Voice",
+          "base_label": "Voice",
           "held": false,
           "changed_in_this_layer": false
         },
@@ -1009,7 +1016,7 @@
     },
     {
       "slug": "fn",
-      "file": "torabo-tsuki-lp-m-v1.3-fn.svg",
+      "file": "torabo-tsuki-lp-m-v1.4-fn.svg",
       "stack": [
         2,
         0
@@ -1768,10 +1775,10 @@
             0,
             0
           ],
-          "binding": "&kp RET",
+          "binding": "&kp F13",
           "effective_layer": 0,
-          "label": "Enter",
-          "base_label": "Enter",
+          "label": "Voice",
+          "base_label": "Voice",
           "held": false,
           "changed_in_this_layer": false
         },
@@ -1969,7 +1976,7 @@
     },
     {
       "slug": "mouse",
-      "file": "torabo-tsuki-lp-m-v1.3-mouse.svg",
+      "file": "torabo-tsuki-lp-m-v1.4-mouse.svg",
       "stack": [
         1,
         0
@@ -2728,10 +2735,10 @@
             0,
             0
           ],
-          "binding": "&kp RET",
+          "binding": "&kp F13",
           "effective_layer": 0,
-          "label": "Enter",
-          "base_label": "Enter",
+          "label": "Voice",
+          "base_label": "Voice",
           "held": false,
           "changed_in_this_layer": false
         },
@@ -2929,7 +2936,7 @@
     },
     {
       "slug": "function",
-      "file": "torabo-tsuki-lp-m-v1.3-function.svg",
+      "file": "torabo-tsuki-lp-m-v1.4-function.svg",
       "stack": [
         3,
         2,
@@ -3689,10 +3696,10 @@
             0,
             0
           ],
-          "binding": "&kp RET",
+          "binding": "&kp F13",
           "effective_layer": 0,
-          "label": "Enter",
-          "base_label": "Enter",
+          "label": "Voice",
+          "base_label": "Voice",
           "held": false,
           "changed_in_this_layer": false
         },

@@ -14,9 +14,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 KEYMAP = ROOT / 'config/keymap.keymap'
 SHIELD = ROOT / 'boards/shields/torabo_tsuki_lp'
-PROFILE = 'hhkb-mac-v1.3'
+PROFILE = 'hhkb-mac-v1.4'
 # Update this only after reviewing the source, sheet instructions, and labels.
-EXPECTED_KEYMAP_SHA256 = '63b0b40b68a01cbbb67c684ecad3736128b1a26589eaf0a6638ae7f16127988f'
+EXPECTED_KEYMAP_SHA256 = 'ab2eae4d6a25fd6e37146a42865a74686508f1e228954449d537668dae67ceae'
 HYPER_BINDING = ('&kp', 'LC(LA(LGUI))')
 # Official M PCB: right-trackball cutout removes SW68/SW67 (M47/M48, L61/L62).
 # Layout data still has 52 entries; this physical reference has 50 switches.
@@ -52,7 +52,7 @@ def parse_sources():
 
 NAMES = {'TAB': 'Tab', 'BSPC': 'Bksp', 'LCTRL': 'Ctrl', 'LSHFT': 'Shift', 'RSHFT': 'Shift',
          'LALT': 'Alt', 'RALT': 'RAlt', 'LGUI': 'Cmd', 'RGUI': 'RCmd', 'SPACE': 'Space',
-         'LC(LA(LGUI))': 'Hyper',
+         'LC(LA(LGUI))': 'Hyper', 'F13': 'Voice',
          'RET': 'Enter', 'ESC': 'Esc', 'SEMI': ';', 'SQT': "'", 'COMMA': ',', 'DOT': '.',
          'FSLH': '/', 'BSLH': '\\', 'LBKT': '[', 'RBKT': ']', 'GRAVE': '`', 'MINUS': '-',
          'EQUAL': '=', 'LEFT': '←', 'DOWN': '↓', 'UP': '↑', 'RIGHT': '→',
@@ -76,10 +76,10 @@ def label(b):
 
 SHEETS = [
     dict(slug='base', layer=0, stack=[0], title='BASE  基本配列', sub='通常の文字入力。右手でボールを動かし、左手でクリック。', held=[],
-         legend='青＝修飾キー   紫＝専用Hyper   黄＝右Fn   緑＝Mouse   ピンク＝クリック   丸＝トラックボール',
+         legend='青＝修飾   紫＝Hyper   水色＝Voice   黄＝右Fn   緑＝Mouse   桃＝クリック   丸＝ボール',
          cards=[('クリックとドラッグ', ['Bの右隣の「左Click」を押す。', 'ドラッグ：左Clickを押したまま', 'ボールを動かす。']),
                 ('右クリックへの近道', ['右Fnを押したまま', '左Clickを押す → 右クリック。', '通常層に専用の右Clickはない。']),
-                ('Macと専用Hyper', ['左Cmd＋右Space → Raycast', '左Hyper＋H/J/K/L等 → 窓配置', 'Hyper＝Ctrl＋Alt＋Cmd（Shiftなし）'])]),
+                ('Voice／Amical設定後', ['Voiceを保持して話す → 離して終了', '長文：Voice保持 → Spaceを追加', '両方離す／終了はVoiceを1回'])]),
     dict(slug='fn', layer=2, stack=[2, 0], title='FN  数字・記号・移動', sub='右Fnを押している間だけ有効。離すとBaseへ戻る。左親指は専用Hyper。', held=[45],
          legend='色付き＝この層で変更   薄いキー＝Baseを継承   キー下部＝元の位置   右上＝Shift併用',
          cards=[('数字とUS記号', ['Q〜P → 1〜0 ／ S → -（長音）', 'Shift併用の記号は各キー右上。', 'Bksp位置のDelは前方削除。']),
@@ -110,9 +110,9 @@ def sheet_svg(spec, layers, positions, geometry, keymap_sha):
     accent = COLORS[spec['slug']]
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">',
            f'<style>text{{font-family:{html.escape(FONT, quote=False)};}}</style>',
-           '<title>' + html.escape(spec['title'] + ' — torabo-tsuki LP(M) v1.3 採用版') + '</title>',
+           '<title>' + html.escape(spec['title'] + ' — torabo-tsuki LP(M) v1.4 準備版・未転送') + '</title>',
            rect(0, 0, W, H, '#F5F4EF', radius=0),
-           text(65, 44, 'torabo-tsuki LP(M)  /  v1.3 採用版：50キー＋右ボール', 23, MUTED),
+           text(65, 44, 'torabo-tsuki LP(M)  /  v1.4 準備版・未転送：50キー＋右ボール', 23, MUTED),
            text(65, 108, spec['title'], 46, accent, 'bold'),
            rect(1517, 62, 214, 52, accent, radius=26), text(1624, 97, f'L{spec["layer"]} · M Layout', 24, 'white', 'bold', 'middle'),
            text(65, 154, spec['sub'], 25, INK),
@@ -138,6 +138,7 @@ def sheet_svg(spec, layers, positions, geometry, keymap_sha):
             if binding[0] == '&mkp': fill, stroke = '#FFE3DE', '#DDA59B'
             if binding[0] == '&kp' and binding[1] in ('LCTRL','LSHFT','RSHFT','LALT','RALT','LGUI'): fill, stroke = '#E2EDFA', '#A3BFDC'
             if binding == HYPER_BINDING: fill, stroke = '#EFE3FB', '#B6A0CF'
+            if binding == ('&kp', 'F13'): fill, stroke = '#DDF4F8', '#78BCC9'
         elif changed:
             fill, stroke = {'fn': ('#FFF0D0', '#D9B36F'), 'mouse': ('#DCF1ED', '#79BEB1'), 'function': ('#EFE3FB', '#B6A0CF')}[spec['slug']]
         elif effective_layer == 2:
@@ -149,7 +150,7 @@ def sheet_svg(spec, layers, positions, geometry, keymap_sha):
         font = 31 if len(main) <= 2 else 25 if len(main) <= 4 else 22
         if main in ('←','↓','↑','→'): font = 38
         out.append(text(x+w/2, y+53, main, font, color, 'bold', 'middle'))
-        sub = '保持' if held else ('元: '+base if main != base else '')
+        sub = '保持' if held else ('元: '+base if main != base else ('F13' if binding == ('&kp', 'F13') else ''))
         if sub: out.append(text(x+w/2, y+78, sub, 15, color if held else MUTED, anchor='middle'))
         if binding[0] == '&kp' and binding[1] in SHIFT and not held:
             out.append(text(x+w-13, y+26, SHIFT[binding[1]], 17, MUTED, anchor='end'))
@@ -170,8 +171,8 @@ def sheet_svg(spec, layers, positions, geometry, keymap_sha):
         out.append(rect(x+20, y+23, 5, 26, accent, radius=2))
         out.append(text(x+38, y+47, title, 27, accent, 'bold'))
         for j, line in enumerate(lines): out.append(text(x+23, y+85+j*31, line, 21))
-    out.extend([text(65, 1037, '専用Hyper＝Ctrl＋Alt＋Cmd（Shiftなし）／左Fnのみ置換。他キー・スクロール設定はv1.2を維持。', 21, '#865F20'),
-                text(65, 1072, 'Hyper J/K本人確認済・全打鍵／実機保存配列は未確認 / 右RAltキーなし / Source: '+keymap_sha[:12], 18, MUTED), '</svg>'])
+    out.extend([text(65, 1037, 'v1.4：左補助Enter → Voice（F13）。右Enter・両Space・Hyper・Fn・スクロールはv1.3のまま。', 21, '#865F20'),
+                text(65, 1072, '承認済み・未転送／Amical未設定・実機未確認 / ボール部分はキーなし / Source: '+keymap_sha[:12], 18, MUTED), '</svg>'])
     return '\n'.join(out), data
 
 
@@ -184,13 +185,16 @@ def main():
     source, layers, positions, geometry = parse_sources()
     sha = hashlib.sha256(source.encode()).hexdigest()
     assert sha == EXPECTED_KEYMAP_SHA256, 'Firmware source changed: review diagram notes before regenerating'
+    assert layers[0][positions[39]] == ('&kp', 'F13')
+    assert layers[0][positions[46]] == ('&kp', 'RET')
+    assert all(layers[n][positions[39]] == ('&trans',) for n in (1, 2, 3))
     assert layers[0][positions[44]] == HYPER_BINDING
     assert layers[0][positions[45]] == ('&mo', '2')
     assert all(layers[n][positions[44]] == ('&trans',) for n in (1, 2, 3))
-    manifest = dict(profile=PROFILE, status='hyper-jk-user-confirmed-other-runtime-checks-pending', keymap_sha256=sha, size=[W, H], diagram_revision='dedicated-left-thumb-hyper-2026-09-15', source_position_count=52, mounted_switch_count=50, hyper=dict(m=44, l=positions[44], binding=' '.join(HYPER_BINDING), modifiers=['Ctrl', 'Alt', 'Cmd'], shift=False), fn_positions=[dict(m=45, l=positions[45])], mouse_scroll=dict(vertical='1/20', horizontal='1/2', unchanged_from='hhkb-mac-v1.2'), removed_positions=[dict(m=m, l=positions[m], stored_base_binding=' '.join(layers[0][positions[m]])) for m in sorted(BALL_POSITIONS)], hardware_evidence=['https://github.com/sekigon-gonnoc/torabo-tsuki-lp/blob/master/build-guide.md', 'https://github.com/sekigon-gonnoc/torabo-tsuki-lp/blob/master/pcb/M-size/torabo-tsuki-lp-M.kicad_pcb'], layers=[])
+    manifest = dict(profile=PROFILE, status='approved-not-flashed-app-settings-pending', keymap_sha256=sha, size=[W, H], diagram_revision='dedicated-voice-f13-2026-09-16', voice=dict(m=39, l=positions[39], binding='&kp F13', replaces='auxiliary left Enter', app_settings_applied=False), source_position_count=52, mounted_switch_count=50, hyper=dict(m=44, l=positions[44], binding=' '.join(HYPER_BINDING), modifiers=['Ctrl', 'Alt', 'Cmd'], shift=False), fn_positions=[dict(m=45, l=positions[45])], mouse_scroll=dict(vertical='1/20', horizontal='1/2', unchanged_from='hhkb-mac-v1.2'), removed_positions=[dict(m=m, l=positions[m], stored_base_binding=' '.join(layers[0][positions[m]])) for m in sorted(BALL_POSITIONS)], hardware_evidence=['https://github.com/sekigon-gonnoc/torabo-tsuki-lp/blob/master/build-guide.md', 'https://github.com/sekigon-gonnoc/torabo-tsuki-lp/blob/master/pcb/M-size/torabo-tsuki-lp-M.kicad_pcb'], layers=[])
     for spec in SHEETS:
         svg, data = sheet_svg(spec, layers, positions, geometry, sha)
-        name = 'torabo-tsuki-lp-m-v1.3-'+spec['slug']+'.svg'
+        name = 'torabo-tsuki-lp-m-v1.4-'+spec['slug']+'.svg'
         assert len(data) == 50
         assert not ({k["m"] for k in data} & BALL_POSITIONS)
         manifest['layers'].append(dict(slug=spec['slug'], file=name, stack=spec['stack'], keys=data))
