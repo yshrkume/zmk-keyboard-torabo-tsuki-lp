@@ -1,6 +1,7 @@
-// torabo-tsuki LP(M), HHKB-Mac v1.4, approved 2026-09-16; NOT FLASHED, voice setup pending.
-// Only Base L53/M39 changes from v1.3: auxiliary left Enter -> F13 (Voice).
-// Right Enter, left Hyper, right Fn, both Spaces and all upper-layer bindings stay at v1.3.
+// torabo-tsuki LP(M), HHKB-Mac v1.5, approved 2026-09-28; see README for flash status.
+// Only existing binding changed from v1.4: Base L35/M21, L tap / right scroll hold.
+// Clicks, left Mouse, Voice, Hyper, Fn, Space and Enter stay at v1.4.
+// Separate right-scroll layer 4 prevents either scroll key from releasing the other.
 // Mouse vertical scroll remains 1/20, horizontal 1/2; Base cursor unchanged.
 // 66 bindings retained for the upstream L-layout storage and Keymap Editor.
 // Studio saved keymaps are separate runtime state: inspect before any Restore.
@@ -15,9 +16,17 @@
 #include <dt-bindings/zmk/pointing.h>
 #include <input/processors.dtsi>
 
+// L is the only layer-tap: release before 200 ms types L; hold enables scrolling.
+// Prefer typing during rolls. No auto-mouse, retro-tap, or prior-idle gate.
+&lt {
+    flavor = "tap-preferred";
+    tapping-term-ms = <200>;
+};
+
 &pointing_listener {
     scroll_layer {
-        layers = <1>;
+        // OR: apply this same processor chain once if either scroll layer is active.
+        layers = <1 4>;
         input-processors = <&zip_y_scaler 1 10 &zip_xy_to_scroll_mapper &zip_scroll_scaler 1 2>;
     };
 };
@@ -30,7 +39,7 @@
             bindings = <
                 &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none
                 &kp TAB  &kp Q  &kp W  &kp E  &kp R  &kp T  &kp Y  &kp U  &kp I  &kp O  &kp P  &kp BSPC
-                &kp LCTRL  &kp A  &kp S  &kp D  &kp F  &kp G  &none  &none  &kp H  &kp J  &kp K  &kp L  &kp SEMI  &kp SQT
+                &kp LCTRL  &kp A  &kp S  &kp D  &kp F  &kp G  &none  &none  &kp H  &kp J  &kp K  &lt 4 L  &kp SEMI  &kp SQT
                 &kp LSHFT  &kp Z  &kp X  &kp C  &kp V  &kp B  &mkp LCLK  &kp SPACE  &kp N  &kp M  &kp COMMA  &kp DOT  &kp FSLH  &kp RSHFT
                 &kp ESC  &kp F13  &mo 1  &kp LALT  &kp LGUI  &kp SPACE  &kp LC(LA(LGUI))  &mo 2  &kp RET  &kp RGUI  &kp RALT  &kp LBKT  &kp RBKT  &kp BSLH
             >;
@@ -63,6 +72,17 @@
                 &trans  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &trans  &trans  &none  &none  &trans  &trans  &trans  &trans  &trans  &trans
                 &trans  &out OUT_USB  &out OUT_BLE  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
                 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &kp F11  &kp F12  &trans
+            >;
+        };
+        // Scroll only: no new click bindings; existing active layers pass through.
+        layer_4 {
+            display-name = "RScroll";
+            bindings = <
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
             >;
         };
     };
