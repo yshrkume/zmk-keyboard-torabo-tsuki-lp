@@ -1,8 +1,8 @@
-> **2026-09-28：v1.5のL長押しスクロールを本人が採用。ソース・固定依存ビルドへ反映済み、右側への転送待ち。クリック・従来Mouse・スクロール速度は変更なし。実機の最後の転送はv1.4（09-17）。**
+> **2026-09-29 09:38 JST：v1.5を右Centralへ転送。コピー・sync・安全な取り出し成功。電源ONでの再接続と本人の操作確認待ち。クリック・従来Mouse・スクロール速度は変更なし。左側・ペアリング・Mac設定には変更なし。**
 
 # torabo-tsuki LP(M) — hhkb-mac
 
-## v1.5：L長押しスクロール（ビルド済み・右未転送）
+## v1.5：L長押しスクロール（右転送済み・再接続と操作確認待ち）
 
 - **L（エル、Kの右隣）を200ms未満で離すと文字入力、200ms保持するとボールがスクロール。** `tap-preferred`。Lの文字リピートは長押しスクロールに置き換わる。Cmd／Hyper＋Lも短押しで使う。Fnを先に保持してからLを押す右矢印は従来どおり。
 - **クリックの位置・左右・ドラッグ操作、左下Mouse＋F/D/S、Voice・Hyper・Fn・両Space・Enterは維持。** スクロールは縦1/20・横1/2、通常カーソルとMac側の設定も変更なし。
@@ -11,6 +11,14 @@
 - ビルド成果物：`artifacts/l-scroll-v1.5-candidate/`。**転送対象は右Centralだけ**。生成した左UF2は使わず、実機の旧左を維持する。Studio Restore、ペアリング消去、Mac設定変更、GitHubへのpushは行わない。
 - 確認済み：固定依存の左右ビルド、既存割当の差分、入力処理のOR条件・解除順の静的確認。実機保存配列・Lの打鍵感・スクロール・接続維持は未確認。
 - [Base図](docs/keymap/torabo-tsuki-lp-m-v1.5-base.svg) / [Lスクロール図](docs/keymap/torabo-tsuki-lp-m-v1.5-rscroll.svg) / [従来Mouse図](docs/keymap/torabo-tsuki-lp-m-v1.5-mouse.svg) / [Fn図](docs/keymap/torabo-tsuki-lp-m-v1.5-fn.svg) / [Function図](docs/keymap/torabo-tsuki-lp-m-v1.5-function.svg)。すべてソースからの図であり実機の読み戻しではない。
+
+### 2026-09-29の右転送記録
+
+09:37〜09:38 JST、接続中のtoraboのUSBシリアルを一意に照合し、1200 baudでブートローダへ移行。BLE Micro Pro／NRF52840-BMP-V1とUF2の全1,018ブロック・SHAを検証し、右だけへ転送した。**コピー・sync・安全な取り出しは成功（終了コード0）。取り出し直後の通常USB再認識は未確認で、電源ONでの再接続・実操作は本人確認待ち。** 左側・Studio保存配列・ペアリング・Mac設定には触れていない。
+
+- 右UF2 SHA-256：`8acc07cf3453201ea272a33aad6646d08c035569f253b8f27a23acee3b313471`
+- 記録：`local-backup/right-l-scroll-v1.5-flash-record-2026-09-29.json`。ファーム全領域の読み戻しではない。
+- USBを抜く → 右電源ON → 再接続し、L短押し／200ms保持＋ボール、中央クリック、従来Mouseを確認する。
 
 ### 今回の復元先
 
@@ -33,7 +41,7 @@ v1.2はMouseを押した上下スクロールを直前版の80％へ調整し、
 
 | 対象 | 正本 / 保存先 |
 |---|---|
-| 編集する配列・スクロール処理 | [`config/keymap.keymap`](config/keymap.keymap)：v1.5、ビルド済み・右未転送 |
+| 編集する配列・スクロール処理 | [`config/keymap.keymap`](config/keymap.keymap)：v1.5、右転送済み・再接続と操作確認待ち |
 | ビルド依存 | [`config/west.yml`](config/west.yml)：採用時の全依存コミットを固定 |
 | 対象の左右・ビルド方法 | [`build.yaml`](build.yaml) / [`tools/build-local.sh`](tools/build-local.sh) |
 | **採用済みUF2・ソーススナップショット・SHA・状態** | [`releases/hhkb-mac-v1.3/`](releases/hhkb-mac-v1.3/) / [`release.json`](releases/hhkb-mac-v1.3/release.json) |
