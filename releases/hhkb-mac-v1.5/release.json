@@ -1,0 +1,47 @@
+{
+  "profile": "hhkb-mac",
+  "version": "1.5",
+  "accepted_on": "2026-09-29",
+  "recorded_at": "2026-09-29T09:45:17+09:00",
+  "acceptance_scope": {
+    "recorded_at": "2026-09-29T09:45:17+09:00",
+    "user_feedback": "スクロールできました",
+    "scope": "L-hold trackball scrolling only",
+    "transport_explicitly_reported": false
+  },
+  "right_transfer_record": "local-backup/right-l-scroll-v1.5-flash-record-2026-09-29.json",
+  "right_transfer_finished": "2026-09-29T09:38:06+0900",
+  "sha256": {
+    "torabo_tsuki_lp_right_central.uf2": "8acc07cf3453201ea272a33aad6646d08c035569f253b8f27a23acee3b313471",
+    "keymap.keymap": "992ff6c8ed9855a48986e75049634860f516fe1e618895fda425f039ffc7b517",
+    "dependencies-frozen.yml": "23123af6ddbc5748132edd6855684e366f01efd771069c6419f8c19d6ed9945a",
+    "torabo_tsuki_lp_left_peripheral.uf2": "2735f7e8a217785f60260d58fc5266daa4b4c12225f8479c0929a136df3afae1",
+    "left-keymap.keymap": "5004230b62a6e8f2782c7ba576013fe55c2ce59b55d1061093202e8ee09b0797"
+  },
+  "left_provenance": "Unchanged deployed left, copied from releases/hhkb-mac-v1.3; newly built v1.5 left NOT adopted or flashed",
+  "left_reflashed": false,
+  "host_settings_changed": false,
+  "pairing_reset": false,
+  "studio_restore": false,
+  "normal_usb_reenumerated_immediately_after_eject": false,
+  "validation": [
+    "existing 264 bindings: only Base L35/M21 changed to &lt 4 L",
+    "RScroll layer 4: 66 transparent bindings",
+    "old click, left Mouse, Fn, Voice, Hyper bindings preserved",
+    "DTS differs only in L binding, new transparent layer, scroll layer filter, generated phandle IDs",
+    "right Kconfig exactly identical to v1.4",
+    "frozen dependencies exactly identical to v1.4 and config/west.yml",
+    "scroll processor chain and normal pointer processing unchanged",
+    "layer 1 OR 4: four static activation/release-order models passed",
+    "right UF2: all blocks, family, addresses, counts and size verified",
+    "5 diagrams x 50 physical keys; PNG dimensions and Vault references verified"
+  ],
+  "known_limitations": [
+    "short L typing, release to cursor, old Mouse, clicks, drags and modifier shortcuts",
+    "combined Mouse/L physical release order",
+    "USB/Bluetooth transport-specific operation",
+    "full firmware and Studio saved keymap readback"
+  ],
+  "prior_right_restore": "artifacts/voice-v1.4-candidate/torabo_tsuki_lp_right_central.uf2",
+  "prior_right_sha256": "bc8ce3d1d77290b48bae4981f32f6795fe329bb578fade26c47bf14b9954c981"
+}

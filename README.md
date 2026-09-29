@@ -1,24 +1,26 @@
-> **2026-09-29 09:38 JST：v1.5を右Centralへ転送。コピー・sync・安全な取り出し成功。電源ONでの再接続と本人の操作確認待ち。クリック・従来Mouse・スクロール速度は変更なし。左側・ペアリング・Mac設定には変更なし。**
+> **2026-09-29 09:38 JST：v1.5を右Centralへ転送。コピー・sync・安全な取り出し成功。その後、本人が「スクロールできました」と報告。L長押しスクロールの基本動作を確認。クリック・従来Mouse・スクロール速度は変更なし。左側・ペアリング・Mac設定には変更なし。**
 
 # torabo-tsuki LP(M) — hhkb-mac
 
-## v1.5：L長押しスクロール（右転送済み・再接続と操作確認待ち）
+## v1.5：L長押しスクロール（右転送済み・Lスクロール確認済み）
+
+**採用スナップショット**：キーボードrepoの`releases/hhkb-mac-v1.5/`に右UF2・ソース・固定依存・SHAを保存。左は実機で維持している旧版を同梱し、新ビルドの左は採用していない。確認範囲はL長押しスクロールの基本動作のみ。
 
 - **L（エル、Kの右隣）を200ms未満で離すと文字入力、200ms保持するとボールがスクロール。** `tap-preferred`。Lの文字リピートは長押しスクロールに置き換わる。Cmd／Hyper＋Lも短押しで使う。Fnを先に保持してからLを押す右矢印は従来どおり。
 - **クリックの位置・左右・ドラッグ操作、左下Mouse＋F/D/S、Voice・Hyper・Fn・両Space・Enterは維持。** スクロールは縦1/20・横1/2、通常カーソルとMac側の設定も変更なし。
 - 既存264 bindings中、BaseのM21/L35だけを`&kp L`から`&lt 4 L`へ変更。内部に全66キー透過の`RScroll`層4を追加した。L保持だけではJ/KやF/D/Sをクリック化しない。
 - 従来Mouseは層1、L長押しは層4を独立して保持し、どちらかが有効なら同一スクロール処理を1回だけ適用する。両方が有効になった後は片方を離しても継続し、両方を離すと終了。ドラッグ前に両方を離す。
 - ビルド成果物：`artifacts/l-scroll-v1.5-candidate/`。**転送対象は右Centralだけ**。生成した左UF2は使わず、実機の旧左を維持する。Studio Restore、ペアリング消去、Mac設定変更、GitHubへのpushは行わない。
-- 確認済み：固定依存の左右ビルド、既存割当の差分、入力処理のOR条件・解除順の静的確認。実機保存配列・Lの打鍵感・スクロール・接続維持は未確認。
+- 確認済み：固定依存の左右ビルド、既存割当の差分、入力処理のOR条件・解除順の静的確認。L長押しスクロールは本人確認済み。実機保存配列・L短押し・クリック・従来Mouse・接続方式別の動作は未確認。
 - [Base図](docs/keymap/torabo-tsuki-lp-m-v1.5-base.svg) / [Lスクロール図](docs/keymap/torabo-tsuki-lp-m-v1.5-rscroll.svg) / [従来Mouse図](docs/keymap/torabo-tsuki-lp-m-v1.5-mouse.svg) / [Fn図](docs/keymap/torabo-tsuki-lp-m-v1.5-fn.svg) / [Function図](docs/keymap/torabo-tsuki-lp-m-v1.5-function.svg)。すべてソースからの図であり実機の読み戻しではない。
 
 ### 2026-09-29の右転送記録
 
-09:37〜09:38 JST、接続中のtoraboのUSBシリアルを一意に照合し、1200 baudでブートローダへ移行。BLE Micro Pro／NRF52840-BMP-V1とUF2の全1,018ブロック・SHAを検証し、右だけへ転送した。**コピー・sync・安全な取り出しは成功（終了コード0）。取り出し直後の通常USB再認識は未確認で、電源ONでの再接続・実操作は本人確認待ち。** 左側・Studio保存配列・ペアリング・Mac設定には触れていない。
+09:37〜09:38 JST、接続中のtoraboのUSBシリアルを一意に照合し、1200 baudでブートローダへ移行。BLE Micro Pro／NRF52840-BMP-V1とUF2の全1,018ブロック・SHAを検証し、右だけへ転送した。**コピー・sync・安全な取り出しは成功（終了コード0）。取り出し直後の通常USB再認識は未確認で、その後、本人が「スクロールできました」と報告。L長押しスクロールの基本動作を確認（使用した通信方式は未申告）。** 左側・Studio保存配列・ペアリング・Mac設定には触れていない。
 
 - 右UF2 SHA-256：`8acc07cf3453201ea272a33aad6646d08c035569f253b8f27a23acee3b313471`
 - 記録：`local-backup/right-l-scroll-v1.5-flash-record-2026-09-29.json`。ファーム全領域の読み戻しではない。
-- USBを抜く → 右電源ON → 再接続し、L短押し／200ms保持＋ボール、中央クリック、従来Mouseを確認する。
+- 本人確認はL長押しスクロールの基本動作のみ。L短押し・解除・クリック・従来Mouseの網羅確認ではない。
 
 ### 今回の復元先
 
@@ -41,10 +43,10 @@ v1.2はMouseを押した上下スクロールを直前版の80％へ調整し、
 
 | 対象 | 正本 / 保存先 |
 |---|---|
-| 編集する配列・スクロール処理 | [`config/keymap.keymap`](config/keymap.keymap)：v1.5、右転送済み・再接続と操作確認待ち |
+| 編集する配列・スクロール処理 | [`config/keymap.keymap`](config/keymap.keymap)：v1.5、右転送済み・Lスクロール確認済み |
 | ビルド依存 | [`config/west.yml`](config/west.yml)：採用時の全依存コミットを固定 |
 | 対象の左右・ビルド方法 | [`build.yaml`](build.yaml) / [`tools/build-local.sh`](tools/build-local.sh) |
-| **採用済みUF2・ソーススナップショット・SHA・状態** | [`releases/hhkb-mac-v1.3/`](releases/hhkb-mac-v1.3/) / [`release.json`](releases/hhkb-mac-v1.3/release.json) |
+| **採用済みUF2・ソーススナップショット・SHA・状態** | [`releases/hhkb-mac-v1.5/`](releases/hhkb-mac-v1.5/) / [`release.json`](releases/hhkb-mac-v1.5/release.json) |
 | Hyper導入前への復帰用 | [`releases/hhkb-mac-v1.2/`](releases/hhkb-mac-v1.2/)：変更しない |
 | v1.3の4層の配列図（Hyper基本動作確認済み） | [Base](docs/keymap/torabo-tsuki-lp-m-v1.3-base.svg) / [Fn](docs/keymap/torabo-tsuki-lp-m-v1.3-fn.svg) / [Mouse](docs/keymap/torabo-tsuki-lp-m-v1.3-mouse.svg) / [Function](docs/keymap/torabo-tsuki-lp-m-v1.3-function.svg) |
 | v1.4の4層の配列図（右へ転送済・音声設定前） | [Base](docs/keymap/torabo-tsuki-lp-m-v1.4-base.svg) / [Fn](docs/keymap/torabo-tsuki-lp-m-v1.4-fn.svg) / [Mouse](docs/keymap/torabo-tsuki-lp-m-v1.4-mouse.svg) / [Function](docs/keymap/torabo-tsuki-lp-m-v1.4-function.svg) |

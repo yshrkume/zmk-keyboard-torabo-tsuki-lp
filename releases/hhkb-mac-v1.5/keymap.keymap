@@ -1,0 +1,89 @@
+// torabo-tsuki LP(M), HHKB-Mac v1.5, approved 2026-09-28; see README for flash status.
+// Only existing binding changed from v1.4: Base L35/M21, L tap / right scroll hold.
+// Clicks, left Mouse, Voice, Hyper, Fn, Space and Enter stay at v1.4.
+// Separate right-scroll layer 4 prevents either scroll key from releasing the other.
+// Mouse vertical scroll remains 1/20, horizontal 1/2; Base cursor unchanged.
+// 66 bindings retained for the upstream L-layout storage and Keymap Editor.
+// Studio saved keymaps are separate runtime state: inspect before any Restore.
+// M Layout is a display choice, not a reason to reset stored settings.
+// Stock BT_CLR combo is intentionally removed. No destructive bindings.
+// M data rows: 12 / 12 / 14 / 14 positions; right-ball hardware has 50 keys.
+// M47/M48 (L61/L62, stored RGUI/RALT) are absent under the right ball.
+#include <behaviors.dtsi>
+#include <dt-bindings/zmk/bt.h>
+#include <dt-bindings/zmk/keys.h>
+#include <dt-bindings/zmk/outputs.h>
+#include <dt-bindings/zmk/pointing.h>
+#include <input/processors.dtsi>
+
+// L is the only layer-tap: release before 200 ms types L; hold enables scrolling.
+// Prefer typing during rolls. No auto-mouse, retro-tap, or prior-idle gate.
+&lt {
+    flavor = "tap-preferred";
+    tapping-term-ms = <200>;
+};
+
+&pointing_listener {
+    scroll_layer {
+        // OR: apply this same processor chain once if either scroll layer is active.
+        layers = <1 4>;
+        input-processors = <&zip_y_scaler 1 10 &zip_xy_to_scroll_mapper &zip_scroll_scaler 1 2>;
+    };
+};
+
+/ {
+    keymap {
+        compatible = "zmk,keymap";
+        layer_0 {
+            display-name = "Base";
+            bindings = <
+                &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none
+                &kp TAB  &kp Q  &kp W  &kp E  &kp R  &kp T  &kp Y  &kp U  &kp I  &kp O  &kp P  &kp BSPC
+                &kp LCTRL  &kp A  &kp S  &kp D  &kp F  &kp G  &none  &none  &kp H  &kp J  &kp K  &lt 4 L  &kp SEMI  &kp SQT
+                &kp LSHFT  &kp Z  &kp X  &kp C  &kp V  &kp B  &mkp LCLK  &kp SPACE  &kp N  &kp M  &kp COMMA  &kp DOT  &kp FSLH  &kp RSHFT
+                &kp ESC  &kp F13  &mo 1  &kp LALT  &kp LGUI  &kp SPACE  &kp LC(LA(LGUI))  &mo 2  &kp RET  &kp RGUI  &kp RALT  &kp LBKT  &kp RBKT  &kp BSLH
+            >;
+        };
+        layer_1 {
+            display-name = "Mouse";
+            bindings = <
+                &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &mkp MCLK  &mkp RCLK  &mkp LCLK  &trans  &none  &none  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+            >;
+        };
+        layer_2 {
+            display-name = "NumNav";
+            bindings = <
+                &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none
+                &kp ESC  &kp N1  &kp N2  &kp N3  &kp N4  &kp N5  &kp N6  &kp N7  &kp N8  &kp N9  &kp N0  &kp DEL
+                &trans  &kp GRAVE  &kp MINUS  &kp EQUAL  &trans  &trans  &none  &none  &kp LEFT  &kp DOWN  &kp UP  &kp RIGHT  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &mkp RCLK  &trans  &kp HOME  &kp END  &kp PG_UP  &kp PG_DN  &trans  &trans
+                &mo 3  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+            >;
+        };
+        layer_3 {
+            display-name = "Function";
+            bindings = <
+                &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none
+                &trans  &kp F1  &kp F2  &kp F3  &kp F4  &kp F5  &kp F6  &kp F7  &kp F8  &kp F9  &kp F10  &trans
+                &trans  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &trans  &trans  &none  &none  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &out OUT_USB  &out OUT_BLE  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &kp F11  &kp F12  &trans
+            >;
+        };
+        // Scroll only: no new click bindings; existing active layers pass through.
+        layer_4 {
+            display-name = "RScroll";
+            bindings = <
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+            >;
+        };
+    };
+};
