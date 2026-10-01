@@ -1,6 +1,6 @@
-// torabo-tsuki LP(M), HHKB-Mac v1.5, approved 2026-09-28; see README for flash status.
-// Only existing binding changed from v1.4: Base L35/M21, L tap / right scroll hold.
-// Clicks, left Mouse, Voice, Hyper, Fn, Space and Enter stay at v1.4.
+// torabo-tsuki LP(M), HHKB-Mac v1.6, requested 2026-10-01; see README for flash status.
+// Only changes from v1.5: RScroll D (L27/M15) right click, F (L28/M16) left click.
+// Base, left Mouse, Voice, Hyper, Fn, Space and Enter stay at v1.5.
 // Separate right-scroll layer 4 prevents either scroll key from releasing the other.
 // Mouse vertical scroll remains 1/20, horizontal 1/2; Base cursor unchanged.
 // 66 bindings retained for the upstream L-layout storage and Keymap Editor.
@@ -74,13 +74,13 @@
                 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &kp F11  &kp F12  &trans
             >;
         };
-        // Scroll only: no new click bindings; existing active layers pass through.
+        // L hold: F/D click; all other keys pass through. Ball still scrolls.
         layer_4 {
             display-name = "RScroll";
             bindings = <
                 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
                 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
-                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &mkp RCLK  &mkp LCLK  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
                 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
                 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
             >;

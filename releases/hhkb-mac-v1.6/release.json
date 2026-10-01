@@ -1,0 +1,73 @@
+{
+  "profile": "hhkb-mac",
+  "version": "1.6",
+  "accepted_on": "2026-10-01",
+  "recorded_at": "2026-10-01T14:54:40+0900",
+  "status": "design-adopted-built-not-flashed",
+  "acceptance_scope": {
+    "user_request": "L長押し中のF/Dクリックを追加し、サブエージェントレビューで問題がなければ採用",
+    "scope": "configuration adoption after static review; NOT physical acceptance",
+    "physical_user_feedback": null
+  },
+  "sha256": {
+    "dependencies-frozen.yml": "23123af6ddbc5748132edd6855684e366f01efd771069c6419f8c19d6ed9945a",
+    "keymap.keymap": "59fe1b09b59cff033ec9edba70cf2323b85c78a128a40b19286de9ba58d15771",
+    "left-keymap.keymap": "5004230b62a6e8f2782c7ba576013fe55c2ce59b55d1061093202e8ee09b0797",
+    "torabo_tsuki_lp_left_peripheral.uf2": "2735f7e8a217785f60260d58fc5266daa4b4c12225f8479c0929a136df3afae1",
+    "torabo_tsuki_lp_right_central.uf2": "a90e78b02a38dfba10bb713529df36f3e26a1176dbb3b945480149d74e40e57e"
+  },
+  "binding_changes": [
+    {
+      "layer": 4,
+      "position": 27,
+      "before": "&trans",
+      "after": "&mkp RCLK"
+    },
+    {
+      "layer": 4,
+      "position": 28,
+      "before": "&trans",
+      "after": "&mkp LCLK"
+    }
+  ],
+  "left_provenance": "Unchanged deployed left copied from releases/hhkb-mac-v1.5; newly built v1.6 left NOT adopted or flashed",
+  "right_flashed": false,
+  "left_reflashed": false,
+  "host_settings_changed": false,
+  "pairing_reset": false,
+  "studio_restore": false,
+  "validation": [
+    "fixed-dependency right Central and left Peripheral builds passed",
+    "5 layers x 66 bindings: RScroll L27/D=RCLK and L28/F=LCLK only",
+    "Base through Function, hold-tap settings and input processors unchanged",
+    "right and left Kconfigs identical to v1.5",
+    "frozen dependencies identical to v1.5 and config/west.yml",
+    "generated right DTS changes only the two RScroll bindings",
+    "all UF2 blocks, flags, family, counts and address sequence verified",
+    "independent behavior review found no adoption-blocking defect",
+    "second independent artifact/document review: no findings; five diagrams x 50 keys and PNG references verified"
+  ],
+  "known_limitations": [
+    "L held beyond 200ms can replay buffered F/D presses as clicks during typing rolls",
+    "RScroll F/D overrides Fn/Function F/D when L hold is active first",
+    "trackball remains scrolling while L or old Mouse is held; use original center-click drag path after release",
+    "USB/BLE clicks, release order, modifiers, double-clicks and typing need physical confirmation",
+    "Studio saved keymap and layer ordering not read back"
+  ],
+  "prior_right_restore": "releases/hhkb-mac-v1.5/torabo_tsuki_lp_right_central.uf2",
+  "prior_right_sha256": "8acc07cf3453201ea272a33aad6646d08c035569f253b8f27a23acee3b313471",
+  "last_physically_deployed_version": "1.5",
+  "verification_record": "artifacts/l-scroll-clicks-v1.6-candidate/verification.json",
+  "independent_reviews": [
+    {
+      "reviewer": "click_behavior_review",
+      "result": "pass-with-documented-tradeoffs",
+      "scope": "hold-tap timing, key release, layer priority, modifier and existing drag paths"
+    },
+    {
+      "reviewer": "click_artifact_review",
+      "result": "pass-no-findings",
+      "scope": "source/DTS/config/dependencies, UF2 and SHA, release provenance, five diagrams, current documentation"
+    }
+  ]
+}

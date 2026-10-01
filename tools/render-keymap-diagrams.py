@@ -14,9 +14,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 KEYMAP = ROOT / 'config/keymap.keymap'
 SHIELD = ROOT / 'boards/shields/torabo_tsuki_lp'
-PROFILE = 'hhkb-mac-v1.5'
+PROFILE = 'hhkb-mac-v1.6'
 # Update this only after reviewing the source, sheet instructions, and labels.
-EXPECTED_KEYMAP_SHA256 = '992ff6c8ed9855a48986e75049634860f516fe1e618895fda425f039ffc7b517'
+EXPECTED_KEYMAP_SHA256 = '59fe1b09b59cff033ec9edba70cf2323b85c78a128a40b19286de9ba58d15771'
 HYPER_BINDING = ('&kp', 'LC(LA(LGUI))')
 # Official M PCB: right-trackball cutout removes SW68/SW67 (M47/M48, L61/L62).
 # Layout data still has 52 entries; this physical reference has 50 switches.
@@ -80,8 +80,8 @@ SHEETS = [
          legend='青＝修飾   紫＝Hyper   水色＝Voice   黄＝右Fn   緑＝Mouse／L長押し   桃＝クリック   丸＝ボール',
          cards=[('クリックとドラッグ', ['Bの右隣の「左Click」を押す。', 'ドラッグ：左Clickを押したまま', 'ボールを動かす。']),
                 ('右クリックへの近道', ['右Fnを押したまま', '左Clickを押す → 右クリック。', '通常層に専用の右Clickはない。']),
-                ('L長押しでスクロール', ['Lを200ms保持 → ボールでスクロール。', '短押しは文字L。離すとカーソルへ。', '従来の左Mouse・クリックも残す。'])]),
-    dict(slug='fn', layer=2, stack=[2, 0], title='FN  数字・記号・移動', sub='右Fnを押している間だけ有効。離すとBaseへ戻る。左親指は専用Hyper。', held=[45],
+                ('L長押しでマウス操作', ['Lを200ms保持 → ボールでスクロール。', 'その間 F＝左Click、D＝右Click。', '短押しは文字L。従来操作も維持。'])]),
+    dict(slug='fn', layer=2, stack=[2, 0], title='FN  数字・記号・移動', sub='Lを離し、右Fnを保持。数字・記号・矢印に切替。左親指は専用Hyper。', held=[45],
          legend='色付き＝この層で変更   薄いキー＝Baseを継承   キー下部＝元の位置   右上＝Shift併用',
          cards=[('数字とUS記号', ['Q〜P → 1〜0 ／ S → -（長音）', 'Shift併用の記号は各キー右上。', 'Bksp位置のDelは前方削除。']),
                 ('矢印と右クリック', ['H J K L → ← ↓ ↑ →', '左Click位置 → 右クリック。', 'Shift＋Fn＋矢印で範囲を選択。']),
@@ -91,15 +91,15 @@ SHEETS = [
          cards=[('3種類のクリック', ['Mouse＋F → 左クリック', 'Mouse＋D → 右クリック', 'Mouse＋S → 中央クリック']),
                 ('ボールがスクロールになる', ['Mouse保持中はボールがスクロール。', '縦1/20・横1/2（v1.2と同じ）。', 'Lも保持中なら、両方離して終了。']),
                 ('ドラッグはBaseで', ['LとMouseを離してから、左Clickを', '押したままボールを動かす。', 'Mouse＋Fnは図の動作とは異なる。'])]),
-    dict(slug='function', layer=3, stack=[3, 2, 0], title='FUNCTION  Fキー・接続切替', sub='① 右Fnを押し続ける → ② 左下Esc位置も押し続ける。逆順では開かない。', held=[38, 45],
+    dict(slug='function', layer=3, stack=[3, 2, 0], title='FUNCTION  Fキー・接続切替', sub='Lを離して、① 右Fnを保持 → ② 左下Esc位置も保持。逆順では開かない。', held=[38, 45],
          legend='紫＝Functionで変更   淡い黄＝Fnから継承   薄いキー＝Baseから継承',
          cards=[('F1〜F12', ['Q〜P → F1〜F10', '[ と ] の位置 → F11 と F12', '左HyperはFnではない。右Fnを使う。']),
                 ('出力・接続先の切替', ['Z位置：USB ／ X位置：Bluetooth', 'A・S・D位置：BTプロファイル0・1・2', 'ペアリング消去ではない。入力先が変わる。']),
                 ('終わるとき', ['操作キー → Esc位置 → Fnの順に離す。', '矢印などは押し続けているFnから継承。', 'この層を閉じてから通常入力へ戻る。'])]),
-    dict(slug='rscroll', layer=4, stack=[4, 0], title='R SCROLL  L長押しスクロール', sub='右薬指のL（エル）を200ms保持してボールを動かす。短押しは文字L。', held=[21],
-         legend='濃い緑＝保持するL   他のキー＝Baseを継承   左Mouse・Fnは同時に押していない場合の図',
+    dict(slug='rscroll', layer=4, stack=[4, 0], title='R SCROLL  L長押し＋クリック', sub='L（エル）を200ms保持 → Fで左クリック、Dで右クリック。ボールはスクロール。', held=[21],
+         legend='濃い緑＝保持するL   緑＝F／Dのクリック   他＝Baseを継承   左Mouse・Fnは保持しない図',
          cards=[('右手でスクロール', ['Lを保持 → ボールで縦／横スクロール。', '速度・方向は従来Mouseと同じ。', 'Lを離すとカーソル移動へ戻る。']),
-                ('クリックは変更なし', ['中央の左Click・Fn＋左Clickは維持。', 'J／Kはクリックにはならない。', 'ドラッグはLとMouseを離して行う。']),
+                ('F／Dで左右クリック', ['L長押し＋F → 左、＋D → 右Click。', 'F／Dを離してからLを離す。', 'ドラッグ前にL・Mouseを離す。']),
                 ('従来Mouseも使える', ['左Mouse＋F／D／Sも変更なし。', '両入口が有効なら片方を離しても継続。', '両方を離すとスクロールを終了。'])]),
 ]
 
@@ -116,9 +116,9 @@ def sheet_svg(spec, layers, positions, geometry, keymap_sha):
     accent = COLORS[spec['slug']]
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">',
            f'<style>text{{font-family:{html.escape(FONT, quote=False)};}}</style>',
-           '<title>' + html.escape(spec['title'] + ' — torabo-tsuki LP(M) v1.5 ソース図・実機未確認') + '</title>',
+           '<title>' + html.escape(spec['title'] + ' — torabo-tsuki LP(M) v1.6 ソース図・実機未確認') + '</title>',
            rect(0, 0, W, H, '#F5F4EF', radius=0),
-           text(65, 44, 'torabo-tsuki LP(M)  /  v1.5 ソース図・実機未確認：50キー＋右ボール', 23, MUTED),
+           text(65, 44, 'torabo-tsuki LP(M)  /  v1.6 ソース図・実機未確認：50キー＋右ボール', 23, MUTED),
            text(65, 108, spec['title'], 46, accent, 'bold'),
            rect(1517, 62, 214, 52, accent, radius=26), text(1624, 97, f'L{spec["layer"]} · M Layout', 24, 'white', 'bold', 'middle'),
            text(65, 154, spec['sub'], 25, INK),
@@ -147,7 +147,7 @@ def sheet_svg(spec, layers, positions, geometry, keymap_sha):
             if binding == HYPER_BINDING: fill, stroke = '#EFE3FB', '#B6A0CF'
             if binding == ('&kp', 'F13'): fill, stroke = '#DDF4F8', '#78BCC9'
         elif changed:
-            fill, stroke = {'fn': ('#FFF0D0', '#D9B36F'), 'mouse': ('#DCF1ED', '#79BEB1'), 'function': ('#EFE3FB', '#B6A0CF')}[spec['slug']]
+            fill, stroke = {'fn': ('#FFF0D0', '#D9B36F'), 'mouse': ('#DCF1ED', '#79BEB1'), 'function': ('#EFE3FB', '#B6A0CF'), 'rscroll': ('#DCF1ED', '#79BEB1')}[spec['slug']]
         elif effective_layer == 2:
             fill, stroke = '#FFF7E8', '#DED1BB'
         if held: fill, stroke, color = accent, accent, 'white'
@@ -178,7 +178,7 @@ def sheet_svg(spec, layers, positions, geometry, keymap_sha):
         out.append(rect(x+20, y+23, 5, 26, accent, radius=2))
         out.append(text(x+38, y+47, title, 27, accent, 'bold'))
         for j, line in enumerate(lines): out.append(text(x+23, y+85+j*31, line, 21))
-    out.extend([text(65, 1037, 'v1.5：L長押しの入口だけ追加。左Mouse・クリック・Voice・Hyper・Fnとスクロール速度は維持。', 21, '#865F20'),
+    out.extend([text(65, 1037, 'v1.6：L長押し中のF／Dクリックのみ追加。従来操作・カッコ・スクロール速度は維持。', 21, '#865F20'),
                 text(65, 1072, 'ソース図（実機の読み戻しではない） / 縦1/20・横1/2 / ボール部分はキーなし / Source: '+keymap_sha[:12], 18, MUTED), '</svg>'])
     return '\n'.join(out), data
 
@@ -199,11 +199,12 @@ def main():
     assert layers[0][positions[45]] == ('&mo', '2')
     assert all(layers[n][positions[44]] == ('&trans',) for n in (1, 2, 3))
     assert layers[0][positions[21]] == ('&lt', '4', 'L')
-    assert all(b == ('&trans',) for b in layers[4])
-    manifest = dict(profile=PROFILE, status='source-reference-device-unverified', keymap_sha256=sha, size=[W, H], diagram_revision='l-scroll-2026-09-28', right_scroll=dict(m=21, l=positions[21], binding='&lt 4 L', hold_layer=4, tapping_term_ms=200, flavor='tap-preferred'), voice=dict(m=39, l=positions[39], binding='&kp F13', unchanged_from='hhkb-mac-v1.4'), source_position_count=52, mounted_switch_count=50, hyper=dict(m=44, l=positions[44], binding=' '.join(HYPER_BINDING), modifiers=['Ctrl', 'Alt', 'Cmd'], shift=False), fn_positions=[dict(m=45, l=positions[45])], mouse_scroll=dict(vertical='1/20', horizontal='1/2', active_layers=[1, 4], unchanged_speed_from='hhkb-mac-v1.2'), removed_positions=[dict(m=m, l=positions[m], stored_base_binding=' '.join(layers[0][positions[m]])) for m in sorted(BALL_POSITIONS)], hardware_evidence=['https://github.com/sekigon-gonnoc/torabo-tsuki-lp/blob/master/build-guide.md', 'https://github.com/sekigon-gonnoc/torabo-tsuki-lp/blob/master/pcb/M-size/torabo-tsuki-lp-M.kicad_pcb'], layers=[])
+    scroll_clicks = {positions[15]: ('&mkp', 'RCLK'), positions[16]: ('&mkp', 'LCLK')}
+    assert all(b == scroll_clicks.get(i, ('&trans',)) for i, b in enumerate(layers[4]))
+    manifest = dict(profile=PROFILE, status='source-reference-device-unverified', keymap_sha256=sha, size=[W, H], diagram_revision='l-scroll-clicks-2026-10-01', right_scroll=dict(m=21, l=positions[21], binding='&lt 4 L', hold_layer=4, tapping_term_ms=200, flavor='tap-preferred', clicks=[dict(m=m, l=positions[m], binding=' '.join(layers[4][positions[m]])) for m in (15, 16)]), voice=dict(m=39, l=positions[39], binding='&kp F13', unchanged_from='hhkb-mac-v1.4'), source_position_count=52, mounted_switch_count=50, hyper=dict(m=44, l=positions[44], binding=' '.join(HYPER_BINDING), modifiers=['Ctrl', 'Alt', 'Cmd'], shift=False), fn_positions=[dict(m=45, l=positions[45])], mouse_scroll=dict(vertical='1/20', horizontal='1/2', active_layers=[1, 4], unchanged_speed_from='hhkb-mac-v1.2'), removed_positions=[dict(m=m, l=positions[m], stored_base_binding=' '.join(layers[0][positions[m]])) for m in sorted(BALL_POSITIONS)], hardware_evidence=['https://github.com/sekigon-gonnoc/torabo-tsuki-lp/blob/master/build-guide.md', 'https://github.com/sekigon-gonnoc/torabo-tsuki-lp/blob/master/pcb/M-size/torabo-tsuki-lp-M.kicad_pcb'], layers=[])
     for spec in SHEETS:
         svg, data = sheet_svg(spec, layers, positions, geometry, sha)
-        name = 'torabo-tsuki-lp-m-v1.5-'+spec['slug']+'.svg'
+        name = 'torabo-tsuki-lp-m-v1.6-'+spec['slug']+'.svg'
         assert len(data) == 50
         assert not ({k["m"] for k in data} & BALL_POSITIONS)
         manifest['layers'].append(dict(slug=spec['slug'], file=name, stack=spec['stack'], keys=data))
