@@ -1,10 +1,12 @@
 # torabo-tsuki LP(M) — hhkb-mac
 
-> **2026-10-01：v1.6はL長押し中のF＝左クリック／D＝右クリックを追加する採用設定。固定依存ビルド済み、右への転送・実機確認は未実施。実機の最終転送版はv1.5。カッコ・スクロール速度・左側・Mac設定は変更しない。**
+> **2026-10-01 18:27 JST：v1.6を右Centralへ転送。コピー・sync・安全な取り出し成功。L長押し中のF＝左クリック／D＝右クリックを追加。通常起動・実機動作は本人確認待ち。カッコ・スクロール速度・左側・Mac設定は変更なし。**
 
-## v1.6：L長押し＋F/Dクリック（採用・右未転送）
+## v1.6：L長押し＋F/Dクリック（右転送済み・動作確認待ち）
 
 本人の「サブエージェントレビューで問題がなければ採用」という依頼に対応。採用とは設定の選択を指し、実機での使いやすさを確認した意味ではない。
+
+**10-01 18:27の転送記録**：本人がボールのある右側と確認したOFF接続の`BLEMICROPRO`へ、ボード情報・全1,018 UF2ブロック・SHA（`a90e78b0`）を検査して右のみ転送。コピー・sync・安全な取り出しはすべて終了コード0。記録：キーボードrepoの`local-backup/right-l-scroll-clicks-v1.6-flash-record-2026-10-01.json`。通常起動・新クリック・保存配列の反映は未確認で、フラッシュ全領域の読み戻しではない。左側・Mac設定・ペアリングには触れていない。
 
 | 操作 | 動作 |
 |---|---|
@@ -68,11 +70,11 @@ v1.2はMouseを押した上下スクロールを直前版の80％へ調整し、
 
 | 対象 | 正本 / 保存先 |
 |---|---|
-| 編集する配列・スクロール処理 | [`config/keymap.keymap`](config/keymap.keymap)：v1.6、採用・右未転送 |
+| 編集する配列・スクロール処理 | [`config/keymap.keymap`](config/keymap.keymap)：v1.6、右転送済み・動作確認待ち |
 | ビルド依存 | [`config/west.yml`](config/west.yml)：採用時の全依存コミットを固定 |
 | 対象の左右・ビルド方法 | [`build.yaml`](build.yaml) / [`tools/build-local.sh`](tools/build-local.sh) |
-| **採用設定・UF2・ソース・SHA・状態** | [`releases/hhkb-mac-v1.6/`](releases/hhkb-mac-v1.6/)：右未転送 / [`release.json`](releases/hhkb-mac-v1.6/release.json) |
-| 実機の最終転送版・復元先 | [`releases/hhkb-mac-v1.5/`](releases/hhkb-mac-v1.5/)：Lスクロール確認済み |
+| **採用設定・UF2・ソース・SHA・状態** | [`releases/hhkb-mac-v1.6/`](releases/hhkb-mac-v1.6/)：右転送済み・動作確認待ち / [`release.json`](releases/hhkb-mac-v1.6/release.json) |
+| 直前版への復元先 | [`releases/hhkb-mac-v1.5/`](releases/hhkb-mac-v1.5/)：Lスクロール確認済み |
 | Hyper導入前への復帰用 | [`releases/hhkb-mac-v1.2/`](releases/hhkb-mac-v1.2/)：変更しない |
 | v1.3の4層の配列図（Hyper基本動作確認済み） | [Base](docs/keymap/torabo-tsuki-lp-m-v1.3-base.svg) / [Fn](docs/keymap/torabo-tsuki-lp-m-v1.3-fn.svg) / [Mouse](docs/keymap/torabo-tsuki-lp-m-v1.3-mouse.svg) / [Function](docs/keymap/torabo-tsuki-lp-m-v1.3-function.svg) |
 | v1.4の4層の配列図（右へ転送済・音声設定前） | [Base](docs/keymap/torabo-tsuki-lp-m-v1.4-base.svg) / [Fn](docs/keymap/torabo-tsuki-lp-m-v1.4-fn.svg) / [Mouse](docs/keymap/torabo-tsuki-lp-m-v1.4-mouse.svg) / [Function](docs/keymap/torabo-tsuki-lp-m-v1.4-function.svg) |

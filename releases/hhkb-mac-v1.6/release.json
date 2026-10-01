@@ -2,8 +2,8 @@
   "profile": "hhkb-mac",
   "version": "1.6",
   "accepted_on": "2026-10-01",
-  "recorded_at": "2026-10-01T14:54:40+0900",
-  "status": "design-adopted-built-not-flashed",
+  "recorded_at": "2026-10-01T18:29:23+0900",
+  "status": "right-transferred-physical-operation-unverified",
   "acceptance_scope": {
     "user_request": "L長押し中のF/Dクリックを追加し、サブエージェントレビューで問題がなければ採用",
     "scope": "configuration adoption after static review; NOT physical acceptance",
@@ -31,7 +31,7 @@
     }
   ],
   "left_provenance": "Unchanged deployed left copied from releases/hhkb-mac-v1.5; newly built v1.6 left NOT adopted or flashed",
-  "right_flashed": false,
+  "right_flashed": true,
   "left_reflashed": false,
   "host_settings_changed": false,
   "pairing_reset": false,
@@ -45,7 +45,8 @@
     "generated right DTS changes only the two RScroll bindings",
     "all UF2 blocks, flags, family, counts and address sequence verified",
     "independent behavior review found no adoption-blocking defect",
-    "second independent artifact/document review: no findings; five diagrams x 50 keys and PNG references verified"
+    "second independent artifact/document review: no findings; five diagrams x 50 keys and PNG references verified",
+    "2026-10-01: user-confirmed right side; bootloader and all UF2 blocks/SHA verified; copy, sync and safe eject each exited 0"
   ],
   "known_limitations": [
     "L held beyond 200ms can replay buffered F/D presses as clicks during typing rolls",
@@ -56,7 +57,7 @@
   ],
   "prior_right_restore": "releases/hhkb-mac-v1.5/torabo_tsuki_lp_right_central.uf2",
   "prior_right_sha256": "8acc07cf3453201ea272a33aad6646d08c035569f253b8f27a23acee3b313471",
-  "last_physically_deployed_version": "1.5",
+  "last_physically_deployed_version": "1.6",
   "verification_record": "artifacts/l-scroll-clicks-v1.6-candidate/verification.json",
   "independent_reviews": [
     {
@@ -69,5 +70,10 @@
       "result": "pass-no-findings",
       "scope": "source/DTS/config/dependencies, UF2 and SHA, release provenance, five diagrams, current documentation"
     }
-  ]
+  ],
+  "right_transfer_record": "local-backup/right-l-scroll-clicks-v1.6-flash-record-2026-10-01.json",
+  "right_transfer_finished": "2026-10-01T18:27:55+0900",
+  "normal_startup_verified": false,
+  "physical_clicks_verified": false,
+  "full_flash_readback_performed": false
 }
