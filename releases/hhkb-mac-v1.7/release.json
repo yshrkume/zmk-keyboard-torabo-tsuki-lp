@@ -2,11 +2,11 @@
   "profile": "hhkb-mac",
   "version": "1.7",
   "accepted_on": "2026-10-06",
-  "recorded_at": "2026-10-06T12:08:11+0900",
-  "status": "configuration-adopted-built-not-flashed",
+  "recorded_at": "2026-10-06T12:16:05+0900",
+  "status": "right-transferred-physical-operation-unverified",
   "acceptance_scope": {
     "user_request": "L＋F/Dクリック・ドラッグ、L＋Jスクロールに分離する案を承認",
-    "scope": "configuration adoption; physical firmware transfer and operation not performed",
+    "scope": "configuration adopted; right firmware transferred; physical operation not yet confirmed",
     "physical_user_feedback": null
   },
   "sha256": {
@@ -34,7 +34,7 @@
     5
   ],
   "left_provenance": "Unchanged deployed left copied from releases/hhkb-mac-v1.6; newly built v1.7 left NOT adopted or flashed",
-  "right_flashed": false,
+  "right_flashed": true,
   "left_reflashed": false,
   "host_settings_changed": false,
   "pairing_reset": false,
@@ -48,7 +48,8 @@
     "all UF2 blocks, flags, family, counts and address sequence verified",
     "independent source/behavior review passed with documented tradeoffs",
     "six source diagrams rendered and visually checked",
-    "second independent artifact/document review passed; six SVGs and manifest regenerated and matched"
+    "second independent artifact/document review passed; six SVGs and manifest regenerated and matched",
+    "right-only transfer: source SHA, 1022 UF2 blocks, bootloader board and external USB volume checked; copy/sync/eject exit 0"
   ],
   "known_limitations": [
     "L held beyond 200ms can replay buffered F/D/J presses as mouse operations during typing rolls",
@@ -60,7 +61,7 @@
   ],
   "prior_right_restore": "releases/hhkb-mac-v1.6/torabo_tsuki_lp_right_central.uf2",
   "prior_right_sha256": "a90e78b02a38dfba10bb713529df36f3e26a1176dbb3b945480149d74e40e57e",
-  "last_physically_deployed_version": "1.6",
+  "last_physically_deployed_version": "1.7",
   "verification_record": "artifacts/mouse-layer-v1.7-candidate/verification.json",
   "independent_reviews": [
     {
@@ -90,5 +91,8 @@
   ],
   "normal_startup_verified": false,
   "physical_clicks_verified": false,
-  "full_flash_readback_performed": false
+  "full_flash_readback_performed": false,
+  "right_transfer_record": "local-backup/right-mouse-layer-v1.7-flash-record-2026-10-06.json",
+  "right_transfer_finished": "2026-10-06T12:14:17+0900",
+  "normal_usb_reenumerated": false
 }
