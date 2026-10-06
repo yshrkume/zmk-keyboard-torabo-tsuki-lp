@@ -2,12 +2,23 @@
   "profile": "hhkb-mac",
   "version": "1.7",
   "accepted_on": "2026-10-06",
-  "recorded_at": "2026-10-06T12:16:05+0900",
-  "status": "right-transferred-physical-operation-unverified",
+  "recorded_at": "2026-10-06T22:12:32+0900",
+  "status": "right-transferred-basic-mouse-operations-user-confirmed",
   "acceptance_scope": {
     "user_request": "L＋F/Dクリック・ドラッグ、L＋Jスクロールに分離する案を承認",
-    "scope": "configuration adopted; right firmware transferred; physical operation not yet confirmed",
-    "physical_user_feedback": null
+    "scope": "configuration adopted; right firmware transferred; three basic mouse operations confirmed by user, not exhaustive physical validation",
+    "physical_user_feedback": {
+      "recorded_at": "2026-10-06T22:12:32+0900",
+      "source": "user response to three-operation physical check",
+      "response": "3つとも動いた",
+      "confirmed": [
+        "L長押し＋F保持＋ボールで文章選択",
+        "L長押し＋J保持＋ボールでスクロール",
+        "L長押し＋Dで右クリック"
+      ],
+      "communication_mode": "not explicitly reported",
+      "scope": "basic three operations only; not exhaustive testing"
+    }
   },
   "sha256": {
     "dependencies-frozen.yml": "23123af6ddbc5748132edd6855684e366f01efd771069c6419f8c19d6ed9945a",
@@ -49,14 +60,15 @@
     "independent source/behavior review passed with documented tradeoffs",
     "six source diagrams rendered and visually checked",
     "second independent artifact/document review passed; six SVGs and manifest regenerated and matched",
-    "right-only transfer: source SHA, 1022 UF2 blocks, bootloader board and external USB volume checked; copy/sync/eject exit 0"
+    "right-only transfer: source SHA, 1022 UF2 blocks, bootloader board and external USB volume checked; copy/sync/eject exit 0",
+    "user reported all three basic physical operations work: L+F selection, L+J scrolling, L+D right click; communication mode unspecified"
   ],
   "known_limitations": [
     "L held beyond 200ms can replay buffered F/D/J presses as mouse operations during typing rolls",
     "RMouse F/D/J override Fn/Function when L hold is active first",
     "releasing L before J keeps scrolling until J release; release J before L normally",
     "old Mouse still scrolls; release it and J for normal drag",
-    "USB/BLE clicks, release order, modifiers, double-clicks and typing need physical confirmation",
+    "Three basic mouse operations user-confirmed; USB/BLE-specific behavior, both scroll axes separately, release-order edge cases, modifiers, double-clicks and typing remain unverified",
     "Studio saved keymap and layer ordering not read back"
   ],
   "prior_right_restore": "releases/hhkb-mac-v1.6/torabo_tsuki_lp_right_central.uf2",
@@ -89,10 +101,20 @@
       ]
     }
   ],
-  "normal_startup_verified": false,
-  "physical_clicks_verified": false,
+  "normal_startup_verified": true,
+  "physical_clicks_verified": true,
   "full_flash_readback_performed": false,
   "right_transfer_record": "local-backup/right-mouse-layer-v1.7-flash-record-2026-10-06.json",
   "right_transfer_finished": "2026-10-06T12:14:17+0900",
-  "normal_usb_reenumerated": false
+  "normal_usb_reenumerated": false,
+  "normal_startup_verification_source": "inferred from user-confirmed operation after transfer; normal USB re-enumeration remains unverified",
+  "physical_verification_scope": "user-confirmed text selection with left button, scrolling, and right click only",
+  "remaining_physical_checks": [
+    "running firmware version/full flash readback",
+    "Studio saved keymap",
+    "USB/BLE separately; communication mode not explicitly reported",
+    "horizontal and vertical scroll separately",
+    "release-order edge cases, modifiers, Fn/old Mouse combinations and double-clicks",
+    "ordinary typing including lf/ld/lj and long-term comfort"
+  ]
 }

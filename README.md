@@ -1,12 +1,14 @@
 # torabo-tsuki LP(M) — hhkb-mac
 
-> **2026-10-06：v1.7を右側へ転送済み・実機の動作確認待ち。L＋F/Dでクリック・ドラッグ、L＋Jでスクロールに分離。スクロール速度・従来操作・左側・Mac設定は維持。**
+> **2026-10-06：v1.7を右側へ転送済み・基本3操作を本人確認済み。L＋F/Dでクリック・ドラッグ、L＋Jでスクロールに分離。スクロール速度・従来操作・左側・Mac設定は維持。**
 
-## v1.7：Lでマウス操作、Jでスクロール（右転送済み・動作確認待ち）
+## v1.7：Lでマウス操作、Jでスクロール（右転送済み・基本3操作を本人確認済み）
 
-本人がJ案への変更を承認。**設定の採用・右への転送と、実機での動作確認は別**。初期化・Studio Restoreは行っていない。
+本人がJ案への変更を承認。**右への転送と基本3操作の本人確認が完了**。初期化・Studio Restoreは行っていない。
 
-**10-06 12:14 JSTの転送記録**：本人がボールのある右側のUSB接続を確認。通常USBのtoraboとシリアルポートを一意に照合し、1200 baudでブートローダへ移行。BLE Micro Pro／NRF52840-BMP-V1・外付けUSBボリューム・全1,022 UF2ブロック・SHAを検査して右のみ転送した。コピー・sync・安全な取り出しはすべて終了コード0。記録：`local-backup/right-mouse-layer-v1.7-flash-record-2026-10-06.json`。取り出し直後の通常USB再認識は未確認。USBを抜いて右側をONに戻し、本人による動作確認を待つ。フラッシュ全領域の読み戻しではない。
+**10-06 12:14 JSTの転送記録**：本人がボールのある右側のUSB接続を確認。通常USBのtoraboとシリアルポートを一意に照合し、1200 baudでブートローダへ移行。BLE Micro Pro／NRF52840-BMP-V1・外付けUSBボリューム・全1,022 UF2ブロック・SHAを検査して右のみ転送した。コピー・sync・安全な取り出しはすべて終了コード0。記録：`local-backup/right-mouse-layer-v1.7-flash-record-2026-10-06.json`。取り出し直後の通常USB再認識は未確認。その後、本人が以下の基本3操作を確認した。フラッシュ全領域の読み戻しではない。
+
+**10-06の本人確認**：「3つとも動いた」と回答。確認範囲は、①L長押し＋F保持＋ボールで文章選択、②L＋J保持＋ボールでスクロール、③L＋Dで右クリック。使用した通信方式・縦横それぞれの確認・通常入力や併用操作の網羅確認までは申告されていない。
 
 | 操作 | v1.7の動作 |
 |---|---|
@@ -24,7 +26,7 @@
 - Lを先に保持するとF/D/JはFn／Functionより優先。数字・矢印・接続切替の前にLを離す。Fnを先に保持→Lは従来どおり右矢印。
 - **変更範囲**：層4をRMouseへ改称し、J（L33/M19）だけ`&trans`→`&mo 5`。全66キー透過のJScroll層5を追加。スクロール処理対象を`<1 4>`→`<1 5>`へ変更。Base〜Function、F/Dクリック、通常XY反転、スクロール縦1/20・横1/2、固定依存・Kconfigは不変。
 - **確認済み**：固定依存の左右ビルド、生成DTSの限定差分、UF2全ブロック・SHA、通常XYと倍率、解除順の静的レビュー。これは実機試験ではない。既存の依存非推奨／Peripheral設定警告は残る。
-- **未実施**：USB/BLEでの操作・解除順・通常入力、Studio保存配列の読戻し。転送したのは右Centralだけ。新ビルドの左は使わず、実機の旧左を維持している。
+- **未確認**：USB/BLE別・縦横別の動作、解除順の例外・修飾キー／Fn／従来Mouseとの併用・ダブルクリック・通常入力、Studio保存配列の読戻し。転送したのは右Centralだけ。新ビルドの左は使わず、実機の旧左を維持している。
 - 右UF2：`releases/hhkb-mac-v1.7/torabo_tsuki_lp_right_central.uf2`（SHA-256 `7be0c203913d99ab2155f22d9cd300ccb49f5cbeab490d49701c4f872b393c8b`）。状態は[release.json](releases/hhkb-mac-v1.7/release.json)、検証記録は`artifacts/mouse-layer-v1.7-candidate/verification.json`。
 - [Base図](docs/keymap/torabo-tsuki-lp-m-v1.7-base.svg) / [L＋F/D図](docs/keymap/torabo-tsuki-lp-m-v1.7-rmouse.svg) / [L＋J図](docs/keymap/torabo-tsuki-lp-m-v1.7-jscroll.svg) / [従来Mouse図](docs/keymap/torabo-tsuki-lp-m-v1.7-mouse.svg) / [Fn図](docs/keymap/torabo-tsuki-lp-m-v1.7-fn.svg) / [Function図](docs/keymap/torabo-tsuki-lp-m-v1.7-function.svg)。すべてソース図であり、実機の読み戻しではない。
 
@@ -100,10 +102,10 @@ v1.2はMouseを押した上下スクロールを直前版の80％へ調整し、
 
 | 対象 | 正本 / 保存先 |
 |---|---|
-| 編集する配列・スクロール処理 | [`config/keymap.keymap`](config/keymap.keymap)：v1.7、右転送済み・動作確認待ち |
+| 編集する配列・スクロール処理 | [`config/keymap.keymap`](config/keymap.keymap)：v1.7、右転送済み・基本3操作を本人確認済み |
 | ビルド依存 | [`config/west.yml`](config/west.yml)：採用時の全依存コミットを固定 |
 | 対象の左右・ビルド方法 | [`build.yaml`](build.yaml) / [`tools/build-local.sh`](tools/build-local.sh) |
-| **採用設定・UF2・ソース・SHA・状態** | [`releases/hhkb-mac-v1.7/`](releases/hhkb-mac-v1.7/)：右転送済み・動作確認待ち / [`release.json`](releases/hhkb-mac-v1.7/release.json) |
+| **採用設定・UF2・ソース・SHA・状態** | [`releases/hhkb-mac-v1.7/`](releases/hhkb-mac-v1.7/)：右転送済み・基本3操作を本人確認済み / [`release.json`](releases/hhkb-mac-v1.7/release.json) |
 | 直前の転送版・復元先 | [`releases/hhkb-mac-v1.6/`](releases/hhkb-mac-v1.6/)：L＋F/Dクリック・L保持中はスクロール |
 | Hyper導入前への復帰用 | [`releases/hhkb-mac-v1.2/`](releases/hhkb-mac-v1.2/)：変更しない |
 | v1.3の4層の配列図（Hyper基本動作確認済み） | [Base](docs/keymap/torabo-tsuki-lp-m-v1.3-base.svg) / [Fn](docs/keymap/torabo-tsuki-lp-m-v1.3-fn.svg) / [Mouse](docs/keymap/torabo-tsuki-lp-m-v1.3-mouse.svg) / [Function](docs/keymap/torabo-tsuki-lp-m-v1.3-function.svg) |
@@ -117,7 +119,7 @@ v1.2はMouseを押した上下スクロールを直前版の80％へ調整し、
 ## プロファイルを混同しない
 
 - **`hhkb-mac`**：この構成の管理名。キーボードに追加のプロファイル切替機能を作ったわけではない。
-- **Base / Mouse / NumNav / Function / RMouse / JScroll**：v1.7の6レイヤー。L保持は層4のRMouse、L＋J保持は層5のJScroll。従来Mouseは層1のまま。v1.7は右転送済み・動作確認待ち。
+- **Base / Mouse / NumNav / Function / RMouse / JScroll**：v1.7の6レイヤー。L保持は層4のRMouse、L＋J保持は層5のJScroll。従来Mouseは層1のまま。v1.7は右転送済み・基本3操作を本人確認済み。
 - **Bluetooth 0 / 1 / 2**：接続先の枠。配列や左右の役割を変更しない。現在どの枠にどの機器が登録されているかは未読取なので、Mac＝0とは決めつけない。
 - **KarabinerのDefault profile**：Mac側の設定。キーボードのBluetooth枠とは別物。
 
