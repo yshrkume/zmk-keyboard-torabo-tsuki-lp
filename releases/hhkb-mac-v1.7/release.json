@@ -1,0 +1,94 @@
+{
+  "profile": "hhkb-mac",
+  "version": "1.7",
+  "accepted_on": "2026-10-06",
+  "recorded_at": "2026-10-06T12:08:11+0900",
+  "status": "configuration-adopted-built-not-flashed",
+  "acceptance_scope": {
+    "user_request": "L＋F/Dクリック・ドラッグ、L＋Jスクロールに分離する案を承認",
+    "scope": "configuration adoption; physical firmware transfer and operation not performed",
+    "physical_user_feedback": null
+  },
+  "sha256": {
+    "dependencies-frozen.yml": "23123af6ddbc5748132edd6855684e366f01efd771069c6419f8c19d6ed9945a",
+    "keymap.keymap": "301012db34a59fdc34a4467d5857b325c0ba7c7e0b45acad3c20a819b818fa98",
+    "left-keymap.keymap": "5004230b62a6e8f2782c7ba576013fe55c2ce59b55d1061093202e8ee09b0797",
+    "torabo_tsuki_lp_left_peripheral.uf2": "2735f7e8a217785f60260d58fc5266daa4b4c12225f8479c0929a136df3afae1",
+    "torabo_tsuki_lp_right_central.uf2": "7be0c203913d99ab2155f22d9cd300ccb49f5cbeab490d49701c4f872b393c8b"
+  },
+  "binding_changes": [
+    {
+      "layer": 4,
+      "position": 33,
+      "before": "&trans",
+      "after": "&mo 5"
+    }
+  ],
+  "new_layer": {
+    "index": 5,
+    "name": "JScroll",
+    "all_66_bindings_transparent": true
+  },
+  "scroll_active_layers": [
+    1,
+    5
+  ],
+  "left_provenance": "Unchanged deployed left copied from releases/hhkb-mac-v1.6; newly built v1.7 left NOT adopted or flashed",
+  "right_flashed": false,
+  "left_reflashed": false,
+  "host_settings_changed": false,
+  "pairing_reset": false,
+  "studio_restore": false,
+  "validation": [
+    "fixed-dependency right Central and left Peripheral builds passed",
+    "Base through Function and F/D unchanged; only RMouse J binding changed",
+    "new JScroll layer transparent, scroll processor layers changed to 1 and 5",
+    "normal XY transform, scroll processor chain, hold-tap and both Kconfigs unchanged",
+    "generated DTS differs only at expected nodes",
+    "all UF2 blocks, flags, family, counts and address sequence verified",
+    "independent source/behavior review passed with documented tradeoffs",
+    "six source diagrams rendered and visually checked",
+    "second independent artifact/document review passed; six SVGs and manifest regenerated and matched"
+  ],
+  "known_limitations": [
+    "L held beyond 200ms can replay buffered F/D/J presses as mouse operations during typing rolls",
+    "RMouse F/D/J override Fn/Function when L hold is active first",
+    "releasing L before J keeps scrolling until J release; release J before L normally",
+    "old Mouse still scrolls; release it and J for normal drag",
+    "USB/BLE clicks, release order, modifiers, double-clicks and typing need physical confirmation",
+    "Studio saved keymap and layer ordering not read back"
+  ],
+  "prior_right_restore": "releases/hhkb-mac-v1.6/torabo_tsuki_lp_right_central.uf2",
+  "prior_right_sha256": "a90e78b02a38dfba10bb713529df36f3e26a1176dbb3b945480149d74e40e57e",
+  "last_physically_deployed_version": "1.6",
+  "verification_record": "artifacts/mouse-layer-v1.7-candidate/verification.json",
+  "independent_reviews": [
+    {
+      "reviewer": "mouse_implementation_review",
+      "result": "pass-with-documented-tradeoffs",
+      "scope": "固定ZMK・L/F/D/Jの押下解放・従来Mouse独立性・XY処理・Fn優先順位",
+      "physical_testing": false,
+      "notes": [
+        "J→Lの順に離す。L先解放でもJ保持中はスクロール継続",
+        "ドラッグ時はJと従来Mouseを離す",
+        "lf/ld/ljのロール入力・Fn同時保持は実機確認が必要"
+      ]
+    },
+    {
+      "reviewer": "mouse_layout_evaluation",
+      "result": "pass-no-blocking-findings",
+      "scope": "source/release SHA/unchanged deployed left/six source diagrams/README and Vault current sections/new image references",
+      "physical_testing": false,
+      "checks": [
+        "6 source SVGs and manifest regenerated in memory and byte-matched",
+        "renderer dry run passed",
+        "release file SHA and candidate right UF2 verified",
+        "current operations and unflashed status consistent across source and documentation",
+        "git diff --check passed"
+      ]
+    }
+  ],
+  "normal_startup_verified": false,
+  "physical_clicks_verified": false,
+  "full_flash_readback_performed": false
+}

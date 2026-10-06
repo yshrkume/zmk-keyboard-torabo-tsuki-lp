@@ -1,7 +1,7 @@
-// torabo-tsuki LP(M), HHKB-Mac v1.6, requested 2026-10-01; see README for flash status.
-// Only changes from v1.5: RScroll D (L27/M15) right click, F (L28/M16) left click.
-// Base, left Mouse, Voice, Hyper, Fn, Space and Enter stay at v1.5.
-// Separate right-scroll layer 4 prevents either scroll key from releasing the other.
+// torabo-tsuki LP(M), HHKB-Mac v1.7, requested 2026-10-06; see README for flash status.
+// L保持は通常ポインタ＋F/Dクリック。Jを追加で保持した間だけスクロール。
+// Base、従来Mouse、Voice、Hyper、Fn、Space、Enterはv1.6のまま。
+// JScroll層5は従来Mouse層1と独立し、片方の解放で他方を解除しない。
 // Mouse vertical scroll remains 1/20, horizontal 1/2; Base cursor unchanged.
 // 66 bindings retained for the upstream L-layout storage and Keymap Editor.
 // Studio saved keymaps are separate runtime state: inspect before any Restore.
@@ -16,7 +16,7 @@
 #include <dt-bindings/zmk/pointing.h>
 #include <input/processors.dtsi>
 
-// L is the only layer-tap: release before 200 ms types L; hold enables scrolling.
+// Lだけがlayer-tap: 200ms未満で離すと文字L、保持するとRMouse層4。
 // Prefer typing during rolls. No auto-mouse, retro-tap, or prior-idle gate.
 &lt {
     flavor = "tap-preferred";
@@ -26,7 +26,7 @@
 &pointing_listener {
     scroll_layer {
         // OR: apply this same processor chain once if either scroll layer is active.
-        layers = <1 4>;
+        layers = <1 5>;
         input-processors = <&zip_y_scaler 1 10 &zip_xy_to_scroll_mapper &zip_scroll_scaler 1 2>;
     };
 };
@@ -74,13 +74,24 @@
                 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &kp F11  &kp F12  &trans
             >;
         };
-        // L hold: F/D click; all other keys pass through. Ball still scrolls.
+        // L保持: F/Dクリック、JでJScroll層5。ボールは通常のXY処理を継承。
         layer_4 {
-            display-name = "RScroll";
+            display-name = "RMouse";
             bindings = <
                 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
                 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
-                &trans  &trans  &trans  &mkp RCLK  &mkp LCLK  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &mkp RCLK  &mkp LCLK  &trans  &trans  &trans  &trans  &mo 5  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+            >;
+        };
+        // J保持中だけ有効。キー割当はRMouseなどの下位有効層へ透過する。
+        layer_5 {
+            display-name = "JScroll";
+            bindings = <
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
                 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
                 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
             >;
