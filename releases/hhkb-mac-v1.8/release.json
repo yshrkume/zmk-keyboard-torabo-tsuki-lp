@@ -1,0 +1,114 @@
+{
+  "profile": "hhkb-mac",
+  "version": "1.8",
+  "accepted_on": "2026-10-07",
+  "recorded_at": "2026-10-07T09:52:26+0900",
+  "status": "configuration-adopted-built-not-flashed",
+  "acceptance_scope": {
+    "user_request": "レビュー案のL長押し＋J/K左右クリック・H保持スクロールへの書き換えを承認。RMouseのF/Dは透過へ戻す",
+    "scope": "configuration adopted; physical firmware transfer and operation not performed",
+    "physical_user_feedback": null
+  },
+  "sha256": {
+    "dependencies-frozen.yml": "23123af6ddbc5748132edd6855684e366f01efd771069c6419f8c19d6ed9945a",
+    "keymap.keymap": "40bd55f85381b85883485fa583ee65401a094118c874bc1f0d0edf00287d58b0",
+    "left-keymap.keymap": "5004230b62a6e8f2782c7ba576013fe55c2ce59b55d1061093202e8ee09b0797",
+    "torabo_tsuki_lp_left_peripheral.uf2": "2735f7e8a217785f60260d58fc5266daa4b4c12225f8479c0929a136df3afae1",
+    "torabo_tsuki_lp_right_central.uf2": "895efa8bc46e160f50539782819695b04745753f724e8439613e1d415fcf6829"
+  },
+  "binding_changes": [
+    {
+      "layer": 4,
+      "position": 27,
+      "before": "&mkp RCLK",
+      "after": "&trans"
+    },
+    {
+      "layer": 4,
+      "position": 28,
+      "before": "&mkp LCLK",
+      "after": "&trans"
+    },
+    {
+      "layer": 4,
+      "position": 32,
+      "before": "&trans",
+      "after": "&mo 5"
+    },
+    {
+      "layer": 4,
+      "position": 33,
+      "before": "&mo 5",
+      "after": "&mkp LCLK"
+    },
+    {
+      "layer": 4,
+      "position": 34,
+      "before": "&trans",
+      "after": "&mkp RCLK"
+    }
+  ],
+  "layer_5_display_name": "Scroll",
+  "scroll_active_layers": [
+    1,
+    5
+  ],
+  "left_provenance": "Unchanged deployed left copied from releases/hhkb-mac-v1.7; newly built v1.8 left NOT adopted or flashed",
+  "right_flashed": false,
+  "left_reflashed": false,
+  "host_settings_changed": false,
+  "pairing_reset": false,
+  "studio_restore": false,
+  "normal_startup_verified": false,
+  "physical_clicks_verified": false,
+  "full_flash_readback_performed": false,
+  "validation": [
+    "fixed-dependency right Central and left Peripheral builds passed",
+    "exactly five RMouse bindings changed; all other bindings unchanged",
+    "generated DTS changes limited to five bindings and Scroll layer display name",
+    "normal XY, scroll chain, hold-tap, dependencies and both Kconfigs unchanged",
+    "all UF2 blocks/family/counts/addresses and SHA checked",
+    "same build warning line set as v1.7",
+    "six source diagrams rendered and visually checked",
+    "independent source and artifact consistency review passed",
+    "second independent artifact/document review passed; six SVGs and manifest regenerated and matched"
+  ],
+  "known_limitations": [
+    "Old L+J scrolling gesture now clicks/drags; L+F/D now pass through to active lower layer",
+    "L held beyond 200ms can turn lh/lj/lk rolls into mouse actions",
+    "RMouse H/J/K override Fn/Function when L is held first; D passes to = or BT_SEL 2",
+    "Hyper+J/K is unchanged with L released; holding L produces modified clicks",
+    "Release J/K/H before L normally; releasing L first does not release already-held actions",
+    "Release H and old Mouse before normal drag; both use same scroll processing once",
+    "H and J share index finger; click-held scrolling is physically awkward",
+    "New v1.8 physical click/drag/scroll, release order, typing and Studio saved keymap not verified"
+  ],
+  "prior_right_restore": "releases/hhkb-mac-v1.7/torabo_tsuki_lp_right_central.uf2",
+  "prior_right_sha256": "7be0c203913d99ab2155f22d9cd300ccb49f5cbeab490d49701c4f872b393c8b",
+  "last_physically_deployed_version": "1.7",
+  "verification_record": "artifacts/right-hand-mouse-v1.8-candidate/verification.json",
+  "independent_reviews": [
+    {
+      "reviewer": "mouse_implementation_review",
+      "result": "pass-no-blocking-findings",
+      "scope": "approval fidelity; five RMouse bindings; generated DTS/config/dependencies/UF2; release handling and old Mouse independence",
+      "physical_testing": false,
+      "recorded_at": "2026-10-07T09:49:23+0900"
+    },
+    {
+      "reviewer": "mouse_layout_evaluation",
+      "recorded_at": "2026-10-07T09:52:26+0900",
+      "result": "pass-no-blocking-findings",
+      "scope": "source/release hashes/old-left/rollback/six SVGs and manifest/six Vault PNG references/current documentation status",
+      "physical_testing": false,
+      "checks": [
+        "all five release SHA values matched; right candidate matches release; old left retained",
+        "six SVG files and manifest regenerated in memory and matched",
+        "H/J/K bindings and held L/H positions consistent",
+        "Vault PNGs byte-match candidate images; references exist",
+        "README and both keyboard notes consistent on built-not-flashed status",
+        "git diff --check passed"
+      ]
+    }
+  ]
+}

@@ -1,6 +1,36 @@
 # torabo-tsuki LP(M) — hhkb-mac
 
-> **2026-10-06：v1.7を右側へ転送済み・基本3操作を本人確認済み。L＋F/Dでクリック・ドラッグ、L＋Jでスクロールに分離。スクロール速度・従来操作・左側・Mac設定は維持。**
+> **2026-10-07：v1.8の設定変更・ビルド完了、実機は未転送。L＋J/Kで左右クリック、L＋Hでスクロール。RMouseのF/Dは透過へ戻した。最終転送版はv1.7。従来Mouse・専用クリック・速度・左側・Mac設定は維持。**
+
+## v1.8：右手でJ/Kクリック・Hスクロール（ビルド済み・未転送）
+
+本人が右手完結案のレビューを経て書き換えを承認。設定の採用と実機の動作確認は区別する。L長押しの仕組みを保ち、クリック位置とスクロールキーだけを変更した。
+
+| 操作（Lは200ms保持してから） | v1.8の動作 |
+|---|---|
+| ボールのみ／L保持＋ボール | 通常のポインタ移動 |
+| L＋J | 左クリック。Jを保持してボールでドラッグ・文章選択 |
+| L＋K | 右クリック |
+| L＋H保持＋ボール | 縦／横スクロール。Hに追加の長押し待ちはない |
+| L＋F/D（他レイヤーなし） | 文字F/D。クリックではない |
+| L短押し、従来Mouse＋F/D/S、専用Click、右Fn＋専用Click | 従来どおり |
+
+- **移行時の注意**：旧L＋J＋ボールはスクロールではなくドラッグになる。スクロールはHへ移った。
+- **解除**：J/K/Hを先に、最後にLを離す。Lを先に離しても、既に押したJ/K/Hは解放するまで継続する設計。ドラッグではHと従来Mouseを両方離す。Hと従来Mouseの片方が残ればスクロールは続く。
+- **文字・ショートカット**：200ms以上Lを残す`lh/lj/lk`（`talk`・`milk`等）は実機確認が必要。Fn／Hyperの操作前にLを離す。L先行ではH/J/KがFnの矢印より優先し、DはFnで`=`、Functionで`BT_SEL 2`へ透過する。LなしのHyper＋J/Kは不変。
+- **操作感**：H/Jは同じ人差し指。スクロールでは1キー移動し、左クリック保持とスクロールの併用は難しくなる。精密ドラッグ・通常入力の快適さは未確認。
+
+**実装差分**：層4のD（L27）・F（L28）を`&trans`、H（L32）を`&mo 5`、J（L33）を`&mkp LCLK`、K（L34）を`&mkp RCLK`へ変更。層5は全透過のまま、表示名を`JScroll`→`Scroll`へ変更。新しいレイヤー・マクロ・自動判定は追加しない。
+
+**確認済み**：固定依存の左右ビルド成功。生成DTSの差分はRMouseの5 bindingsと層5表示名のみ。その他のbindings、通常XY、スクロール縦1/20・横1/2、Lの200ms・tap-preferred、両Kconfig・依存は不変。UF2全ブロック・SHA、独立した実装・成果物レビュー、ソース図6枚の表示を確認。既存のビルド警告は残る。
+
+**実機の状態**：右への転送・動作・Studio保存配列の読み戻しは未実施。本人による右側のOFF・USB接続確認待ち。転送対象は右Centralだけで、新ビルドの左は使用しない。ペアリング消去・Studio Restore・Mac設定変更は行わない。
+
+- 右UF2：`releases/hhkb-mac-v1.8/torabo_tsuki_lp_right_central.uf2`（SHA-256 `895efa8bc46e160f50539782819695b04745753f724e8439613e1d415fcf6829`）。状態は[release.json](releases/hhkb-mac-v1.8/release.json)、検証記録は`artifacts/right-hand-mouse-v1.8-candidate/verification.json`。
+- [Base図](docs/keymap/torabo-tsuki-lp-m-v1.8-base.svg) / [J/Kクリック図](docs/keymap/torabo-tsuki-lp-m-v1.8-rmouse.svg) / [Hスクロール図](docs/keymap/torabo-tsuki-lp-m-v1.8-scroll.svg) / [従来Mouse図](docs/keymap/torabo-tsuki-lp-m-v1.8-mouse.svg) / [Fn図](docs/keymap/torabo-tsuki-lp-m-v1.8-fn.svg) / [Function図](docs/keymap/torabo-tsuki-lp-m-v1.8-function.svg)。ソース図であり実機の読み戻しではない。
+- **復元先**：基本3操作を本人確認済みの`releases/hhkb-mac-v1.7/torabo_tsuki_lp_right_central.uf2`（SHA-256 `7be0c203913d99ab2155f22d9cd300ccb49f5cbeab490d49701c4f872b393c8b`）。旧版と左側は上書きしない。
+
+以下はv1.7以前の履歴。
 
 ## v1.7：Lでマウス操作、Jでスクロール（右転送済み・基本3操作を本人確認済み）
 
@@ -102,11 +132,11 @@ v1.2はMouseを押した上下スクロールを直前版の80％へ調整し、
 
 | 対象 | 正本 / 保存先 |
 |---|---|
-| 編集する配列・スクロール処理 | [`config/keymap.keymap`](config/keymap.keymap)：v1.7、右転送済み・基本3操作を本人確認済み |
+| 編集する配列・スクロール処理 | [`config/keymap.keymap`](config/keymap.keymap)：v1.8、ビルド済み・未転送 |
 | ビルド依存 | [`config/west.yml`](config/west.yml)：採用時の全依存コミットを固定 |
 | 対象の左右・ビルド方法 | [`build.yaml`](build.yaml) / [`tools/build-local.sh`](tools/build-local.sh) |
-| **採用設定・UF2・ソース・SHA・状態** | [`releases/hhkb-mac-v1.7/`](releases/hhkb-mac-v1.7/)：右転送済み・基本3操作を本人確認済み / [`release.json`](releases/hhkb-mac-v1.7/release.json) |
-| 直前の転送版・復元先 | [`releases/hhkb-mac-v1.6/`](releases/hhkb-mac-v1.6/)：L＋F/Dクリック・L保持中はスクロール |
+| **採用設定・UF2・ソース・SHA・状態** | [`releases/hhkb-mac-v1.8/`](releases/hhkb-mac-v1.8/)：ビルド済み・未転送 / [`release.json`](releases/hhkb-mac-v1.8/release.json) |
+| 最終転送版・復元先 | [`releases/hhkb-mac-v1.7/`](releases/hhkb-mac-v1.7/)：L＋F/Dクリック・L＋Jスクロール、基本3操作を本人確認済み |
 | Hyper導入前への復帰用 | [`releases/hhkb-mac-v1.2/`](releases/hhkb-mac-v1.2/)：変更しない |
 | v1.3の4層の配列図（Hyper基本動作確認済み） | [Base](docs/keymap/torabo-tsuki-lp-m-v1.3-base.svg) / [Fn](docs/keymap/torabo-tsuki-lp-m-v1.3-fn.svg) / [Mouse](docs/keymap/torabo-tsuki-lp-m-v1.3-mouse.svg) / [Function](docs/keymap/torabo-tsuki-lp-m-v1.3-function.svg) |
 | v1.4の4層の配列図（右へ転送済・音声設定前） | [Base](docs/keymap/torabo-tsuki-lp-m-v1.4-base.svg) / [Fn](docs/keymap/torabo-tsuki-lp-m-v1.4-fn.svg) / [Mouse](docs/keymap/torabo-tsuki-lp-m-v1.4-mouse.svg) / [Function](docs/keymap/torabo-tsuki-lp-m-v1.4-function.svg) |
@@ -119,7 +149,7 @@ v1.2はMouseを押した上下スクロールを直前版の80％へ調整し、
 ## プロファイルを混同しない
 
 - **`hhkb-mac`**：この構成の管理名。キーボードに追加のプロファイル切替機能を作ったわけではない。
-- **Base / Mouse / NumNav / Function / RMouse / JScroll**：v1.7の6レイヤー。L保持は層4のRMouse、L＋J保持は層5のJScroll。従来Mouseは層1のまま。v1.7は右転送済み・基本3操作を本人確認済み。
+- **Base / Mouse / NumNav / Function / RMouse / Scroll**：v1.8の6レイヤー。L保持は層4のRMouse、L＋H保持は層5のScroll。従来Mouseは層1のまま。v1.8はビルド済み・未転送。
 - **Bluetooth 0 / 1 / 2**：接続先の枠。配列や左右の役割を変更しない。現在どの枠にどの機器が登録されているかは未読取なので、Mac＝0とは決めつけない。
 - **KarabinerのDefault profile**：Mac側の設定。キーボードのBluetooth枠とは別物。
 
@@ -188,7 +218,7 @@ REPO='/absolute/path/to/zmk-keyboard-torabo-tsuki-lp'
 - Dockerイメージdigestと`config/west.yml`の全依存SHAを固定。`west update`はこの固定値への同期であり、main/v0.3の最新へ進めない。
 - 依存に未コミット変更があれば停止する。初回は依存の取得にネットワーク・容量が必要。
 - 成果物は`artifacts/local-build/`。依存一覧・DTS・Kconfig・SHAも保存する。
-- **v1.2ソース**からの再ビルドでは、右UF2が採用版とバイト完全一致することを確認済み。現編集ソースはv1.7であり、過去版とのバイト一致は期待しない。
+- **v1.2ソース**からの再ビルドでは、右UF2が採用版とバイト完全一致することを確認済み。現編集ソースはv1.8であり、過去版とのバイト一致は期待しない。
 - 左は初回の旧ソースで動いているため、現在の共通ソースから生成した左UF2は採用版とSHAが異なる。ビルド成功のみで未採用・未転送。復元には必ず`releases/`の既存左UF2を使う。左の元ソースも`left-keymap.keymap`として同梱した。
 - GitHub Actionsの対象もこの左右だけ。**手動実行（workflow_dispatch）のみ**で、pushでは起動しない。CIは未実行で、ホスト側のビルドイメージもローカルの固定digestと同一とは保証しない。復元にはCIの最新成果物ではなく採用版を使う。
 

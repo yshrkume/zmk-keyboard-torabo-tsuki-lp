@@ -1,7 +1,7 @@
-// torabo-tsuki LP(M), HHKB-Mac v1.7, requested 2026-10-06; see README for flash status.
-// L保持は通常ポインタ＋F/Dクリック。Jを追加で保持した間だけスクロール。
-// Base、従来Mouse、Voice、Hyper、Fn、Space、Enterはv1.6のまま。
-// JScroll層5は従来Mouse層1と独立し、片方の解放で他方を解除しない。
+// torabo-tsuki LP(M), HHKB-Mac v1.8, requested 2026-10-07; see README for flash status.
+// L保持は通常ポインタ＋J/Kクリック。Hを追加で保持した間だけスクロール。
+// RMouseのF/Dは透過へ戻す。Base、従来Mouse、Voice、Hyper、Fnはv1.7のまま。
+// Scroll層5は従来Mouse層1と独立し、片方の解放で他方を解除しない。
 // Mouse vertical scroll remains 1/20, horizontal 1/2; Base cursor unchanged.
 // 66 bindings retained for the upstream L-layout storage and Keymap Editor.
 // Studio saved keymaps are separate runtime state: inspect before any Restore.
@@ -74,20 +74,20 @@
                 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &kp F11  &kp F12  &trans
             >;
         };
-        // L保持: F/Dクリック、JでJScroll層5。ボールは通常のXY処理を継承。
+        // L保持: J/Kクリック、HでScroll層5。ボールは通常のXY処理を継承。
         layer_4 {
             display-name = "RMouse";
             bindings = <
                 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
                 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
-                &trans  &trans  &trans  &mkp RCLK  &mkp LCLK  &trans  &trans  &trans  &trans  &mo 5  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &mo 5  &mkp LCLK  &mkp RCLK  &trans  &trans  &trans
                 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
                 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
             >;
         };
-        // J保持中だけ有効。キー割当はRMouseなどの下位有効層へ透過する。
+        // H保持中だけ有効。キー割当はRMouseなどの下位有効層へ透過する。
         layer_5 {
-            display-name = "JScroll";
+            display-name = "Scroll";
             bindings = <
                 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
                 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
